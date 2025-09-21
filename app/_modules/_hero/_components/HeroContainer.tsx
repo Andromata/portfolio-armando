@@ -1,41 +1,69 @@
-"use client"
+"use client";
 
 import Image from "next/image";
-import { motion, useTransform } from "framer-motion";
 import Spotlight from "./Spotlight";
 import HeroSlider from "./HeroSliders";
 import Actions from "./Actions";
 import Highlights from "./Highlights";
-import { useLenisParallax } from "../../../../hooks/useLenisParallax";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 type Slide = {
-  title: string
-  kicker?: string
+  title: string;
+  kicker?: string;
 };
 
 export default function HeroContainer() {
-  // Ahora esto es un motionValue
-  const parallaxOffset = useLenisParallax({ speed: 0.3 })
+  const containerRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const coloredRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const highlightsRef = useRef<HTMLDivElement>(null);
 
-  // Si quieres limitar el rango de movimiento, puedes mapearlo:
-  const y = useTransform(parallaxOffset, [0, 1000], [0, -600])
-  
   const slides: Slide[] = [
     { title: "Diseño de aplicaciones web", kicker: "Aplicaciones pensadas a lo grande" },
     { title: "Identidad visual e interactividad", kicker: "Hacer que tu marca se sienta viva en cada interacción." },
     { title: "Branding, marketing y SEO", kicker: "Estrategias que no solo atraen miradas, sino que dejan huella" },
-  ]
+  ];
+
+  useGSAP(() => {
+    gsap.to(imageRef.current, {
+      yPercent: 30,
+      ease: "none",
+      scrollTrigger: {
+        trigger: imageRef.current,
+        start: "clamp(top bottom)",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+     // Animación de coloredRef al montar
+     if (coloredRef.current) {
+      gsap.fromTo(
+        coloredRef.current,
+        { opacity: 0},
+        {
+          opacity: 1,
+          duration: 3,
+          ease: "power3.out",
+        }
+      );
+    }
+
+  }, []);
 
   return (
-    <div className="relative overflow-hidden w-full flex h-[450px] sm:h-[400px] lg:h-[700px]">
-      {/* Contenedor de la imagen con dimensiones específicas y efecto parallax */}
-      <div className="absolute top-0 right-0 w-[30%] h-[700px] sm:w-[30%] sm:h-[700px] lg:w-[500px] lg:h-[1000px] xl:w-[800px] xl:h-[1200px] overflow-hidden">
-        <motion.div 
-          className="w-full h-full"
-          style={{
-            y, // 👈 ahora es un motionValue, Framer Motion lo interpreta perfecto
-          }}
-        >
+    <div
+      ref={containerRef}
+      className="relative overflow-hidden h-[96dvh] w-full rounded-md"
+    >
+      {/* Imagen con parallax */}
+      <div
+        ref={imageRef}
+        className="absolute top-[20%] right-0 h-[1200px] w-[800px] translate-y-0 will-change-transform"
+      >
           <Image
             src="/images/angello.png"
             alt="Armando Angello - Desarrollador Frontend"
@@ -43,21 +71,33 @@ export default function HeroContainer() {
             className="object-cover aspect-3/2"
             priority
           />
-        </motion.div>
       </div>
-      <Spotlight />
-      <div className="relative z-10 h-full w-full flex flex-col justify-around sm:justify-center bg-linear-to-r from-indigo-500 from-5% to-transparent to-95% p-5 md:p-10">
-        <p className="max-w-max inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300 mb-1">
+
+      {/* <Spotlight /> */}
+      <div
+        ref={contentRef}
+        className="relative z-20 h-full w-full flex flex-col justify-around sm:justify-center bg-none px-[5%]"
+      >
+        {/* <p className="max-w-max inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-lg font-light text-zinc-300 mb-1">
           Disponible — Senior Frontend & Tech Lead
-        </p>
-        <div className="w-full flex flex-col">
-          <HeroSlider slides={slides} />
+        </p> */}
+        <div className="w-full flex flex-col gap-6">
+          <h1 className="text-8xl font-thin text-white w-[500px]">Freelance, Graphic Design, Web Development & Branding</h1>
+          {/* <HeroSlider slides={slides} /> */}
+          
           <Actions />
         </div>
       </div>
-      <div className="absolute bottom-5 right-5 z-10 opacity-0 sm:opacity-100">
+      {/* Contenido principal */}
+      <div ref={coloredRef} className="absolute top-0 left-0 z-10 h-full w-full bg-[linear-gradient(135deg,theme(colors.indigo.500)_5%,transparent_95%)]"/>
+      
+
+      <div
+        ref={highlightsRef}
+        className="absolute bottom-5 right-5 z-10 opacity-0 sm:opacity-100"
+      >
         <Highlights />
       </div>
     </div>
-  )
+  );
 }

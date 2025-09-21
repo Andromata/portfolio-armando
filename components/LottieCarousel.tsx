@@ -102,7 +102,7 @@ export default function LottieCarousel({
           const isActive = exp.isActive
           
           return (
-            <motion.div
+            <div
               key={`${exp.company}-${exp.position}`}
               className={cn(
                 "bg-white rounded-2xl p-8 shadow-lg border border-gray-100",
@@ -152,7 +152,7 @@ export default function LottieCarousel({
                 </h4>
                 <ul className="space-y-3">
                   {exp.bullets.map((bullet: string, bulletIndex: number) => (
-                    <motion.li
+                    <li
                       key={bulletIndex}
                       className="flex items-start gap-3 text-gray-700"
                       initial={{ opacity: 0, x: -20 }}
@@ -167,7 +167,7 @@ export default function LottieCarousel({
                     >
                       <div className="w-2 h-2 rounded-full bg-indigo-500 mt-2 flex-shrink-0" />
                       <span className="text-sm leading-relaxed">{bullet}</span>
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -179,7 +179,7 @@ export default function LottieCarousel({
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {exp.tags.map((tag: string, tagIndex: number) => (
-                      <motion.span
+                      <span
                         key={tag}
                         className="px-3 py-1.5 rounded-full text-xs font-medium border border-lime-200 bg-lime-50 text-lime-700"
                         initial={{ opacity: 0, scale: 0.8 }}
@@ -194,12 +194,12 @@ export default function LottieCarousel({
                         whileHover={{ scale: 1.05 }}
                       >
                         {tag}
-                      </motion.span>
+                      </span>
                     ))}
                   </div>
                 </div>
               )}
-            </motion.div>
+            </div>
           )
         })}
       </div> */}

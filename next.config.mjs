@@ -9,6 +9,14 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    return [
+      {
+        source: '/favicon.ico',
+        destination: '/placeholder.svg',
+      },
+    ]
+  },
 }
 
 export default nextConfig

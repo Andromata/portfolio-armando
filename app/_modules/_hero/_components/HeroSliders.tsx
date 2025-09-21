@@ -1,8 +1,8 @@
 "use client"
-import { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import AnimatedTitle from "./AnimatedTitle"
+import { useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { useGSAP } from "@gsap/react"
+import gsap from "gsap"
 
 interface Slide {
   title: string
@@ -11,23 +11,58 @@ interface Slide {
 
 export default function HeroSlider({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0)
-  const [direction, setDirection] = useState<1 | -1>(1)
-  const timerRef = useRef<number | null>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const kickerRef = useRef<HTMLParagraphElement>(null)
 
-  const goTo = (next: number, dir: 1 | -1) => {
-    setDirection(dir)
-    setIndex((next + slides.length) % slides.length)
-  }
+  useGSAP(() => {
+    if (!titleRef.current) return;
 
-  useEffect(() => {
-    // autoplay
-    timerRef.current && window.clearInterval(timerRef.current)
-    timerRef.current = window.setInterval(() => {
-      goTo(index + 1, 1)
-    }, 6000)
+    const titleElement = titleRef.current
+
+    const tl = gsap.timeline({
+      repeat: -1, // loop infinito
+      defaults: { ease: "power2.inOut" },
+      onRepeat: () => {
+        // avanzar el índice cuando arranca una nueva vuelta
+        setIndex((prev) => (prev + 1) % slides.length)
+      },
+    })
+
+    tl.set(titleElement, { rotationX: -90, opacity: 0, transformOrigin: "center center" })
+
+    tl.to(titleElement, {
+      rotationX: 0,
+      opacity: 1,
+      duration: 0.6,
+      ease: "power2.out",
+    })
+      .to(titleElement, {
+        duration: 3, // tiempo visible
+      })
+      .to(titleElement, {
+        rotationX: 90,
+        opacity: 0,
+        duration: 0.6,
+        ease: "power2.in",
+      })
+
     return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current)
+      tl.kill()
     }
+  }, [])
+
+  useGSAP(() => {
+    if (!kickerRef.current) return;
+
+    const kickerElement = kickerRef.current;
+
+    gsap.fromTo(kickerElement, {
+      opacity: 0,
+    }, {
+      opacity: 1,
+      duration: 3,
+      ease: "power2.out",
+    })
   }, [index])
 
   const current = slides[index]
@@ -35,37 +70,16 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
   return (
     <div className="relative pt-[1rem] pb-[3rem]">
       <div className="flex items-start justify-between gap-4">
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
-            <motion.div
-              key={index}
-              custom={direction}
-              className="w-[70%]"
-              initial="enter"
-              animate="center"
-              exit="exit"
-              variants={{
-                enter: (dir: 1 | -1) => ({ opacity: 0, x: dir > 0 ? 40 : -40 }),
-                center: { opacity: 1, x: 0, transition: { duration: 0.4, ease: "easeOut" } },
-                exit: (dir: 1 | -1) => ({
-                  opacity: 0,
-                  x: dir > 0 ? -40 : 40,
-                  transition: { duration: 0.35, ease: "easeIn" },
-                }),
-              }}
-            >
-              <AnimatedTitle text={current.title} />
-              {current.kicker ? (
-                <motion.p
-                  className="w-[80%] mt-3 text-zinc-200"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4, duration: 0.4 }}
-                >
-                  {current.kicker}
-                </motion.p>
-              ) : null}
-            </motion.div>
-          </AnimatePresence>
+        <div className="w-[70%] perspective-[1000px]">
+          <h1 ref={titleRef} className="text-9xl font-thin text-white">
+            {current.title.toUpperCase()}
+          </h1>
+          {current.kicker ? (
+            <p ref={kickerRef} className="w-[80%] mt-3 text-5xl font-thin text-zinc-200">
+              {current.kicker}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       {/* Dots */}
@@ -74,10 +88,12 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           <button
             key={i}
             aria-label={`Ir a la diapositiva ${i + 1}`}
-            onClick={() => goTo(i, i > index ? 1 : -1)}
+            onClick={() => setIndex(i)}
             className={cn(
               "h-1.5 rounded-full transition-all",
-              i === index ? "w-6 bg-lime-500" : "w-3 bg-white/20 hover:bg-white/40",
+              i === index
+                ? "w-6 bg-lime-500"
+                : "w-3 bg-white/20 hover:bg-white/40",
             )}
           />
         ))}

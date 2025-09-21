@@ -1,16 +1,16 @@
 "use client"
-import { useLenis } from "@/app/contexts/LenisContext";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export default function Actions() {
-  const { scrollTo } = useLenis();
+ 
+
   
   return (
     <div className="flex flex-wrap gap-3">
       <Button 
-        onClick={() => scrollTo("proyectos")} 
+        onClick={() => console.log("ver proyectos")} 
         className="bg-lime-500 hover:bg-lime-500/90 text-black"
       >
         Ver proyectos

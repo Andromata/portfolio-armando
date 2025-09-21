@@ -9,12 +9,9 @@ import { cn } from "@/lib/utils"
 
 export default function Projects() {
   return (
-    <div className="container mx-auto px-4 py-20">
-      <div className="flex items-end justify-between mb-8">
-        <h2 className="text-3xl md:text-4xl font-bold">Proyectos</h2>
-        <p className="text-zinc-400 text-sm">Interactividad: tarjetas con efecto tilt y overlays grunge.</p>
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="w-full ">
+      <h2 className="w-full text-6xl md:text-6xl font-thin text-center">Proyectos</h2>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 px-7">
         {projects.map((p) => (
           <TiltCard key={p.title} href={p.href}>
             <div className="relative h-52">

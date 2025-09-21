@@ -14,8 +14,9 @@ export const profile = {
   ],
 }
 
-export const experiences = [
+export const experiences: Experience[] = [
   {
+    id: 0,
     company: "Dux Software",
     role: "Team Leader — Ssr Front-End Developer",
     period: "Febrero 2024 — Presente",
@@ -30,8 +31,10 @@ export const experiences = [
     ],
     tags: ["React", "Next.js", "SSR", "PrimeReact", "Atomic Design", "Jira", "Leadership"],
     logo: "/images/dux.png",
+    color: "#0864EB"
   },
   {
+    id: 1,
     company: "Mercado Libre",
     role: "Front-End Ssr Developer",
     period: "Noviembre 2021 — Febrero 2024",
@@ -46,8 +49,10 @@ export const experiences = [
     ],
     tags: ["React", "WebView", "Performance", "Onboarding", "Security", "Testing"],
     logo: "/images/ml.png",
+    color: "#FFE500"
   },
   {
+    id: 2,
     company: "Pluriza",
     role: "Front-End Developer",
     period: "Julio 2021 — Octubre 2024",
@@ -60,8 +65,10 @@ export const experiences = [
     ],
     tags: ["React", "WebView", "Performance", "Onboarding", "Security", "Testing"],
     logo: "/images/pluriza.png",
+    color: "#FFFFFF"
   },
   {
+    id: 3,
     company: "Freelance",
     role: "Full-Stack Developer",
     period: "Enero 2020 — Junio 2021",
@@ -75,15 +82,20 @@ export const experiences = [
     ],
     tags: ["React", "Node.js", "PostgreSQL", "JWT", "E-commerce", "SEO"],
     logo: "/images/freelance.png",
+    color: "#0B6C29"
   },
-] satisfies {
+];
+
+export type Experience = {
+  id: number
   company: string
   role: string
   period: string
   bullets: string[]
   tags?: string[]
   logo?: string
-}[]
+  color?: string
+}
 
 export const skills = {
   "Frontend": [
