@@ -1,36 +1,38 @@
 "use client"
 import SiteHeader from "@/components/site-header"
 
-import Skills from "@/components/skills"
+
 import Contact from "@/components/contact"
 import { HeroContainer } from "./_modules/_hero"
 import { Introduction } from "./_modules/_intro"
 import { Experience } from "./_modules/_experience"
 import { Projects } from "./_modules/_projects"
 import { useRef } from "react"
+import Skills from "./_modules/_skills/_components/Skills"
 
 export default function Page() {
- const mainContainerRef = useRef<HTMLDivElement>(null);
-  const currentYear = 2025;
 
   return (
-   <main ref={mainContainerRef} className="relative w-full bg-black text-zinc-200">
-      <section id="inicio" className="relative p-7">
+   <main className="relative w-full bg-black text-zinc-200">
+      {/* <section id="home" className="relative p-7">
         <HeroContainer />
       </section>
-      <section id="introduccion" className="relative">
+      <section id="intro" className="relative">
         <Introduction />
-      </section>
-      <section id="experiencia" className="relative">
-        <Experience />
-      </section>
-      <section id="proyectos" className="relative">
-        <Projects />
       </section>
       <section id="skills" className="relative">
         <Skills />
       </section>
-      <section id="contacto" className="relative">
+      <section id="experience" className="relative">
+        <Experience />
+      </section>
+      <section id="projects" className="relative">
+        <Projects />
+      </section> */}
+      {/* <section id="skills" className="relative">
+        <Skills />
+      </section> */}
+      {/* <section id="contact" className="relative">
         <Contact />
       </section>
       <footer className="relative border-t border-white/5">
@@ -40,7 +42,7 @@ export default function Page() {
             <p className="text-xs">Interactividad sutil: spotlight, tilt cards, transiciones y texturas grunge.</p>
           </div>
         </div>
-      </footer>
+      </footer> */}
     </main>
     )
 }

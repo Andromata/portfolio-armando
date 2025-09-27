@@ -20,6 +20,7 @@ export const experiences: Experience[] = [
     company: "Dux Software",
     role: "Team Leader — Ssr Front-End Developer",
     period: "Febrero 2024 — Presente",
+    description: "Migré el CRM corporativo a ReactJS 19 y NextJS 14 con SSR y Atomic Design.",
     bullets: [
       "Migré el CRM corporativo a ReactJS 19 y NextJS 14 con SSR y Atomic Design.",
       "Definí el scaffolding para una arquitectura escalable.",
@@ -38,6 +39,7 @@ export const experiences: Experience[] = [
     company: "Mercado Libre",
     role: "Front-End Ssr Developer",
     period: "Noviembre 2021 — Febrero 2024",
+    description: "Refactoricé y optimicé el módulo “Beneficios” en Mercado Pago con análisis de flujo de datos.",
     bullets: [
       "Refactoricé y optimicé el módulo “Beneficios” en Mercado Pago con análisis de flujo de datos.",
       "Mejoré código y performance aplicando buenas prácticas y metodologías.",
@@ -56,6 +58,7 @@ export const experiences: Experience[] = [
     company: "Pluriza",
     role: "Front-End Developer",
     period: "Julio 2021 — Octubre 2024",
+    description: "Desarrollé una tienda online para venta de productos.",
     bullets: [
       "Desarrollé una tienda online para venta de productos.",
       "Genere componentes reutilizables con Reactjs y pure css.",
@@ -72,6 +75,7 @@ export const experiences: Experience[] = [
     company: "Freelance",
     role: "Full-Stack Developer",
     period: "Enero 2020 — Junio 2021",
+    description: "Desarrollé aplicaciones web completas desde cero usando React y Node.js.",
     bullets: [
       "Desarrollé aplicaciones web completas desde cero usando React y Node.js.",
       "Implementé sistemas de autenticación y autorización con JWT.",
@@ -91,6 +95,7 @@ export type Experience = {
   company: string
   role: string
   period: string
+  description: string
   bullets: string[]
   tags?: string[]
   logo?: string
