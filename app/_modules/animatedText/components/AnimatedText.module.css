@@ -1,0 +1,18 @@
+.animatedText {
+  position: relative;
+  width: 60%;
+  margen: 0 auto;
+  color: #4f4f4f;
+  font-size: clamp(2rem, 5vw, 3rem);
+  --clip-value: 100%;
+}
+
+.animatedText::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #dfdcff;
+  clip-path: inset(0 0 var(--clip-value) 0);
+  will-change: clip-path;
+}

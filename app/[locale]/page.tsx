@@ -1,7 +1,7 @@
 'use client'
 
 import { useGSAP } from '@gsap/react'
-import AnimatedText from '../components/AnimatedText'
+import AnimatedText from '../_modules/animatedText/components/AnimatedText'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import gsap from 'gsap'
@@ -9,55 +9,14 @@ import gsap from 'gsap'
 import { useTranslations } from 'next-intl'
 import { Hero } from '../_modules/hero'
 import { ProgressBar } from '../_modules/Fixed'
+import { About } from '../_modules/about'
+import { WhatIDo } from '../_modules/whatIDo'
 
 export default function Home() {
 
 
   const tAbout = useTranslations('default.about')
 
-  useGSAP(() => {
-    ScrollTrigger.create({
-      trigger: ".services",
-      start: "top bottom",
-      end: "top top",
-      scrub: 1,
-      onUpdate: (self) => {
-        const headers = document.querySelectorAll('.services-header');
-        gsap.set(headers[0], { x: `${100 - self.progress * 100}%` })
-        gsap.set(headers[1], { x: `${-100 + self.progress * 100}%` })
-        gsap.set(headers[2], { x: `${100 - self.progress * 100}%` })
-      }
-    });
-
-    ScrollTrigger.create({
-      trigger: ".services",
-      start: "top top",
-      end: `+=${window.innerHeight * 1.99}`,
-      pin: true,
-      scrub: 1,
-      pinSpacing: false,
-      onUpdate: (self) => {
-        const headers = document.querySelectorAll('.services-header');
-
-        if (self.progress < 0.5) {
-          const yProgress = self.progress / 0.5;
-          console.log(yProgress, 'yProgress');
-          gsap.set(headers[0], { y: `${yProgress * 100}%` });
-          gsap.set(headers[2], { y: `${yProgress * -100}%` });
-        } else {
-          gsap.set(headers[0], { y: "100%" });
-          gsap.set(headers[2], { y: "-100%" });
-
-          const scaleProgress = (self.progress - 0.5) / 0.5;
-          const minScale = window.innerWidth < 1000 ? 0.3 : 0.1;
-          const scale = 1 - scaleProgress * (1 - minScale);
-
-          headers.forEach((header) => gsap.set(header, { scale }));
-        }
-      }
-    });
-
-  }, []);
 
   useGSAP(() => {
     const workItemImage = document.querySelector('.work-item-img') as HTMLDivElement;
@@ -108,38 +67,21 @@ export default function Home() {
 
   }, []);
 
-
   return (
-    <main className="min-h-screen w-full overflow-hidden">
+    <main id="main" className="min-h-screen w-full overflow-hidden bg-[#000000]">
       <ProgressBar />
       <Hero />
-      <section id="about-section" className="about pt-[200px]">
-        <AnimatedText className="animate-text">
-          {tAbout('description')}
-        </AnimatedText>
-      </section>
+      <WhatIDo />
+      {/* <About /> */}
 
-      <section id="services-section" className="services">
-        <div className="services-header"><img src="whatido.svg" /></div>
-        <div className="services-header"><img src="whatido.svg" /></div>
-        <div className="services-header"><img src="whatido.svg" /></div>
-      </section>
-
-      <section className="services-copy">
-        <AnimatedText className="animate-text">
+      <section id="services-copy" className="services-copy">
+        <AnimatedText containerId="#services-copy">
           A multidisciplinary professional combining expertise in programming and graphic design, focused on building seamless digital experiences. Passionate about co-creating identities that connect ideas, visuals, and technology to deliver meaningful impact.
         </AnimatedText>
       </section>
 
-      <section className="work-item w-full">
-        <div className="work-item-img"><img className="object-cover object-[10%_0%]" src="profile-one.png" /></div>
-        <div className="work-item-name"><h1 className="text-white text-8xl/1 font-bold uppercase">UX/UI Designer</h1></div>
-      </section>
-
-      <section className="outro">
-        <div className="outro-img">
-          <img src="profile-two.png" />
-        </div>
+      <section className="w-full p-[8rem] mt-[500px]">
+        <div className="rounded-2xl overflow-hidden w-[300px] h-[300px]"><img className="object-cover object-[10%_0%]" src="profile-two.png" /></div>
       </section>
 
     </main>

@@ -1,0 +1,32 @@
+.services {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.servicesHeader {
+  position: relative;
+  width: 100%;
+  padding: 0 2rem;
+  background-color: #lalala;
+  will-change: transform;
+}
+
+.servicesHeader img {
+  object-fit: contain;
+}
+
+.servicesHeader:nth-child(1),
+.servicesHeader:nth-child(3) {
+  transform: translateX(100%) translateY(0%);
+}
+
+.servicesHeader:nth-child(2) {
+  transform: translateX(-100%) translateY(0%);
+  z-index: 2;
+}

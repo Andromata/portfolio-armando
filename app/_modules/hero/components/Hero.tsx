@@ -12,7 +12,6 @@ const manrope = Manrope({
   weight: ['200', '300', '400', '500', '600', '700', '800'],
 });
 
-
 const Hero = () => {
   const heroFirstRef = useRef<HTMLDivElement>(null);
   const heroSecondRef = useRef<HTMLDivElement>(null);
@@ -50,28 +49,31 @@ const Hero = () => {
   const {
     currentSection,
     setIsAnimating,
-    heroInit,
-    titleInit,
-    descriptionInit,
-    imageInit,
+    initializeHero,
     goNext,
     goPrev,
   } = useHeroAnimation({ sections });
 
   useGSAP(() => {
     const tl = gsap.timeline();
-
-    heroInit({ tl });
-    titleInit({ tl });
-    descriptionInit({ tl });
-    imageInit({ tl });
-
+    initializeHero({ tl });
     setIsAnimating(false);
   }, []);
 
   return (
     <div id="hero-section" className={styles.heroContainer}>
       <NotchWrapper goPrev={goPrev} goNext={goNext}>
+        {sections.map((section) => {
+          const zIndex = (sections.length - section.index) * -1;
+          return (
+            <div key={section.id} className={`${styles.hero} ${styles.closedHero}`} ref={section.ref}>
+              <div className="absolute top-0 left-0 w-full h-full">
+                {section.image && <img id={section.id + '-img'} src={section.image} alt={section.description} />}
+                {section.video && <video id={section.id + '-video'} src={section.video} autoPlay loop muted playsInline className="object-cover w-full h-full" style={{ filter: 'brightness(5)' }} />}
+              </div>
+            </div>
+          )
+        })}
 
         <h1 id="hero-title" className={`${styles.heroTitle} ${manrope.className}`} >
           {currentSection.title}
@@ -80,18 +82,6 @@ const Hero = () => {
         <span id="hero-description" className={`${styles.heroDescription} ${manrope.className}`} >
           {currentSection.description}
         </span>
-
-        {sections.map((section) => {
-          const zIndex = (sections.length - section.index) * -1;
-          return (
-            <div key={section.id} className={`${styles.hero} ${styles.closedHero} z-[${zIndex}]`} ref={section.ref}>
-              <div className="absolute top-0 left-0 w-full h-full">
-                {section.image && <img id={section.id + '-img'} src={section.image} alt={section.description} />}
-                {section.video && <video id={section.id + '-video'} src={section.video} autoPlay loop muted playsInline className="object-cover w-full h-full" />}
-              </div>
-            </div>
-          )
-        })}
 
       </NotchWrapper>
     </div>
