@@ -3,11 +3,12 @@
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { TextPlugin } from 'gsap/TextPlugin';
 import { SplitText } from 'gsap/SplitText';
-import { useLenis } from 'lenis/react'; // Hook para obtener la instancia de Lenis
+import { useLenis } from 'lenis/react';
 
 // Registra plugins de GSAP
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText, TextPlugin);
 
 export default function GsapInitializer() {
   const lenis = useLenis(ScrollTrigger.update); // Hook para acceder a la instancia de Lenis

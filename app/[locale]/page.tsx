@@ -5,11 +5,15 @@ import AnimatedText from '../components/AnimatedText'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import gsap from 'gsap'
+
 import { useTranslations } from 'next-intl'
+import { Hero } from '../_modules/hero'
+import { ProgressBar } from '../_modules/Fixed'
 
 export default function Home() {
 
-  const t = useTranslations('home')
+
+  const tAbout = useTranslations('default.about')
 
   useGSAP(() => {
     ScrollTrigger.create({
@@ -104,25 +108,18 @@ export default function Home() {
 
   }, []);
 
+
   return (
-    <main className="min-h-screen">
-
-      <section className="hero">
-        <h1 className="text-white text-8xl/1 font-bold uppercase">{t('header')}</h1>
-      </section>
-
-      <section className="work-item">
-        <div className="work-item-img"><img className="object-cover object-[10%_0%]" src="profile-one.png" /></div>
-        <div className="work-item-name"><h1 className="text-white text-8xl/1 font-bold uppercase">UX/UI Designer</h1></div>
-      </section>
-
-      <section className="about">
+    <main className="min-h-screen w-full overflow-hidden">
+      <ProgressBar />
+      <Hero />
+      <section id="about-section" className="about pt-[200px]">
         <AnimatedText className="animate-text">
-          A multidisciplinary professional combining expertise in programming and graphic design, focused on building seamless digital experiences. Passionate about co-creating identities that connect ideas, visuals, and technology to deliver meaningful impact.
+          {tAbout('description')}
         </AnimatedText>
       </section>
 
-      <section className="services">
+      <section id="services-section" className="services">
         <div className="services-header"><img src="whatido.svg" /></div>
         <div className="services-header"><img src="whatido.svg" /></div>
         <div className="services-header"><img src="whatido.svg" /></div>
@@ -132,6 +129,11 @@ export default function Home() {
         <AnimatedText className="animate-text">
           A multidisciplinary professional combining expertise in programming and graphic design, focused on building seamless digital experiences. Passionate about co-creating identities that connect ideas, visuals, and technology to deliver meaningful impact.
         </AnimatedText>
+      </section>
+
+      <section className="work-item w-full">
+        <div className="work-item-img"><img className="object-cover object-[10%_0%]" src="profile-one.png" /></div>
+        <div className="work-item-name"><h1 className="text-white text-8xl/1 font-bold uppercase">UX/UI Designer</h1></div>
       </section>
 
       <section className="outro">

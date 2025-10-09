@@ -6,7 +6,23 @@ module.exports = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      perspective: {
+        '500': '500px',
+        '1000': '1000px',
+      },
+    },
   },
-  plugins: [],
+  plugins: [
+    function({ matchUtilities, theme }) {
+      matchUtilities(
+        {
+          perspective: (value) => ({
+            perspective: value,
+          }),
+        },
+        { values: theme('perspective') }
+      )
+    },
+  ],
 }

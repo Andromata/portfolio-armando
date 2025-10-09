@@ -1,0 +1,99 @@
+.notchContainer {
+  position: relative;
+  margin: 40px auto;
+  width: 100%;
+  height: 100%;
+  border-radius: 50px;
+  background-color: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.notchButton {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 42px;
+  background-color: var(--notch-color);
+  transition: width 0.3s ease;
+
+  &:hover {
+    width: 35px;
+    color: rgb(209, 0, 209);
+  }
+}
+
+.notchLeft {
+  left: 0;
+  border-radius: 0 28px 28px 0;
+}
+
+.notchRight {
+  right: 0;
+  border-radius: 28px 0 0 28px;
+}
+
+/* Estilos base comunes para los pseudo-elementos */
+.notchLeft::before,
+.notchLeft::after,
+.notchRight::before,
+.notchRight::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--corner-size) * 2);
+  height: var(--corner-size);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Esquinas del notch izquierdo */
+.notchLeft::before,
+.notchLeft::after {
+  left: 0;
+}
+
+.notchLeft::before {
+  bottom: calc(var(--corner-size) * -1);
+  background-image: radial-gradient(
+    circle at 100% 100%,
+    transparent calc(var(--corner-size) - 1px),
+    var(--notch-color) var(--corner-size)
+  );
+}
+
+.notchLeft::after {
+  bottom: 100%;
+  background-image: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--corner-size) - 1px),
+    var(--notch-color) var(--corner-size)
+  );
+}
+
+/* Esquinas del notch derecho */
+.notchRight::before,
+.notchRight::after {
+  right: calc(var(--corner-size) * -1);
+}
+
+.notchRight::before {
+  top: calc(var(--corner-size) * -1);
+  background-image: radial-gradient(
+    circle at 0% 0%,
+    transparent calc(var(--corner-size) - 1px),
+    var(--notch-color) var(--corner-size)
+  );
+}
+
+.notchRight::after {
+  top: 100%;
+  background-image: radial-gradient(
+    circle at 0% 100%,
+    transparent calc(var(--corner-size) - 1px),
+    var(--notch-color) var(--corner-size)
+  );
+}

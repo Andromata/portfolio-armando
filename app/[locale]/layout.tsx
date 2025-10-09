@@ -32,7 +32,7 @@ export default async function RootLayout({
 
   return (
     <html>
-      <body className={`bg-black text-white ${manrope.className}`} suppressHydrationWarning={true}>
+      <body className={`bg-black text-white bodyClass ${manrope.className}`} suppressHydrationWarning={true}>
         <SmoothScroll>
           <NextIntlClientProvider>
             {children}

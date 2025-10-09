@@ -1,5 +1,21 @@
 {
-  "home": {
-    "header": "¡Bienvenido a la DEMO!"
+  "default": {
+    "about": {
+      "description": "Soy un profesional multidisciplinario que combina diseño, desarrollo y branding para crear experiencias digitales fluidas. Me apasiona co-crear identidades que conecten ideas, visuales y tecnología, transmitiendo autenticidad y generando un impacto significativo."
+    },
+    "nav": {
+      "branding": {
+        "title": "Branding",
+        "description": "Creo identidades que comunican propósito y emoción. Cada marca es una historia visual diseñada para conectar y dejar huella en su audiencia."
+      },
+      "design": {
+        "title": "Diseño",
+        "description": "Transformo ideas en piezas visuales que inspiran. Diseño con intención para comunicar mensajes claros y fortalecer la presencia de tu marca."
+      },
+      "development": {
+        "title": "Desarrollo",
+        "description": "Construyo experiencias digitales que unen estética y funcionalidad. Sitios y aplicaciones pensadas para conectar con las personas y potenciar tu marca."
+      }
+    }
   }
 }
