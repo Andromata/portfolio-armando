@@ -1,0 +1,21 @@
+{
+  "default": {
+    "about": {
+      "description": "I am a multidisciplinary professional who combines design, development, and branding to create seamless digital experiences. I am passionate about co-creating identities that connect ideas, visuals, and technology, conveying authenticity and generating a significant impact."
+    },
+    "nav": {
+      "branding": {
+        "description": "Build an identity that resonates with your audience",
+        "title": "Branding"
+      },
+      "design": {
+        "description": "Graphic stories to communicate powerful ideas",
+        "title": "Design"
+      },
+      "development": {
+        "description": "Unique digital experiences to connect",
+        "title": "Development"
+      }
+    }
+  }
+}

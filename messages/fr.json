@@ -1,0 +1,21 @@
+{
+  "default": {
+    "about": {
+      "description": "Je suis un professionnel multidisciplinaire qui combine design, développement et branding pour créer des expériences numériques fluides. Je suis passionné par la co-création d'identités qui relient idées, visuels et technologie, transmettant authenticité et générant un impact significatif."
+    },
+    "nav": {
+      "branding": {
+        "description": "Construire une identité qui résonne avec votre audience",
+        "title": "Marque"
+      },
+      "design": {
+        "description": "Récits graphiques pour communiquer des idées puissantes",
+        "title": "Conception"
+      },
+      "development": {
+        "description": "Expériences numériques uniques pour connecter",
+        "title": "Développement"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "default": {
+    "about": {
+      "description": "Ich bin ein multidisziplinärer Profi, der Design, Entwicklung und Branding kombiniert, um nahtlose digitale Erlebnisse zu schaffen. Ich bin leidenschaftlich daran interessiert, Identitäten mitzugestalten, die Ideen, visuelle Elemente und Technologie verbinden, Authentizität vermitteln und einen bedeutenden Einfluss erzeugen."
+    },
+    "nav": {
+      "branding": {
+        "description": "Eine Identität aufbauen, die mit deinem Publikum resoniert",
+        "title": "Markenbildung"
+      },
+      "design": {
+        "description": "Grafische Erzählungen zur Kommunikation kraftvoller Ideen",
+        "title": "Design"
+      },
+      "development": {
+        "description": "Einzigartige digitale Erlebnisse zur Verbindung",
+        "title": "Entwicklung"
+      }
+    }
+  }
+}
