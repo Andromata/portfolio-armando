@@ -40,7 +40,6 @@ const AnimatedText = ({ children, containerId }: AnimatedTextProps) => {
       pinSpacing: false,
       onUpdate: (self) => {
         const clipValue = Math.max(0, 100 - self.progress * 100);
-        console.log(clipValue, 'clipValue');
         element.style.setProperty("--clip-value", `${clipValue - 50}%`);
       }
     });

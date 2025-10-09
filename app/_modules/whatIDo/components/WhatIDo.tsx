@@ -33,7 +33,6 @@ const WhatIDo = () => {
 
         if (self.progress < 0.5) {
           const yProgress = self.progress / 0.5;
-          console.log(yProgress, 'yProgress');
           gsap.set(headers[0], { y: `${yProgress * 100}%` });
           gsap.set(headers[2], { y: `${yProgress * -100}%` });
         } else {
