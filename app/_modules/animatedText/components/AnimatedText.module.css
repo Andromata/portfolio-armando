@@ -1,10 +1,11 @@
 .animatedText {
   position: relative;
-  width: 60%;
+  width: 80%;
   margen: 0 auto;
   color: #4f4f4f;
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1rem, 5vw, 3rem);
   --clip-value: 100%;
+  text-align: center;
 }
 
 .animatedText::before {

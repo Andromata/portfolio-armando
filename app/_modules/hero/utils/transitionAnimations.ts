@@ -42,7 +42,7 @@ const TRANSITION_CONFIG = {
     },
     TITLE_MOUNT: {
       from: { y: -100, x: -10, scale: 1, rotation: 0, opacity: 0 },
-      to: { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }
+      to: { y: 0, x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }
     },
   },
   PREV: {
@@ -71,7 +71,7 @@ const TRANSITION_CONFIG = {
     },
     TITLE_MOUNT: {
       from: { y: 100, x: 10, scale: 1, rotation: 0, opacity: 0 },
-      to: { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }
+      to: { y: 0, x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }
     },
   },
   DESCRIPTION: {
@@ -93,6 +93,20 @@ const TRANSITION_CONFIG = {
   }
 } as const;
 
+const TRANSITION_CONFIG_MOBILE = {
+  NEXT: {
+    HERO_UNMOUNT: {
+      rotation: 0,
+      x: 0,
+      y: 0,
+      scale: 1,
+      duration: 1,
+      opacity: 0,
+      ease: "power4.inOut",
+    },
+  },
+}
+
 // 🎯 Compositor: Timeline completo de transición Next
 export const createNextTransitionTimeline = (
   currentHero: HTMLElement,
@@ -103,8 +117,12 @@ export const createNextTransitionTimeline = (
 ) => {
   const tl = gsap.timeline({ onComplete });
 
-  // Fase 1: Salida de elementos actuales (paralelo)
-  gsap.to(currentHero, TRANSITION_CONFIG.NEXT.HERO_UNMOUNT);
+  if (window.innerWidth < 600) {
+    gsap.to(currentHero, TRANSITION_CONFIG_MOBILE.NEXT.HERO_UNMOUNT);
+  } else {
+    // Fase 1: Salida de elementos actuales (paralelo)
+    gsap.to(currentHero, TRANSITION_CONFIG.NEXT.HERO_UNMOUNT);
+  }
   gsap.to(["#hero-title", "#hero-description"], TRANSITION_CONFIG.NEXT.TEXT_UNMOUNT);
 
   // Fase 2: Entrada del nuevo hero

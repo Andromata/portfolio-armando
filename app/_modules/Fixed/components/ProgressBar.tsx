@@ -14,8 +14,9 @@ const ProgressBar = () => {
 
   const sections = [
     { id: 'hero-section', index: 0 },
-    { id: 'about-section', index: 1 },
-    { id: 'services-section', index: 2 },
+    { id: 'services-section', index: 1 },
+    { id: 'about-section', index: 2 },
+    { id: 'gallery-section', index: 3 },
   ]
 
   useEffect(() => {
@@ -54,7 +55,7 @@ const ProgressBar = () => {
   }
 
   return (
-    <section className="fixed top-10 left-5 h-20 w-[15px] z-20">
+    <section className="w-[15px]">
       <div className={styles.progressBars}>
         {sections.map((section, index) => (
           <div
@@ -62,9 +63,8 @@ const ProgressBar = () => {
             ref={(el) => {
               progressBarsRef.current[index] = el
             }}
-            className={`${styles.progressBar} ${
-              activeSection === index ? styles.progressBarActive : ''
-            }`}
+            className={`${styles.progressBar} ${activeSection === index ? styles.progressBarActive : ''
+              }`}
             onClick={() => scrollToSection(section.id)}
             title={`Ir a ${section.id.replace('-section', '')}`}
           />

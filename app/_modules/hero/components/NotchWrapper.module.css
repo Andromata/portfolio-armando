@@ -1,5 +1,21 @@
 .notchContainer {
   position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background-color: none;
+  overflow: hidden;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  justify-content: flex-end;
+  text-align: center;
+}
+
+@media (min-width: 1200px) {
+.notchContainer {
+  position: relative;
   margin: 40px auto;
   width: 100%;
   height: 100%;
@@ -9,6 +25,18 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  isolation: isolate;
+}
+}
+
+.notchContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/grain.jpg") center/cover no-repeat;
+  mix-blend-mode: screen; /* probá: multiply, soft-light, screen, etc */
+  opacity: 0.15; /* ajustá intensidad */
+  pointer-events: none; /* no bloquea clicks */
 }
 
 .notchButton {

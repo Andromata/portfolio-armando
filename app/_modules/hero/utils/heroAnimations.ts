@@ -4,7 +4,7 @@ import { Section } from "./types";
 
 const ANIMATION_CONFIG = {
   NOTCH: {
-    INITIAL: { width: "150px", height: "60px", borderRadius: "50px", backgroundColor: "#584BFF" },
+    INITIAL: { width: "150px", height: "60px", borderRadius: "50px", backgroundColor: "#584BFF", opacity: 1 },
     PULSE: { scale: 1.05, duration: 0.5, repeat: 3, yoyo: true },
     EXPAND: { width: "100%", height: "100%", scale: 1, duration: 1.2 },
     BUTTON: {
@@ -28,6 +28,18 @@ const ANIMATION_CONFIG = {
   },
 } as const;
 
+const ANIMATION_CONFIG_MOBILE = {
+  NOTCH: {
+    INITIAL: { width: "150px", height: "30px", borderRadius: "50px", backgroundColor: "#584BFF", opacity: 1 },
+    PULSE: { scale: 1.05, duration: 0.5, repeat: 3, yoyo: true },
+    EXPAND: { width: "100%", height: "100%", scale: 1, duration: 1.2, borderRadius: "0px" },
+    BUTTON: {
+      INITIAL: { width: "0", height: "0", opacity: 0 },
+      EXPAND: { width: "30px", height: "42px", duration: 0.3, ease: "power4.inOut", opacity: 1 },
+    }
+  },
+}
+
 export const createNotchAnimation = (target: string) => {
   const tl = gsap.timeline();
 
@@ -35,6 +47,14 @@ export const createNotchAnimation = (target: string) => {
   tl.to(target, ANIMATION_CONFIG.NOTCH.PULSE,);
   tl.to(target, ANIMATION_CONFIG.NOTCH.EXPAND);
 
+  return tl;
+};
+
+export const createNotchAnimationMobile = (target: string) => {
+  const tl = gsap.timeline();
+  tl.set(target, ANIMATION_CONFIG_MOBILE.NOTCH.INITIAL);
+  tl.to(target, ANIMATION_CONFIG_MOBILE.NOTCH.PULSE);
+  tl.to(target, ANIMATION_CONFIG_MOBILE.NOTCH.EXPAND);
   return tl;
 };
 
@@ -85,10 +105,13 @@ export const createDescriptionAnimation = (selector: string) => {
 // Compositor principal
 export const createHeroIntroTimeline = (sections: Section[]) => {
   const masterTl = gsap.timeline();
-  
-  // Fase 1: Animación de la pill
+  if (window.innerWidth < 600) {
+    masterTl.add(createNotchAnimationMobile("#notch-wrapper"));
+  } else {
+   // Fase 1: Animación de la pill
   masterTl.add(createNotchAnimation("#notch-wrapper"));
-  
+  }
+
   // Fase 2: Reveal del hero e imagen (casi simultáneas)
   masterTl.add("heroRevealStart");
   masterTl.add(createHeroRevealAnimation(sections[0].ref.current!), "heroRevealStart");
@@ -96,6 +119,7 @@ export const createHeroIntroTimeline = (sections: Section[]) => {
   masterTl.add(createTitleAnimation("#hero-title"), "heroRevealStart+=0.5");
   masterTl.add(createDescriptionAnimation("#hero-description"), "heroRevealStart+=1");
   masterTl.add(createNotchButtonAnimation(["#notch-button-left", "#notch-button-right"]), "heroRevealStart+=2");
+  
   
   return masterTl;
 };

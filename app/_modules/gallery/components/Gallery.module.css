@@ -1,0 +1,29 @@
+.gallery {
+  width: 100%;
+  background: var(--primary-color-light);
+  display: flex;
+  border-radius: 2vw;
+  gap: 2vw;
+  padding: 1vw;
+  box-sizing: border-box;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* desde pantallas medianas hacia arriba */
+@media (min-width: 900px) {
+  .gallery {
+    height: 80svh;
+    width: 100%;
+    background: var(--primary-color-light);
+    display: flex;
+    flex-direction: row;
+    gap: 2vw;
+    padding: 2vw;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+  }
+}

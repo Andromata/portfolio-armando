@@ -30,11 +30,13 @@ export default async function RootLayout({
     notFound();
   }
 
+  const messages = (await import(`@/messages/${locale}.json`)).default;
+
   return (
-    <html>
+    <html lang={locale}>
       <body className={`bg-black text-white bodyClass ${manrope.className}`} suppressHydrationWarning={true}>
         <SmoothScroll>
-          <NextIntlClientProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
             {children}
           </NextIntlClientProvider>
         </SmoothScroll>

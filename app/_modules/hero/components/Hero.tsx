@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import gsap from "gsap";
-import { useTranslations } from "next-intl";
 import { useGSAP } from "@gsap/react";
+import { useTranslations } from "next-intl";
 import { Manrope } from "next/font/google";
 import { useHeroAnimation } from "../hooks";
 import styles from './Hero.module.css';
 import NotchWrapper from "./NotchWrapper";
+import { HeroDesign, HeroDevelopment, HeroBranding } from "./HerosContent";
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -26,23 +27,36 @@ const Hero = () => {
       title: t('design.title'),
       description: t('design.description'),
       image: '/hero-1-mq.gif',
+      component: <HeroDesign />,
       ref: heroFirstRef,
+      style: {
+        background: '#433896',
+        backgroundGradient: 'linear-gradient(-45deg,rgba(67, 56, 150, 1) 0%, rgba(92, 164, 122, 1) 100%)',
+      }
     },
     {
       index: 1,
       id: 'development',
       title: t('development.title'),
       description: t('development.description'),
-      video: 'coding.mp4',
+      component: <HeroDevelopment />,
       ref: heroSecondRef,
+      style: {
+        background: '#B0FAF7',
+        backgroundGradient: 'linear-gradient(-45deg,rgba(176, 250, 247, 1) 0%, rgba(212, 152, 168, 1) 100%)',
+      }
     },
     {
       index: 2,
       id: 'branding',
       title: t('branding.title'),
       description: t('branding.description'),
-      image: '/connect.jpg',
+      component: <HeroBranding />,
       ref: heroThirdRef,
+      style: {
+        background: '#433896',
+        backgroundGradient: 'linear-gradient(-45deg,rgba(67, 56, 150, 1) 0%, rgba(212, 152, 168, 1) 100%)',
+      }
     },
   ];
 
@@ -67,9 +81,8 @@ const Hero = () => {
           const zIndex = (sections.length - section.index) * -1;
           return (
             <div key={section.id} className={`${styles.hero} ${styles.closedHero}`} ref={section.ref}>
-              <div className="absolute top-0 left-0 w-full h-full">
-                {section.image && <img id={section.id + '-img'} src={section.image} alt={section.description} />}
-                {section.video && <video id={section.id + '-video'} src={section.video} autoPlay loop muted playsInline className="object-cover w-full h-full" style={{ filter: 'brightness(5)' }} />}
+              <div className={`${styles.gradientContainer} absolute top-0 left-0 w-full h-full`} style={{ background: section.style.backgroundGradient }}>
+                {section.component}
               </div>
             </div>
           )

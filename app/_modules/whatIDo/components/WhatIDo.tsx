@@ -6,7 +6,7 @@ import styles from "./WhatIDo.module.css";
 
 const WhatIDo = () => {
 
-  
+
   useGSAP(() => {
     ScrollTrigger.create({
       trigger: "#services-section",
@@ -49,7 +49,7 @@ const WhatIDo = () => {
     });
 
   }, []);
-  
+
   return (
     <section id="services-section" className={styles.services}>
       <div className={`service-header ${styles.servicesHeader}`}><img src="whatido.svg" /></div>

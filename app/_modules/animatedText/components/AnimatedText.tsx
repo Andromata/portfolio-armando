@@ -20,27 +20,16 @@ const AnimatedText = ({ children, containerId }: AnimatedTextProps) => {
     if (!element) return;
 
     element.setAttribute("data-text", element.textContent?.trim() || "");
-    ScrollTrigger.create({
-      trigger: containerId,
-      start: "top 50%",
-      end: "top top",
-      scrub: 1,
-      onUpdate: (self) => {
-        const clipValue = Math.max(0, 100 - self.progress * 50);
-        element.style.setProperty("--clip-value", `${clipValue}%`);
-      }
-    });
 
     ScrollTrigger.create({
       trigger: containerId,
-      start: "top top",
-      end: `+=${window.innerHeight * 1}`,
-      pin: true,
+      start: "top 50%",
+      end: "top 30%",
       scrub: 1,
       pinSpacing: false,
       onUpdate: (self) => {
         const clipValue = Math.max(0, 100 - self.progress * 100);
-        element.style.setProperty("--clip-value", `${clipValue - 50}%`);
+        element.style.setProperty("--clip-value", `${clipValue}%`);
       }
     });
 
