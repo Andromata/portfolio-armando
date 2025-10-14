@@ -88,7 +88,7 @@ const Hero = () => {
         })}
 
         <h1 id="hero-title" className={`${styles.heroTitle} ${manrope.className}`} >
-          {currentSection.title}
+          {currentSection.title}TEST2
         </h1>
 
         <span id="hero-description" className={`${styles.heroDescription} ${manrope.className}`} >
