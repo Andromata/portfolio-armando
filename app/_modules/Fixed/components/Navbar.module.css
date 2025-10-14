@@ -1,4 +1,10 @@
 .navbar {
-  @apply md:h-[100px] md:bg-black md:px-20 md:gap-[50px];
-  @apply fixed top-0 z-10 flex flex-row text-white w-[100%] h-[70px] p-[4vw];
+  /* Base - Móvil */
+  @apply fixed top-0 z-10 flex flex-row text-white w-full h-[70px] p-[4vw] items-center;
+  
+  /* Tablet/Desktop (768px+) */
+  @apply md:bg-black md:gap-[50px] md:p-[2vw];
+  
+  /* Desktop grande (1280px+) - padding fijo */
+  @apply xl:px-20 xl:py-[1.5vw];
 }

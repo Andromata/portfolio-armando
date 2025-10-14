@@ -30,9 +30,9 @@ const ANIMATION_CONFIG = {
 
 const ANIMATION_CONFIG_MOBILE = {
   NOTCH: {
-    INITIAL: { width: "150px", height: "30px", borderRadius: "50px", backgroundColor: "#584BFF", opacity: 1 },
+    INITIAL: { width: "100%", height: "0%", borderRadius: "0 0 50px 50px", backgroundColor: "#584BFF", opacity: 1 },
     PULSE: { scale: 1.05, duration: 0.5, repeat: 3, yoyo: true},
-    EXPAND: { width: "100%", height: "100%", scale: 1, duration: 1, borderRadius: "0 0 50px 50px", ease: "power4.inOut"},
+    EXPAND: { width: "100%", height: "100%", scale: 1, duration: 1, ease: "power4.inOut"},
     BUTTON: {
       INITIAL: { width: "0", height: "0", opacity: 0},
       EXPAND: { width: "30px", height: "42px", duration: 0.3, ease: "power4.inOut", opacity: 1},
@@ -106,6 +106,7 @@ export const createHeroRevealAnimation = (target: HTMLElement) => {
   tl.to(target, ANIMATION_CONFIG.HERO.REVEAL);
   tl.set("#notch-wrapper", { 
     backgroundColor: "transparent",
+    "--grain-opacity": 0.15,
     onComplete: () => {
       gsap.set(target, { clearProps: "willChange" });
     }

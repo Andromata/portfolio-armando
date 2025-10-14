@@ -3,41 +3,36 @@
   margin: 0;
   width: 100%;
   height: 100%;
-  background-color: none;
-  overflow: hidden;
+  background-color: transparent;
   opacity: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  isolation: isolate;
   justify-content: flex-end;
+  isolation: isolate;
   text-align: center;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  --grain-opacity: 0;
 }
 
 @media (min-width: 1200px) {
-.notchContainer {
-  position: relative;
-  margin: 40px auto;
-  width: 100%;
-  height: 100%;
-  border-radius: 50px;
-  background-color: none;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  isolation: isolate;
-}
+  .notchContainer {
+    position: relative;
+    margin: 40px auto;
+    width: 100%;
+    height: 100%;
+    border-radius: 50px;
+    background-color: transparent;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    isolation: isolate;
+  }
 }
 
-.notchContainer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("/grain.jpg") center/cover no-repeat;
-  mix-blend-mode: screen; /* probá: multiply, soft-light, screen, etc */
-  opacity: 0.15; /* ajustá intensidad */
-  pointer-events: none; /* no bloquea clicks */
-}
 
 .notchButton {
   position: absolute;

@@ -13,10 +13,9 @@ const ProgressBar = () => {
   const progressBarsRef = useRef<(HTMLDivElement | null)[]>([])
 
   const sections = [
-    { id: 'hero-section', index: 0 },
-    { id: 'services-section', index: 1 },
-    { id: 'about-section', index: 2 },
-    { id: 'gallery-section', index: 3 },
+    { id: 'hero-section', index: 0, offset: 0 },
+    { id: 'services-section', index: 1, offset: 0 },
+    { id: 'gallery-section', index: 2, offset: 0 },
   ]
 
   useEffect(() => {
@@ -39,7 +38,7 @@ const ProgressBar = () => {
     }
   }, [])
 
-  const scrollToSection = (sectionId: string) => {
+  const scrollToSection = (sectionId: string, offset: number) => {
     const element = document.getElementById(sectionId)
     if (!element) return
 
@@ -48,7 +47,7 @@ const ProgressBar = () => {
       duration: 1,
       scrollTo: {
         y: element,
-        offsetY: 0,
+        offsetY: offset,
       },
       ease: 'power2.inOut',
     })
@@ -64,7 +63,7 @@ const ProgressBar = () => {
             }}
             className={`${styles.progressBar} ${activeSection === index ? styles.progressBarActive : ''
               }`}
-            onClick={() => scrollToSection(section.id)}
+            onClick={() => scrollToSection(section.id, section.offset)}
             title={`Ir a ${section.id.replace('-section', '')}`}
           />
         ))}

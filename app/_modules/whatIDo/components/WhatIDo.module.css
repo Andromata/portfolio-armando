@@ -9,6 +9,10 @@
   padding-top: 30svh;
 }
 
+.services {
+  @apply md:pt-0 md:justify-center h-[100svh];
+}
+
 .servicesHeader {
   position: relative;
   width: 100%;
