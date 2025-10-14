@@ -118,18 +118,45 @@ export const createNextTransitionTimeline = (
   const tl = gsap.timeline({ onComplete });
 
   if (window.innerWidth < 600) {
-    gsap.to(currentHero, TRANSITION_CONFIG_MOBILE.NEXT.HERO_UNMOUNT);
+    gsap.to(currentHero, {
+      ...TRANSITION_CONFIG_MOBILE.NEXT.HERO_UNMOUNT,
+      force3D: true,
+      willChange: "transform, opacity",
+      onComplete: () => {
+        gsap.set(currentHero, { clearProps: "willChange" });
+      }
+    });
   } else {
     // Fase 1: Salida de elementos actuales (paralelo)
-    gsap.to(currentHero, TRANSITION_CONFIG.NEXT.HERO_UNMOUNT);
+    gsap.to(currentHero, {
+      ...TRANSITION_CONFIG.NEXT.HERO_UNMOUNT,
+      force3D: true,
+      willChange: "transform, opacity",
+      onComplete: () => {
+        gsap.set(currentHero, { clearProps: "willChange" });
+      }
+    });
   }
-  gsap.to(["#hero-title", "#hero-description"], TRANSITION_CONFIG.NEXT.TEXT_UNMOUNT);
+  gsap.to(["#hero-title", "#hero-description"], {
+    ...TRANSITION_CONFIG.NEXT.TEXT_UNMOUNT,
+    force3D: true,
+    willChange: "transform, opacity",
+    onComplete: () => {
+      gsap.set(["#hero-title", "#hero-description"], { clearProps: "willChange" });
+    }
+  });
+
 
   // Fase 2: Entrada del nuevo hero
   tl.fromTo(
     nextHero,
-    TRANSITION_CONFIG.NEXT.HERO_MOUNT.from,
-    TRANSITION_CONFIG.NEXT.HERO_MOUNT.to,
+    { ...TRANSITION_CONFIG.NEXT.HERO_MOUNT.from, force3D: true, willChange: "transform, opacity" },
+    { 
+      ...TRANSITION_CONFIG.NEXT.HERO_MOUNT.to,
+      onComplete: () => {
+        gsap.set(nextHero, { clearProps: "willChange" });
+      },
+    },
     "-=0.3"
   );
 
@@ -138,11 +165,19 @@ export const createNextTransitionTimeline = (
     // TÍTULO
     gsap.set("#hero-title", {
       textContent: nextTitle,
-      ...TRANSITION_CONFIG.NEXT.TITLE_MOUNT.from
+      ...TRANSITION_CONFIG.NEXT.TITLE_MOUNT.from,
+      force3D: true,
+      willChange: "transform, opacity",
     });
 
     const titleTl = gsap.timeline();
-    titleTl.to("#hero-title", TRANSITION_CONFIG.NEXT.TITLE_MOUNT.to);
+  
+    titleTl.to("#hero-title", {
+      ...TRANSITION_CONFIG.NEXT.TITLE_MOUNT.to,
+      onComplete: () => {
+        gsap.set("#hero-title", { clearProps: "willChange" });
+      }
+    });
 
     // DESCRIPCIÓN
     const descTl = gsap.timeline();
@@ -155,6 +190,8 @@ export const createNextTransitionTimeline = (
       opacity: 0,
       duration: 0.5,
       ease: "power2.in",
+      force3D: true,
+      willChange: "transform, opacity",
       onComplete: () => {
         gsap.set("#hero-description", {
           textContent: nextDescription,
@@ -163,11 +200,19 @@ export const createNextTransitionTimeline = (
           scale: 1,
           rotation: 0,
           opacity: 1,
+          onComplete: () => {
+            gsap.set("#hero-description", { clearProps: "willChange" });
+          }
         });
 
-        const split = SplitText.create("#hero-description", { type: "lines" });
-        gsap.set(split.lines, TRANSITION_CONFIG.DESCRIPTION.LINE_INITIAL);
-        gsap.to(split.lines, TRANSITION_CONFIG.DESCRIPTION.LINE_ANIMATE);
+        const split = SplitText.create("#hero-description", { type: "lines", force3D: true, willChange: "transform, opacity" });
+        gsap.set(split.lines, { ...TRANSITION_CONFIG.DESCRIPTION.LINE_INITIAL, force3D: true, willChange: "transform, opacity" });
+        gsap.to(split.lines, {
+          ...TRANSITION_CONFIG.DESCRIPTION.LINE_ANIMATE,
+          onComplete: () => {
+            gsap.set(split.lines, { clearProps: "willChange" });
+          }
+        });
       },
     });
 
