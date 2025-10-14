@@ -12,10 +12,10 @@ const ANIMATION_CONFIG = {
       EXPAND: { width: "30px", height: "42px", duration: 0.3, ease: "power4.inOut", opacity: 1 },
     }
   },
-
   HERO: {
     INITIAL: { clipPath: "polygon(0 0, 100% 0%, 100% 100%, 0% 100%)", opacity: 0 },
     REVEAL: { opacity: 1, duration: 1, ease: "power4.inOut"},
+    DESIGN_PARALLAX: { y: 200, ease: "none" }, // Sin duration para que el scroll controle el progreso
   },
   TEXT: {
     TITLE_CHAR: { y: "125%" },
@@ -32,7 +32,7 @@ const ANIMATION_CONFIG_MOBILE = {
   NOTCH: {
     INITIAL: { width: "150px", height: "30px", borderRadius: "50px", backgroundColor: "#584BFF", opacity: 1 },
     PULSE: { scale: 1.05, duration: 0.5, repeat: 3, yoyo: true },
-    EXPAND: { width: "100%", height: "100%", scale: 1, duration: 1.2, borderRadius: "0px" },
+    EXPAND: { width: "100%", height: "100%", scale: 1, duration: 1, borderRadius: "0 0 50px 50px", ease: "power4.inOut" },
     BUTTON: {
       INITIAL: { width: "0", height: "0", opacity: 0 },
       EXPAND: { width: "30px", height: "42px", duration: 0.3, ease: "power4.inOut", opacity: 1 },
@@ -42,11 +42,9 @@ const ANIMATION_CONFIG_MOBILE = {
 
 export const createNotchAnimation = (target: string) => {
   const tl = gsap.timeline();
-
   tl.set(target, ANIMATION_CONFIG.NOTCH.INITIAL);
   tl.to(target, ANIMATION_CONFIG.NOTCH.PULSE,);
   tl.to(target, ANIMATION_CONFIG.NOTCH.EXPAND);
-
   return tl;
 };
 
@@ -81,7 +79,6 @@ export const createImageAnimation = (target: string) => {
 export const createTitleAnimation = (selector: string) => {
   return () => {
     const split = SplitText.create(selector, { type: "chars", mask: "chars" });
-    
     gsap.set(selector, { opacity: 0 });
     gsap.set(split.chars, ANIMATION_CONFIG.TEXT.TITLE_CHAR);
     gsap.set(selector, { opacity: 1 });
@@ -105,7 +102,7 @@ export const createDescriptionAnimation = (selector: string) => {
 // Compositor principal
 export const createHeroIntroTimeline = (sections: Section[]) => {
   const masterTl = gsap.timeline();
-  if (window.innerWidth < 600) {
+  if (window.innerWidth < 900) {
     masterTl.add(createNotchAnimationMobile("#notch-wrapper"));
   } else {
    // Fase 1: Animación de la pill
@@ -119,7 +116,13 @@ export const createHeroIntroTimeline = (sections: Section[]) => {
   masterTl.add(createTitleAnimation("#hero-title"), "heroRevealStart+=0.5");
   masterTl.add(createDescriptionAnimation("#hero-description"), "heroRevealStart+=1");
   masterTl.add(createNotchButtonAnimation(["#notch-button-left", "#notch-button-right"]), "heroRevealStart+=2");
-  
-  
+
   return masterTl;
+};
+
+export const createDesignParallaxAnimation = (target: string) => {
+  const tl = gsap.timeline();
+  tl.fromTo(target, { y: 0 }, ANIMATION_CONFIG.HERO.DESIGN_PARALLAX
+  );
+  return tl;
 };

@@ -85,7 +85,7 @@ const Gallery = () => {
             I believe every interaction should be meaningful — and that’s the energy I bring into every project.
           </span>
         </div>
-        <div className="flex flex-row gap-[2vw] overflow-hidden h-[100svh] md:h-[100svh]">
+        <div className="flex flex-row w-full gap-[2vw] overflow-hidden h-[100svh] md:h-[100svh]">
           <Column images={[images[6], images[0], images[5]]} columnId="column-one" />
           <Column images={[images[3], images[2], images[1]]} columnId="column-two" />
         </div>

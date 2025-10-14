@@ -27,23 +27,24 @@ const WhatIDo = () => {
       end: `+=${window.innerHeight * 1.99}`,
       pin: true,
       scrub: 1,
-      pinSpacing: false,
+      pinSpacing: true,
       onUpdate: (self) => {
         const headers = document.querySelectorAll(".service-header");
 
         if (self.progress < 0.5) {
           const yProgress = self.progress / 0.5;
-          gsap.set(headers[0], { y: `${yProgress * 100}%` });
-          gsap.set(headers[2], { y: `${yProgress * -100}%` });
+          gsap.set(headers[0], { y: `${yProgress * 100}%`, opacity: 1 });
+          gsap.set(headers[1], { y: "0%", opacity: 1 });
+          gsap.set(headers[2], { y: `${yProgress * -100}%`, opacity: 1 });
         } else {
-          gsap.set(headers[0], { y: "100%" });
-          gsap.set(headers[2], { y: "-100%" });
+          gsap.set(headers[0], { y: "100%", opacity: 0 });
+          gsap.set(headers[1], { y: "0%", opacity: 0 });
 
           const scaleProgress = (self.progress - 0.5) / 0.5;
           const minScale = window.innerWidth < 1000 ? 0.3 : 0.1;
           const scale = 1 - scaleProgress * (1 - minScale);
-
-          headers.forEach((header) => gsap.set(header, { scale }));
+          const moveDown = `${-100 + scaleProgress * 100}%`;
+          gsap.set(headers[2], { scale, y: moveDown });
         }
       }
     });

@@ -1,0 +1,4 @@
+.navbar {
+  @apply md:h-[100px] md:bg-black md:px-20 md:gap-[50px];
+  @apply fixed top-0 z-10 flex flex-row text-white w-[100%] h-[70px] p-[4vw];
+}

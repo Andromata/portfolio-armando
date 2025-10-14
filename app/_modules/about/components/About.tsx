@@ -7,7 +7,7 @@ const About = () => {
 const tAbout = useTranslations('default.about');
 
   return (
-    <section id="about-section" className="flex justify-center items-center mt-[156svh] mb-[50svh] flex-col">
+    <section id="about-section" className="flex justify-center items-center flex-col">
       <AnimatedText containerId="#about-section">
         {tAbout('description')}
       </AnimatedText>

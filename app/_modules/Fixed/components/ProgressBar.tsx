@@ -55,8 +55,7 @@ const ProgressBar = () => {
   }
 
   return (
-    <section className="w-[15px]">
-      <div className={styles.progressBars}>
+      <section className={styles.progressBars}>
         {sections.map((section, index) => (
           <div
             key={section.id}
@@ -69,8 +68,7 @@ const ProgressBar = () => {
             title={`Ir a ${section.id.replace('-section', '')}`}
           />
         ))}
-      </div>
-    </section>
+      </section>
   )
 }
 

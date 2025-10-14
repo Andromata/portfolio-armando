@@ -7,6 +7,9 @@ import { useGLTF, OrbitControls, PerspectiveCamera, Environment } from "@react-t
 import Lottie from "lottie-react";
 import coding from "../../../../public/coding.json";
 import * as THREE from "three";
+import { createDesignParallaxAnimation } from "../utils/heroAnimations";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const rubikGlitch = Rubik_Glitch({
   subsets: ['latin'],
@@ -14,6 +17,17 @@ const rubikGlitch = Rubik_Glitch({
 })
 
 export const HeroDesign = () => {
+
+  useGSAP(() => {
+    ScrollTrigger.create({
+      trigger: "#hero-section",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 1,
+      animation: createDesignParallaxAnimation("#design-img"),
+  });
+  }, []);
+  
   return (
     <div id="design-img" className={`${styles.heroContent}`}>
       <img 

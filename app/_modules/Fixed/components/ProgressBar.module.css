@@ -3,12 +3,12 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20%;
 }
 
 .progressBar {
   width: 15px;
-  height: 3px;
+  height: 100%;
   background-color: #b1b1b1;
   border-radius: 2px;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -22,7 +22,7 @@
 
 .progressBarActive {
   width: 30px;
-  height: 5px;
+  height: 100%;
   background-color: #ffffff;
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }

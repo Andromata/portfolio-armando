@@ -78,7 +78,6 @@ const Hero = () => {
     <div id="hero-section" className={styles.heroContainer}>
       <NotchWrapper goPrev={goPrev} goNext={goNext}>
         {sections.map((section) => {
-          const zIndex = (sections.length - section.index) * -1;
           return (
             <div key={section.id} className={`${styles.hero} ${styles.closedHero}`} ref={section.ref}>
               <div className={`${styles.gradientContainer} absolute top-0 left-0 w-full h-full`} style={{ background: section.style.backgroundGradient }}>
