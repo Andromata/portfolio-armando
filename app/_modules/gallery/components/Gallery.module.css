@@ -2,7 +2,7 @@
   width: 100%;
   background: var(--primary-color-light);
   display: flex;
-  border-radius: 2vw;
+  border-radius: 50px;
   gap: 2vw;
   padding: 2vw;
   padding-bottom: 0;

@@ -24,7 +24,7 @@ const WhatIDo = () => {
     ScrollTrigger.create({
       trigger: "#services-section",
       start: "top top",
-      end: `+=${window.innerHeight * 1.99}`,
+      end: `+=${window.innerHeight * 0.7}`,
       pin: true,
       scrub: 1,
       pinSpacing: true,

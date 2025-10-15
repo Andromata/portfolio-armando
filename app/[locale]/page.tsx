@@ -16,7 +16,7 @@ import { Gallery } from '../_modules/gallery'
 export default function Home() {
 
   return (
-    <main id="main" className="min-h-screen w-full overflow-hidden bg-[#0a0a0a]">
+    <main id="main" className="min-h-screen w-full overflow-hidden bg-[#010000]">
       <Navbar />
       <Hero />
       <WhatIDo />

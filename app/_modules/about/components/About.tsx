@@ -11,10 +11,7 @@ const tAbout = useTranslations('default.about');
       <AnimatedText containerId="#about-section">
         {tAbout('description')}
       </AnimatedText>
-      <div className="rounded-2xl overflow-hidden w-[300px] h-[300px] mt-[7rem]"><img className="object-cover object-[10%_0%]" src="profile-two.png" /></div>
-      <span className="text-white text-sm mt-[2rem]">
-        see more v
-      </span>
+      <div className="rounded-2xl overflow-hidden w-[100%] h-[300px] mt-[7rem] md:w-[400px] md:h-[400px]"><img className="object-cover object-[10%_0%]" src="profile-two.png" /></div>
     </section>
   )
 };

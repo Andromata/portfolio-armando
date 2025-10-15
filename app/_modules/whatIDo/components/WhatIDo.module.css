@@ -1,16 +1,16 @@
 .services {
   position: relative;
   width: 100%;
-  height: 50svh;
+  height: 10svh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   justify-content: end;
-  padding-top: 30svh;
+  padding-top: 50svh;
 }
 
 .services {
-  @apply md:pt-0 md:justify-center h-[100svh];
+  @apply md:pt-0 md:justify-center md:h-[100svh];
 }
 
 .servicesHeader {

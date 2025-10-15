@@ -68,7 +68,7 @@ const Gallery = () => {
 
 
   return (
-    <section id="gallery-container" className="flex justify-center items-center p-[3rem]">
+    <section id="gallery-container" className="flex justify-center items-center md:p-[3rem]">
       <div id="gallery-section" className={styles.gallery}>
         <div className="flex flex-col gap-4 justify-center items-center md:w-[50%] text-black p-[1rem] md:p-[2rem]">
           <h2 className="text-sm text-left md:text-6xl font-bold mb-[1rem] md:mb-[3rem] md:text-center">Web Design</h2>
@@ -85,7 +85,7 @@ const Gallery = () => {
             I believe every interaction should be meaningful — and that’s the energy I bring into every project.
           </span>
         </div>
-        <div className="flex flex-row w-full gap-[2vw] overflow-hidden h-[100svh] md:h-[100svh]">
+        <div className="flex flex-row w-full gap-[2vw] overflow-hidden h-[100svh] md:h-[100svh] rounded-[50px]">
           <Column images={[images[6], images[0], images[5]]} columnId="column-one" />
           <Column images={[images[3], images[2], images[1]]} columnId="column-two" />
         </div>

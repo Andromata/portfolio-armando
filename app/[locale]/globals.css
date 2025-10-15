@@ -11,7 +11,7 @@
 :root {
   --primary-color-light: #dfdcff;
   --notch-color: #000000;
-  --corner-size: 7px;
+  --corner-size: 14px;
   
   /* breakpoints */
   --bp-sm: 600px;
