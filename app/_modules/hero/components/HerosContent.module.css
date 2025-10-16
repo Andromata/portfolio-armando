@@ -1,13 +1,7 @@
 .designHeroImg {
-  position: absolute;
-  right: -65%;
-  top: 17%;
-  width: 180vw;
-  max-height: auto;
-  max-width: 200vw;
-  height: auto;
-  object-fit: contain;
-  object-position: right bottom;
+  @apply absolute right-[-65%] top-[30vh] w-[180vw] max-w-[200vw] h-auto object-contain;
+  @apply md:w-[100%] md:right-[-30vw] md:top-[7vh] md:h-[80%];
+  @layer object-bottom-right;
 }
 
 .heroContent {
@@ -39,17 +33,17 @@
   width: 100%;
   height: 100%;
 }
-
+/* 
 @media (min-width: 1200px) {
   .designHeroImg {
     position: absolute;
     right: -10%;
     top: 5%;
     width: 60vw;
-    max-height: auto;
+    max-height: none;
     max-width: 100vw;
     height: auto;
     object-fit: contain;
     object-position: right bottom;
   }
-}
+} */

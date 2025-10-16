@@ -72,7 +72,7 @@ const Gallery = () => {
       <div id="gallery-section" className={styles.gallery}>
         <div className="flex flex-col gap-4 justify-center items-center md:w-[50%] text-black p-[1rem] md:p-[2rem]">
           <h2 className="text-sm text-left md:text-6xl font-bold mb-[1rem] md:mb-[3rem] md:text-center">Web Design</h2>
-          <span className="text-sm md:text-2xl text-left md:text-center">
+          <span className={`${styles.galleryDescription} text-sm md:text-2xl text-left md:text-center`}>
             For the past 5 years, I’ve been crafting digital experiences as a <strong>Frontend Developer</strong> — specializing in <strong>React and Next.js</strong>.
             I love turning ideas into smooth, fast, and visually engaging interfaces.
 
@@ -85,7 +85,7 @@ const Gallery = () => {
             I believe every interaction should be meaningful — and that’s the energy I bring into every project.
           </span>
         </div>
-        <div className="flex flex-row w-full gap-[2vw] overflow-hidden h-[100svh] md:h-[100svh] rounded-[50px]">
+        <div className={`${styles.galleryContent}`}>
           <Column images={[images[6], images[0], images[5]]} columnId="column-one" />
           <Column images={[images[3], images[2], images[1]]} columnId="column-two" />
         </div>

@@ -41,9 +41,10 @@ const WhatIDo = () => {
           gsap.set(headers[1], { y: "0%", opacity: 0 });
 
           const scaleProgress = (self.progress - 0.5) / 0.5;
-          const minScale = window.innerWidth < 1000 ? 0.3 : 0.5;
+          const minScale = window.innerWidth < 900 ? 0.3 : 0.2;
           const scale = 1 - scaleProgress * (1 - minScale);
-          const moveDown = `${-100 + scaleProgress * 100}%`;
+          const yOrigin = window.innerWidth < 900 ? -200 : -50;
+          const moveDown = `${yOrigin + scaleProgress * 100}%`;
           gsap.set(headers[2], { scale, y: moveDown });
         }
       }

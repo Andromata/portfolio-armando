@@ -33,7 +33,7 @@ export const HeroDesign = () => {
       <img 
         width={300} 
         height={300} 
-        className={`${styles.designHeroImg} md:static md:w-[60%] md:h-[80%] md:right-0`} 
+        className={styles.designHeroImg} 
         src="/mq.svg" 
         alt="hero" 
       />
