@@ -24,7 +24,7 @@ const ANIMATION_CONFIG = {
     DESCRIPTION_ANIM: { rotationX: 0, y: 0, transformOrigin: "0% 50% 0px", opacity: 1, duration: 0.8, stagger: 0.25 },
   },
   IMAGE: {
-    SCALE: { scale: 1.2, duration: 5, rotate: 5, translate: "10px 10px", ease: "power4.inOut" },
+    SCALE: { scale: 1.2, duration: 5, rotate: 5, ease: "power4.inOut" },
   },
 } as const;
 

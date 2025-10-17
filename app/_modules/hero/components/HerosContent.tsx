@@ -25,18 +25,19 @@ export const HeroDesign = () => {
       end: "bottom top",
       scrub: 1,
       animation: createDesignParallaxAnimation("#design-img"),
-  });
+    });
   }, []);
-  
+
   return (
-    <div id="design-img" className={`${styles.heroContent}`}>
-      <img 
-        width={300} 
-        height={300} 
-        className={styles.designHeroImg} 
-        src="/mq.svg" 
-        alt="hero" 
-      />
+    <div className="relative w-full h-full">
+      <img
+        id="design-img"
+        src="/mq.svg"
+        alt="hero"
+        className="absolute bottom-[-13vw] right-[-90vw] w-[100vh] max-w-none object-contain"
+        style={{
+          transformOrigin: "100% 100%",
+        }}      />
     </div>
   )
 };
@@ -68,7 +69,7 @@ const GlassesModel = () => {
 
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
-  
+
   useEffect(() => {
     // Aplicar material metálico y reflectante a todas las meshes
     scene.traverse((child) => {
@@ -82,16 +83,16 @@ const GlassesModel = () => {
       }
     });
   }, [scene]);
-  
+
   // Valores responsivos
   const scale = isMobile ? 1.5 : 2.5;
   const position: [number, number, number] = isMobile ? [0, 0.5, 0] : [0, 0, 0];
-  
+
   return <primitive object={scene} scale={scale} position={position} />;
 };
 
 export const HeroBranding = () => {
-  
+
   return (
     <div id="branding-img" className={`${styles.heroContent} md:pr-[5rem]`}>
       <h1 className={`${styles.brandingHeroTitle} ${rubikGlitch.className}`}>IDENTITY</h1>
@@ -99,10 +100,10 @@ export const HeroBranding = () => {
         <Canvas>
           <Suspense fallback={null}>
             <PerspectiveCamera makeDefault position={[0, 0, 5]} />
-            
+
             {/* Luz ambiente base */}
             <ambientLight intensity={0.5} color="#ffffff" />
-            
+
             {/* LUZ TIPO TUBO - Rosa (luz rectangular vertical) */}
             <rectAreaLight
               color="#ff1493"
@@ -112,7 +113,7 @@ export const HeroBranding = () => {
               position={[1.5, 0, 2]}
               rotation={[0, -Math.PI / 4, 0]}
             />
-            
+
             {/* LUZ TIPO PANTALLA - Violeta (luz rectangular horizontal grande) */}
             <rectAreaLight
               color="#9370db"
@@ -122,7 +123,7 @@ export const HeroBranding = () => {
               position={[-1.5, 1, 2]}
               rotation={[0, Math.PI / 4, 0]}
             />
-            
+
             {/* LUZ TIPO PARAGUAS - Verde Cian (spotlight muy suave y amplio) */}
             <spotLight
               color="#00ffcc"
@@ -133,18 +134,18 @@ export const HeroBranding = () => {
               distance={10}
               decay={1}
             />
-            
+
             {/* Luces de relleno suaves */}
             <directionalLight position={[2, 2, 3]} intensity={1} color="#ff1493" />
             <directionalLight position={[-2, 1, 3]} intensity={1} color="#9370db" />
-            
+
             {/* Environment para reflejos */}
             <Environment preset="city" />
-            
+
             <GlassesModel />
-            <OrbitControls 
-              enableZoom={false} 
-              autoRotate 
+            <OrbitControls
+              enableZoom={false}
+              autoRotate
               autoRotateSpeed={2}
             />
           </Suspense>
