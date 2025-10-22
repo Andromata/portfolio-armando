@@ -80,7 +80,7 @@ const Hero = () => {
         {sections.map((section) => {
           return (
             <div key={section.id} className={`${styles.hero} ${styles.closedHero}`} ref={section.ref}>
-              <div className={`${styles.gradientContainer} absolute top-0 left-0 w-full h-full`} style={{ background: section.style.backgroundGradient }}>
+              <div className={`absolute top-0 left-0 w-full h-full`} style={{ background: section.style.backgroundGradient }}>
                 {section.component}
               </div>
             </div>
@@ -88,7 +88,7 @@ const Hero = () => {
         })}
 
         <h1 id="hero-title" className={`${styles.heroTitle} ${manrope.className}`} >
-          {currentSection.title}TEST2
+          {currentSection.title}
         </h1>
 
         <span id="hero-description" className={`${styles.heroDescription} ${manrope.className}`} >

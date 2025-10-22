@@ -7,14 +7,47 @@ import { useGLTF, OrbitControls, PerspectiveCamera, Environment } from "@react-t
 import Lottie from "lottie-react";
 import coding from "../../../../public/coding.json";
 import * as THREE from "three";
-import { createDesignParallaxAnimation } from "../utils/heroAnimations";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import gsap from "gsap";
 
 const rubikGlitch = Rubik_Glitch({
   subsets: ['latin'],
   weight: ['400'],
 })
+
+const createDesignEntryAnimation = (target: string) => {
+  const tl = gsap.timeline();
+
+  tl.fromTo(target, {
+    scale: 0.85,
+    xPercent: 20,
+    rotate: 15,
+    opacity: 0,
+  }, {
+    scale: 1,
+    xPercent: 0,
+    rotate: 0,
+    opacity: 1,
+    duration: 1.2,
+    ease: "power3.out",
+  });
+
+  return tl;
+};
+
+
+const createDesignParallaxAnimation = (target: string) => {
+  const tl = gsap.timeline();
+
+  tl.fromTo(target, {
+    yPercent: -20,
+  }, {
+    yPercent: 20,
+    ease: "none"
+  });
+  return tl;
+};
 
 export const HeroDesign = () => {
 
@@ -29,15 +62,13 @@ export const HeroDesign = () => {
   }, []);
 
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full overflow-hidden">
       <img
         id="design-img"
         src="/mq.svg"
         alt="hero"
-        className="absolute bottom-[-13vw] right-[-90vw] w-[100vh] max-w-none object-contain"
-        style={{
-          transformOrigin: "100% 100%",
-        }}      />
+        className="absolute bottom-0 right-0 translate-x-[50%] translate-y-[20%] transform origin-bottom-center max-w-none h-[80vh]"
+      />
     </div>
   )
 };

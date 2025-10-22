@@ -1,10 +1,10 @@
 .gallery {
   width: 100%;
-  background: var(--primary-color-light);
+  background: #ffffff;
   display: flex;
-  border-radius: 50px;
+  border-radius: 0 0 50px 50px;
   gap: 2vw;
-  padding: 2vw;
+  padding: 10vh 2vw;
   box-sizing: border-box;
   position: relative;
   flex-direction: column;
@@ -21,10 +21,10 @@
 }
 
 .galleryDescription {
-  font-size: clamp(0.8rem, 2vmin, 1.5rem);
   line-height: 1.5;
   text-align: left;
   @apply md:text-center;
+  width: 100%;
 }
 
 /* desde pantallas medianas hacia arriba */

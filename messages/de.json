@@ -17,5 +17,50 @@
         "title": "Entwicklung"
       }
     }
+  },
+  "cv": {
+    "summary": "Frontend-Entwickler mit über 5 Jahren Erfahrung, spezialisiert auf React und Next.js. Konzentriert auf den Aufbau skalierbarer, leistungsstarker und zugänglicher Benutzeroberflächen. Erfahrung in Frontend-Architektur, SSR und State-Management; außerdem Kenntnisse in Backend-Entwicklung mit Node.js, Express und PostgreSQL. Leidenschaftlich für sauberen Code, Zusammenarbeit und kontinuierliche Verbesserung.",
+    "title-experience": "Erfahrung",
+    "experience": {
+      "dux": {
+        "date": "Februar 2024 - Gegenwart",
+        "description": "Ich leite die Migration des Unternehmens-CRM auf ReactJS 19 und NextJS 14 unter Verwendung von SSR und Atomic Design.",
+        "role": "Team Leader — Front-End Sr Developer",
+        "company": "Dux Software",
+        "bullets": {
+          "bullet-1": "Leite ein Team von 7 Entwicklern bei der Migration des Unternehmens-CRM auf ReactJS 19 und NextJS 14 mit SSR und Atomic Design.",
+          "bullet-2": "Definierte das Projektscaffolding und etablierte eine skalierbare, modulare Architektur.",
+          "bullet-3": "Integrierte und erweiterte PrimeReact durch maßgeschneiderte, wiederverwendbare Komponenten.",
+          "bullet-4": "Optimierte UI/UX, Barrierefreiheit und Gesamtleistung (Lazy Loading, Code Splitting).",
+          "bullet-5": "Leitete den Migrationsprozess und die technische Schulung des Teams.",
+          "bullet-6": "Arbeite mit dem Produktteam zusammen, um Anforderungen zu analysieren und Releases zu planen.",
+          "bullet-7": "Verwalte Aufgaben in Jira und übernehme technische Führungsverantwortung, einschließlich Coaching und Talentgewinnung."
+        }
+      },
+      "ml": {
+        "date": "November 2021 - Februar 2024",
+        "description": "Refaktorierte und optimierte das Modul 'Benefits' in Mercado Pago durch Datenflussanalyse.",
+        "role": "Front-End Ssr Developer",
+        "company": "Mercado Libre",
+        "bullets": {
+          "bullet-1": "Refaktorierte und optimierte das Modul 'Benefits' in Mercado Pago durch Datenflussanalyse.",
+          "bullet-2": "Verbesserte Codequalität und Leistung durch Anwendung bewährter Praktiken und Methoden.",
+          "bullet-3": "Entwickelte React-basierte WebViews, die in die native Mercado Pago App integriert wurden.",
+          "bullet-4": "Schulte neue Teammitglieder in React, JavaScript, CSS und internen Tools.",
+          "bullet-5": "Erstellte technische Dokumentation zur Standardisierung von Prozessen und Verbesserung der Wartbarkeit.",
+          "bullet-6": "Verbesserte Nutzerbindung und UX im Modul 'Benefits' innerhalb des Tooling-Ökosystems.",
+          "bullet-7": "Kontinuierliche Schulung in Cybersicherheit (XSS, SQLi, DI, CSRF) und Testing."
+        }
+      }
+    },
+    "title-skills": "Fähigkeiten",
+    "skills": {
+      "frontend": "Frontend",
+      "styling": "Styling & Animation",
+      "testing": "Testing & Qualität",
+      "backend": "Backend & SSR",
+      "tools": "Werkzeuge",
+      "others": "Sonstiges"
+    }
   }
 }

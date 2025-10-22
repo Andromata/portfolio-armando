@@ -1,10 +1,8 @@
 'use client'
 import { useRef } from "react"
 import { useGSAP } from "@gsap/react";
-import { createClipRevealAnimation, createClipRevealTwoPhaseAnimation } from "../utils";
 import styles from "./AnimatedText.module.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import gsap from "gsap";
 
 interface AnimatedTextProps {
   children: React.ReactNode;

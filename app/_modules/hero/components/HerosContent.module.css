@@ -1,5 +1,5 @@
 .designHeroImg {
-  /* @apply absolute bottom-0 right-0 w-[100vh] max-w-none h-auto object-contain; */
+  @apply absolute bottom-0 right-0 w-[100vh] max-w-none h-auto object-contain;
   /* @apply md:w-[100%] md:right-[-30vw] md:top-[7vh] md:h-[80%]; */
   /* @layer object-[50%_calc(50%+20px)]; */
   max-width: none;

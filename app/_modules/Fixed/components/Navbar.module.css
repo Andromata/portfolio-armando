@@ -1,6 +1,6 @@
 .navbar {
   /* Base - Móvil */
-  @apply fixed top-0 z-10 flex flex-row text-white w-full h-[70px] p-[4vw] items-center;
+  @apply fixed top-3 left-1/2 -translate-x-1/2 z-[15] flex flex-row text-white w-[calc(100%-2rem)] h-[50px] py-[4vw] px-[4vw] items-center rounded-[50px];
   
   /* Tablet/Desktop (768px+) */
   @apply md:bg-black md:gap-[50px] md:p-[2vw];

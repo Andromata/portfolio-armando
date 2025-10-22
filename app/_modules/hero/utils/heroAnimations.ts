@@ -186,11 +186,12 @@ export const createDesignParallaxAnimation = (target: string) => {
   const tl = gsap.timeline();
 
   tl.fromTo(target, { 
-    y: 0,
+    y: "15%",
     force3D: true,
     willChange: "transform, y",
    }, {
-    ...ANIMATION_CONFIG.HERO.DESIGN_PARALLAX,
+    y: 200,
+       ease: "none",
     onComplete: () => {
       gsap.set(target, { clearProps: "willChange" });
     }

@@ -17,5 +17,50 @@
         "title": "Développement"
       }
     }
+  },
+  "cv": {
+    "summary": "Développeur Frontend avec plus de 5 ans d’expérience, spécialisé en React et Next.js. Axé sur la création d’interfaces évolutives, performantes et accessibles. Expérience en architecture frontend, SSR et gestion d’état ; également compétent en développement backend avec Node.js, Express et PostgreSQL. Passionné par le clean code, la collaboration et l’amélioration continue.",
+    "title-experience": "Expérience",
+    "experience": {
+      "dux": {
+        "date": "Février 2024 - Présent",
+        "description": "Je dirige la migration du CRM d’entreprise vers ReactJS 19 et NextJS 14, en mettant en œuvre le SSR et l’Atomic Design.",
+        "role": "Team Leader — Front-End Sr Developer",
+        "company": "Dux Software",
+        "bullets": {
+          "bullet-1": "Je dirige une équipe de 7 développeurs dans la migration du CRM d’entreprise vers ReactJS 19 et NextJS 14 avec SSR et Atomic Design.",
+          "bullet-2": "J’ai défini la structure du projet, établissant une architecture évolutive et modulaire.",
+          "bullet-3": "J’ai intégré et étendu la bibliothèque PrimeReact avec des composants personnalisés réutilisables.",
+          "bullet-4": "J’ai optimisé l’interface utilisateur, l’accessibilité et les performances globales (Lazy Loading, Code Splitting).",
+          "bullet-5": "J’ai dirigé le processus de migration et la formation technique de l’équipe.",
+          "bullet-6": "Je collabore avec l’équipe Produit pour analyser les besoins et planifier les livraisons.",
+          "bullet-7": "Je gère les tâches dans Jira et j’assure le leadership technique, y compris le coaching et la sélection des talents."
+        }
+      },
+      "ml": {
+        "date": "Novembre 2021 - Février 2024",
+        "description": "J’ai refactorisé et optimisé le module 'Avantages' de Mercado Pago grâce à une analyse du flux de données.",
+        "role": "Front-End Ssr Developer",
+        "company": "Mercado Libre",
+        "bullets": {
+          "bullet-1": "J’ai refactorisé et optimisé le module 'Avantages' de Mercado Pago grâce à une analyse du flux de données.",
+          "bullet-2": "J’ai amélioré la qualité du code et les performances en appliquant les meilleures pratiques et méthodologies.",
+          "bullet-3": "J’ai développé des WebViews en React intégrées dans l’application native Mercado Pago.",
+          "bullet-4": "J’ai formé de nouveaux membres de l’équipe sur React, JavaScript, CSS et les outils internes.",
+          "bullet-5": "J’ai rédigé de la documentation technique pour standardiser les processus et améliorer la maintenabilité.",
+          "bullet-6": "J’ai amélioré la rétention et l’expérience utilisateur du module 'Avantages' dans l’écosystème de tooling.",
+          "bullet-7": "Formation continue en cybersécurité (XSS, SQLi, DI, CSRF) et en tests."
+        }
+      }
+    },
+    "title-skills": "Compétences",
+    "skills": {
+      "frontend": "Frontend",
+      "styling": "Styles & Animation",
+      "testing": "Tests & Qualité",
+      "backend": "Backend & SSR",
+      "tools": "Outils",
+      "others": "Autres"
+    }
   }
 }
