@@ -1,0 +1,12 @@
+.menu {
+  backdrop-filter: blur(10px);
+}
+
+.menuOpen {
+  pointer-events: all;
+}
+
+.menu:not(.menuOpen) {
+  pointer-events: none;
+}
+

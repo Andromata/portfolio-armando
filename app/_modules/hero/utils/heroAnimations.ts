@@ -65,7 +65,6 @@ export const createNotchAnimationMobile = (target: string) => {
     force3D: true,
     willChange: "transform, width, height, border-radius, background-color"
   });
-  tl.to(target, ANIMATION_CONFIG_MOBILE.NOTCH.PULSE);
   tl.to(target, ANIMATION_CONFIG_MOBILE.NOTCH.EXPAND);
   tl.to(target, { 
     borderBottomLeftRadius: "50px",

@@ -4,7 +4,7 @@
   display: flex;
   border-radius: 0 0 50px 50px;
   gap: 2vw;
-  padding: 10vh 2vw;
+  padding: 2vw;
   box-sizing: border-box;
   position: relative;
   flex-direction: column;

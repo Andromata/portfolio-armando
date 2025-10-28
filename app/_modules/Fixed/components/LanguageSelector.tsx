@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 import styles from "./LanguageSelector.module.css"
 import { useState, useRef, useEffect } from "react"
 
-const LanguageSelector = () => {
+const LanguageSelector = ({ className }: { className?: string }) => {
   const locale = useLocale()
   const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
@@ -29,7 +29,7 @@ const LanguageSelector = () => {
   }
 
   return (
-    <div className={styles.selectWrapper} ref={dropdownRef}>
+    <div className={`${styles.selectWrapper} ${className}`} ref={dropdownRef}>
       <button 
         className={styles.selectButton}
         onClick={() => setIsOpen(!isOpen)}

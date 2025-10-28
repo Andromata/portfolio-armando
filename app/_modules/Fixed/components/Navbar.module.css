@@ -1,10 +1,29 @@
 .navbar {
   /* Base - Móvil */
-  @apply fixed top-3 left-1/2 -translate-x-1/2 z-[15] flex flex-row text-white w-[calc(100%-2rem)] h-[50px] py-[4vw] px-[4vw] items-center rounded-[50px];
+  @apply fixed z-[15] top-3 right-3;
+  @apply flex flex-row w-auto h-[50px] p-[1rem] items-center rounded-[50px] justify-end text-white text-sm bg-black;
   
   /* Tablet/Desktop (768px+) */
-  @apply md:bg-black md:gap-[50px] md:p-[2vw];
-  
-  /* Desktop grande (1280px+) - padding fijo */
-  @apply xl:px-20 xl:py-[1.5vw];
+  @apply md:bg-black md:gap-[50px] md:p-[2vw] md:top-0 md:w-full md:h-[60px] md:rounded-[0px] md:right-0 md:left-1/2 md:-translate-x-1/2;
 }
+
+.print-button {
+  /* Base - Móvil */
+  @apply h-[35px] bg-lime-600 hover:bg-lime-600/90 text-white p-2 rounded-[50px] flex items-center gap-2 min-w-max;
+  
+  /* Tablet/Desktop (768px+) */
+  @apply md:h-[45px];
+}
+
+.sandwichMenu {
+  /* Base - Móvil */
+  @apply h-[35px] w-[35px] bg-black rounded-[50px] flex items-center justify-center transition-colors duration-300 ease-in-out;
+  
+  /* Tablet/Desktop (768px+) */
+  @apply md:h-[45px] md:w-[45px];
+
+  &:hover {
+    @apply bg-zinc-800;
+  }
+}
+
