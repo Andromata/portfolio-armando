@@ -18,6 +18,16 @@
       }
     }
   },
+  "menu": {
+    "sections": {
+      "home": "Home",
+      "services": "Services",
+      "about": "About",
+      "gallery": "Gallery",
+      "cv": "CV",
+      "language": "Language"
+    }
+  },
   "cv": {
     "summary": "Senior Frontend Developer with 5+ years of experience specializing in React and Next.js. Focused on building scalable, high-performance, and accessible interfaces. Experience in frontend architecture, SSR, and state management; also handling backend with Node.js, Express, and PostgreSQL. Passionate about clean code, collaboration, and continuous improvement.",
     "title-experience": "Experience",
@@ -61,6 +71,19 @@
       "backend": "Backend & SSR",
       "tools": "Tools",
       "others": "Others"
+    },
+    "title-languages": "Languages",
+    "languages": {
+      "bullet-1": "Native Spanish",
+      "bullet-2": "Advanced English (C1)"
+    },
+    "title-education": "Education",
+    "education": {
+      "bullet-1": "Intensive Full Stack Training (700+ hours) — team web project",
+      "bullet-2": "ML Academy — Frontend Cybersecurity",
+      "bullet-3": "Udemy — Advanced Fundamentals of ReactJS, Jest, Next.js",
+      "bullet-4": "Official Documentation — React 18 and Next.js 14",
+      "bullet-5": "Third Year of Chemical Engineering — National Technological University"
     }
   }
 }

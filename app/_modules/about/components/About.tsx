@@ -6,11 +6,11 @@ const About = () => {
 const tAbout = useTranslations('default.about');
 
   return (
-    <section id="about-section" className="relative flex items-center flex-col h-[70svh]">
+    <section id="about-section" className="relative flex items-center flex-col">
       <AnimatedText containerId="#about-section">
         {tAbout('description')}
       </AnimatedText>
-      <div className="w-[100%] h-[350px] md:w-[400px] md:h-[400px] absolute z-[10] rounded-[50px] bottom-[-15%] overflow-hidden"><img className="" src="profile-two.png" /></div>
+      <div className="w-full h-full bg-white"><img className="h-full w-full object-cover rounded-[50px] rounded-t-[0px]" src="profile-two.png" /></div>
     </section>
   )
 };

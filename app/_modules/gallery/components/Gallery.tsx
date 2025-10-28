@@ -1,10 +1,8 @@
-import Column from "@/app/components/Column";
 import styles from "./Gallery.module.css";
 import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Share_Tech_Mono, Manrope } from "next/font/google";
+import gsap from "gsap";
 
 const shareTechMono = Share_Tech_Mono({
   subsets: ['latin'],
@@ -34,31 +32,12 @@ const Gallery = () => {
           scrollTrigger: {
             trigger: "#gallery-section",
             scrub: 1.5,
-            start: "clamp(top center)",
-            end: "clamp(bottom center)"
+            start: "top 95%",
+            end: "bottom 90%",
           }
         });
       }
     });
-
-    // SplitText.create("#gallery-text-description", {
-    //   type: "words,lines",
-    //   mask: "lines",
-    //   linesClass: "line",
-    //   autoSplit: true,
-    //   onSplit: (instance) => {
-    //     return gsap.from(instance.lines, {
-    //       yPercent: 120,
-    //       stagger: 0.5,
-    //       scrollTrigger: {
-    //         trigger: "#gallery-section",
-    //         scrub: 1.5,
-    //         start: "clamp(center center)",
-    //         end: "clamp(bottom top)"
-    //       }
-    //     });
-    //   }
-    // });
 
     // Establecer estado inicial
     gsap.set("#gallery-text-description", { opacity: 0 });

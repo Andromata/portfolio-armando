@@ -18,6 +18,16 @@
       }
     }
   },
+  "menu": {
+    "sections": {
+      "home": "Home",
+      "services": "Servizi",
+      "about": "Chi siamo",
+      "gallery": "Galleria",
+      "cv": "Curriculum",
+      "language": "Lingua"
+    }
+  },
   "cv": {
     "summary": "Sviluppatore Frontend con oltre 5 anni di esperienza, specializzato in React e Next.js. Focalizzato sulla creazione di interfacce scalabili, performanti e accessibili. Esperienza in architettura frontend, SSR e gestione dello stato; competenze anche nello sviluppo backend con Node.js, Express e PostgreSQL. Appassionato di clean code, collaborazione e miglioramento continuo.",
     "title-experience": "Esperienza",
@@ -61,6 +71,19 @@
       "backend": "Backend & SSR",
       "tools": "Strumenti",
       "others": "Altro"
+    },
+    "title-languages": "Lingue",
+    "languages": {
+      "bullet-1": "Spagnolo madrelingua",
+      "bullet-2": "Inglese avanzato (C1)"
+    },
+    "title-education": "Formazione",
+    "education": {
+      "bullet-1": "Formazione Full Stack intensiva (oltre 700 ore) — progetto web di squadra",
+      "bullet-2": "ML Academy — Sicurezza informatica Frontend",
+      "bullet-3": "Udemy — Fondamenti avanzati di ReactJS, Jest, Next.js",
+      "bullet-4": "Documentazione ufficiale — React 18 e Next.js 14",
+      "bullet-5": "Terzo anno di Ingegneria Chimica — Università Tecnologica Nazionale"
     }
   }
 }

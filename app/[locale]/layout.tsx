@@ -6,6 +6,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import { hasLocale } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
+import { Navbar, Menu } from '../_modules/Fixed/components';
+import { MenuProvider } from '../_modules/Fixed/context';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -37,7 +39,11 @@ export default async function RootLayout({
       <body className={`bg-black text-white bodyClass ${manrope.className}`} suppressHydrationWarning={true}>
         <SmoothScroll>
           <NextIntlClientProvider locale={locale} messages={messages}>
+            <MenuProvider>
+            <Navbar />
+            <Menu />
             {children}
+            </MenuProvider>
           </NextIntlClientProvider>
         </SmoothScroll>
       </body>
