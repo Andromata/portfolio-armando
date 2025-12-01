@@ -1,7 +1,6 @@
 .shapeCard {
   position: relative;
   width: 100%; /* Escalable al ancho del contenedor padre */
-  height: 70svh;
   clip-path: url(#custom-clip);
   overflow: hidden; /* Evita que el contenido se desborde de la forma */
   box-sizing: border-box;

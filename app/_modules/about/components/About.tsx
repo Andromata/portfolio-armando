@@ -30,8 +30,8 @@ const About = () => {
     start: "top bottom",
     end: "bottom top",
     parallaxTarget: "#img-circle-frame",
-    initialPosition: { yPercent: -20, xPercent: 20 },
-    finalPosition: { yPercent: 10, xPercent: 0 },
+    initialPosition: { y: 1000, x: -100 },
+    finalPosition: { y: 50, x: 0 },
   });
 
   useParallax({
@@ -44,19 +44,21 @@ const About = () => {
   });
 
   return (
-    <div className="h-[70svh] bg-white">
-      <CardWithShape id="about-section" className="bg-black relative">
+    <div className="h-[100svh] bg-white">
+      <CardWithShape id="about-section" className="bg-black relative h-full">
         <div className="flex flex-col items-center gap-4">
           <AnimatedText
             containerId="#about-section"
-            className={`mt-8 leading-[40px] ${inter.className}`}
+            className={`leading-[40px] ${inter.className}`}
           >
             {tAbout("description")}
           </AnimatedText>
           <div
             id="img-circle-frame"
-            className="w-[1000px] h-[1000px] md:w-[800px] md:h-[800px] rounded-full bg-white absolute bottom-[-700px] left-[-100px] md:bottom-[-500px] md:left-[500px] z-0"
-          />
+            className="
+            w-[200vw] aspect-square rounded-full bg-white absolute z-0
+            md:w-[50vw]
+            "/>
           <div className="h-[200px] w-[400px] md:h-[5000px] md:w-[1000px] relative z-10">
             <img id="img-circle" src="autoretrato.png" alt="Profile" />
           </div>
