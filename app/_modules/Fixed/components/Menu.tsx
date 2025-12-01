@@ -92,9 +92,9 @@ const Menu = () => {
       <div
         className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ""} 
           fixed inset-0 md:inset-y-0 md:right-0 md:left-auto 
-          w-full md:w-1/3 md:max-w-md 
+          w-full md:w-1/3 md:max-w-md md:h-full
           bg-black z-50 
-          flex flex-col justify-start md:justify-center md:items-center items-start 
+          flex flex-col justify-start md:items-center items-start 
           transition-transform duration-300 ease-in-out 
           ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >

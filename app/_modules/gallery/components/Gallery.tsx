@@ -68,10 +68,10 @@ const Gallery = () => {
   return (
     <section
       id="gallery-container"
-      className="flex justify-center items-center bg-white h-[70svh]"
+      className="flex justify-center items-center bg-white h-[100svh]"
     >
       <div id="gallery-section" className="relative w-full">
-        <div className="flex flex-col gap-4 justify-center items-center text-black px-[2rem] md:p-[2rem] md:w-1/2 md:mx-auto">
+        <div className="flex flex-col gap-4 justify-center items-center text-black p-[1rem] md:p-[2rem] md:w-1/2 md:mx-auto">
           <div className="flex flex-row justify-space-between w-full gap-2 mt-4">
             <span
               className={`${shareTechMono.className} w-full text-left text-sm`}

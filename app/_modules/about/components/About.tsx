@@ -30,8 +30,8 @@ const About = () => {
     start: "top bottom",
     end: "bottom top",
     parallaxTarget: "#img-circle-frame",
-    initialPosition: { y: 1000, x: -100 },
-    finalPosition: { y: 50, x: 0 },
+    initialPosition: { y: 1000, xPercent: -30 },
+    finalPosition: { y: 400, xPercent: 0 },
   });
 
   useParallax({
@@ -39,8 +39,8 @@ const About = () => {
     start: "top bottom",
     end: "bottom top",
     parallaxTarget: "#img-circle",
-    initialPosition: { yPercent: 10 },
-    finalPosition: { yPercent: -10 },
+    initialPosition: { yPercent: 50 },
+    finalPosition: { yPercent: 0 },
   });
 
   return (
@@ -58,9 +58,17 @@ const About = () => {
             className="
             w-[200vw] aspect-square rounded-full bg-white absolute z-0
             md:w-[50vw]
-            "/>
-          <div className="h-[200px] w-[400px] md:h-[5000px] md:w-[1000px] relative z-10">
-            <img id="img-circle" src="autoretrato.png" alt="Profile" />
+            "
+          />
+          <div
+            id="img-circle"
+            className="h-[70svh] w-[80svw] md:h-[90svh] md:w-[90svw] relative z-10 overflow-hidden rounded-3xl"
+          >
+            <img
+              src="/autoretrato.png"
+              alt="Armando"
+              className="w-full h-full object-contain"
+            />
           </div>
         </div>
       </CardWithShape>
