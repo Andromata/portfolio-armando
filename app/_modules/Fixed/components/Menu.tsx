@@ -1,5 +1,5 @@
-"use client"
-import styles from "./Menu.module.css"
+"use client";
+import styles from "./Menu.module.css";
 import { useMenu } from "../context";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "./LanguageSelector";
@@ -8,113 +8,222 @@ import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { useRef } from "react";
-import Linkedin from "@/app/components/icons/Linkedin";
-import Whatsapp from "@/app/components/icons/Whatsapp";
-import Mail from "@/app/components/icons/Mail";
+import Image from "next/image";
+import {
+  Mail,
+  BriefcaseBusiness,
+  Earth,
+  ExternalLink,
+  Download,
+  MessageCircle,
+} from "lucide-react";
+
+import { Kode_Mono } from "next/font/google";
+import ProfileTabs from "./ProfileTabs";
+import CardWithShape from "@/app/components/CardWithShape";
+
+const kodeMono = Kode_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-kode-mono",
+  display: "swap",
+  fallback: ["Courier New", "Courier", "monospace"],
+});
 
 const Menu = () => {
   const { isMenuOpen, closeMenu } = useMenu();
   const menuItemsRef = useRef<HTMLUListElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
-  const tMenu = useTranslations('menu');
+  const tMenu = useTranslations("menu");
 
-  useGSAP(() => {
-    if (!isMenuOpen || !menuItemsRef.current || !nameRef.current) return;
+  useGSAP(
+    () => {
+      if (!isMenuOpen || !menuItemsRef.current || !nameRef.current) return;
 
-    const menuItems = menuItemsRef.current.querySelectorAll('li a');
+      const menuItems = menuItemsRef.current.querySelectorAll("li a");
 
-    // Animar el nombre
-    gsap.fromTo(nameRef.current, {
-      y: 100,
-      opacity: 0,
-    }, {
-      y: 0,
-      opacity: 1,
-      duration: 0.6,
-      ease: "power2.out",
-    });
+      // Animar el nombre
+      gsap.fromTo(
+        nameRef.current,
+        {
+          y: 100,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: "power2.out",
+        }
+      );
 
-    // Animar los items del menú
-    menuItems.forEach((item, index) => {
-      const splitText = new SplitText(item, {
-        type: "chars,words",
-        charsClass: "char",
-        wordsClass: "word",
+      // Animar los items del menú
+      menuItems.forEach((item, index) => {
+        const splitText = new SplitText(item, {
+          type: "chars,words",
+          charsClass: "char",
+          wordsClass: "word",
+        });
+
+        gsap.from(splitText.chars, {
+          yPercent: 100,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.02,
+          delay: 0.2 + index * 0.1,
+          ease: "power2.out",
+        });
       });
-
-      gsap.from(splitText.chars, {
-        yPercent: 100,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.02,
-        delay: 0.2 + (index * 0.1),
-        ease: "power2.out",
-      });
-    });
-
-  }, { dependencies: [isMenuOpen], revertOnUpdate: true });
+    },
+    { dependencies: [isMenuOpen], revertOnUpdate: true }
+  );
 
   return (
-    <div
-      className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ''} fixed inset-0 bg-black z-50 flex flex-col p-8 justify-center items-start transition-transform duration-300 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-    >
-      {/* Botón de cerrar */}
-      <button
-        onClick={closeMenu}
-        className="absolute top-6 right-6 text-white hover:text-lime-600 transition-colors"
-        aria-label="Cerrar menú"
-      >
-        <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+    <>
+      {/* Overlay para cerrar el menú al hacer click fuera (solo desktop) */}
+      {isMenuOpen && (
+        <div
+          className="hidden md:block fixed inset-0 bg-black/50 z-40 transition-opacity duration-300"
+          onClick={closeMenu}
+        />
+      )}
 
-      <div className="overflow-hidden border-b border-white mb-8 pb-3 w-[70%] gap-3 flex flex-col">
-        <span ref={nameRef} className="text-white text-4xl font-light inline-block">Angelo Zar</span>
-        <div className="flex flex-row items-center gap-1">
-          <button className="linkedin hover:bg-lime-600 rounded-lgtransition-colors">
-            <Linkedin width={24} height={24} color="#5A9B7C" />
-          </button>
-          <Whatsapp width={24} height={24} color="#5A9B7C" />
-          <Mail width={24} height={24} color="#5A9B7C" />
+      {/* Menú */}
+      <div
+        className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ""} 
+          fixed inset-0 md:inset-y-0 md:right-0 md:left-auto 
+          w-full md:w-1/3 md:max-w-md 
+          bg-black z-50 
+          flex flex-col justify-start md:justify-center md:items-center items-start 
+          transition-transform duration-300 ease-in-out 
+          ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+      >
+        {/* Botón de cerrar */}
+        <button
+          onClick={closeMenu}
+          className="absolute top-6 right-6 text-white hover:text-orange-600 transition-colors z-[60]"
+          aria-label="Cerrar menú"
+        >
+          <svg
+            className="h-8 w-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+
+        <CardWithShape
+          id="profile-image"
+          className="relative bg-white h-[300px] min-h-[150px] md:min-h-[300px]"
+        >
+          <Image
+            src="/gradient-green.jpg"
+            alt="Profile"
+            width={200}
+            height={300}
+            className="w-full h-full object-cover"
+          />
+        </CardWithShape>
+
+        <div className="w-full flex justify-center items-center h-[50px]">
+          <div
+            id="profile-image-content"
+            className="rounded-[100%] p-2 bg-white w-[120px] h-[120px] translate-y-[-30%]"
+          >
+            <Image
+              src="/profile-two.png"
+              alt="Profile"
+              width={80}
+              height={80}
+              className="w-full h-full object-cover rounded-[100%]"
+            />
+          </div>
+        </div>
+        <div className="p-8 pt-0 w-full">
+          <div className="flex flex-col mb-[1rem]">
+            <div className="flex flex-row justify-between items-center">
+              <span
+                ref={nameRef}
+                className={`${kodeMono.className} text-white text-2xl leading-[3] md:text-3xl/8 font-light inline-block`}
+              >
+                Angelo Zar
+              </span>
+              <LanguageSelector />
+            </div>
+
+            <div className="flex items-center gap-[0.5rem]">
+              <BriefcaseBusiness
+                width={15}
+                height={15}
+                color="#b5b5b5"
+                strokeWidth={1.5}
+              />
+              <span className="text-white text-sm font-light leading-[1.4]">
+                Reactjs & Nextjs Expert
+              </span>
+            </div>
+
+            <div className="flex items-center gap-[0.5rem] font-light">
+              <Earth width={15} height={15} color="#b5b5b5" strokeWidth={1.5} />
+              <span className="text-white text-sm font-light leading-[1.4]">
+                (Currently in) Serbia, Belgrado
+              </span>
+            </div>
+
+            <div className="flex items-center gap-[0.5rem] font-light">
+              <ExternalLink
+                width={15}
+                height={15}
+                color="#b5b5b5"
+                strokeWidth={1.5}
+              />
+              <Link
+                href="https://www.linkedin.com/in/aazarate/"
+                target="_blank"
+                className="text-white text-sm font-light border-b border-white leading-[1.4]"
+              >
+                https://www.linkedin.com/in/aazarate
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-[0.5rem] my-[1rem] w-full">
+            <button className="w-full rounded-3xl bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 flex flex-row items-center justify-center gap-2">
+              <Download width={20} height={20} color="#ffffff" fill="#ffffff" />
+              <span className="text-sm font-semibold">Download CV</span>
+            </button>
+            <button
+              className="w-full rounded-3xl bg-blue-100 border border-blue-600 text-blue-600 py-2 px-4 flex flex-row items-center justify-center gap-2"
+              onClick={() => {
+                window.open("https://wa.me/393447158981", "_blank");
+              }}
+            >
+              <MessageCircle
+                width={20}
+                height={20}
+                color="#2563eb"
+                fill="#2563eb"
+              />{" "}
+              <span className="text-sm font-semibold">Contact Me</span>
+            </button>
+          </div>
+
+          <ProfileTabs
+            aboutText="I am a software engineer with a passion for building web applications. I am currently working as a software engineer at a startup in Serbia."
+            closeMenu={closeMenu}
+            menuItemsRef={menuItemsRef}
+          />
         </div>
       </div>
-
-      {/* Contenido del menú */}
-      <ul ref={menuItemsRef} className="flex flex-col gap-6 text-3xl font-bold text-left border-b border-white pb-8 mb-8 w-[70%]">
-        <li className="overflow-hidden">
-          <Link href="/#hero-section" onClick={closeMenu} className="hover:text-lime-600 transition-colors inline-block">
-            {tMenu('sections.home')}
-          </Link>
-        </li>
-        <li className="overflow-hidden">
-          <Link href="/#services-section" onClick={closeMenu} className="hover:text-lime-600 transition-colors inline-block">
-            {tMenu('sections.services')}
-          </Link>
-        </li>
-        <li className="overflow-hidden">
-          <Link href="/#about-section" onClick={closeMenu} className="hover:text-lime-600 transition-colors inline-block">
-            {tMenu('sections.about')}
-          </Link>
-        </li>
-        <li className="overflow-hidden">
-          <Link href="/#gallery-section" onClick={closeMenu} className="hover:text-lime-600 transition-colors inline-block">
-            {tMenu('sections.gallery')}
-          </Link>
-        </li>
-        <li className="overflow-hidden">
-          <Link href="/cv" onClick={closeMenu} className="hover:text-lime-600 transition-colors inline-block">
-            {tMenu('sections.cv')}
-          </Link>
-        </li>
-      </ul>
-      <div className="flex flex-row items-center gap-4 border-b border-white pb-8 mb-8 w-[70%]">
-        <span className="text-white text-sm">{tMenu('sections.language')}:</span>
-        <LanguageSelector />
-      </div>
-    </div>
-  )
+    </>
+  );
 };
 
 export default Menu;

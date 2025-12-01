@@ -19,6 +19,7 @@
     }
   },
   "menu": {
+    "printButton": "Scarica Curriculum",
     "sections": {
       "home": "Home",
       "services": "Servizi",

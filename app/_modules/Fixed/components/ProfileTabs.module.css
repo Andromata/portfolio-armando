@@ -1,0 +1,65 @@
+.profileTabs {
+  @apply w-full;
+}
+
+.tabsContainer {
+  @apply flex flex-row gap-0 mb-6 border-b border-gray-700;
+}
+
+.tab {
+  @apply text-white text-sm font-normal pb-2 px-4 transition-colors;
+  @apply border-b-2 border-transparent;
+  @apply hover:text-gray-200;
+}
+
+.tabActive {
+  @apply font-bold border-b-2 border-white;
+  @apply text-white;
+}
+
+.tabContent {
+  @apply w-full;
+}
+
+.statsContainer {
+  @apply flex flex-col gap-3 mb-6;
+}
+
+.statItem {
+  @apply flex flex-row justify-between items-center;
+}
+
+.statLabel {
+  @apply text-white text-sm font-light;
+}
+
+.statValue {
+  @apply text-white text-sm font-normal;
+}
+
+.aboutSection {
+  @apply mb-6;
+}
+
+.aboutTitle {
+  @apply text-gray-400 text-sm font-light mb-2 uppercase;
+}
+
+.aboutText {
+  @apply text-white text-sm font-light mb-4;
+  @apply leading-relaxed;
+  @apply text-gray-100;
+}
+
+.memberSince {
+  @apply mb-4;
+}
+
+.memberSinceLabel {
+  @apply text-gray-400 text-sm font-light;
+}
+
+.navigationContent {
+  @apply w-full;
+}
+

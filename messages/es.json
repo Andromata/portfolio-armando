@@ -19,6 +19,7 @@
     }
   },
   "menu": {
+    "printButton": "Descargar CV",
     "sections": {
       "home": "Inicio",
       "services": "Servicios",
@@ -85,5 +86,9 @@
       "bullet-4": "Documentación oficial — React 18 y Next.js 14",
       "bullet-5": "Tercer año de Ingeniería Química — Universidad Tecnológica Nacional"
     }
+  },
+  "webDesign": {
+    "intro": "Me atraigo a encontrar sentido en visuales, a dar forma a ideas que hablan sin palabras, y a crear momentos digitales que sientan humanos, no solo funcionales",
+    "description": "Soy un <strong>Desarrollador Frontend</strong> con más de 5 años de experiencia trabajando con <strong>React</strong> y <strong>Next.js</strong>. He colaborado con equipos de <strong>Mercado Libre</strong> y <strong>DuxSoftware</strong>, transformando conceptos en interfaces rápidas y atractivas. Combinando mi background en <strong>diseño gráfico</strong> con herramientas de movimiento como <strong>Framer Motion</strong>, <strong>GSAP</strong>, y <strong>Lottie</strong>, busco crear experiencias que <strong>se sientan tan buenas como luzcan</strong>."
   }
 }

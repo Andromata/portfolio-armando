@@ -24,15 +24,15 @@ const ANIMATION_CONFIG = {
     DESCRIPTION_ANIM: { rotationX: 0, y: 0, transformOrigin: "0% 50% 0px", opacity: 1, duration: 0.8, stagger: 0.25 },
   },
   IMAGE: {
-    SCALE: { scale: 1.2, duration: 5, rotate: 5, ease: "power4.inOut" },
+    SCALE: { scale: 1.1, duration: 5, rotate: -20, ease: "power4.inOut" },
   },
 } as const;
 
 const ANIMATION_CONFIG_MOBILE = {
   NOTCH: {
-    INITIAL: { width: "100%", height: "0%", borderRadius: "0 0 50px 50px", backgroundColor: "#584BFF", opacity: 1 },
+    INITIAL: { width: "100%", height: "0%", backgroundColor: "#584BFF", opacity: 1 },
     PULSE: { scale: 1.05, duration: 0.5, repeat: 3, yoyo: true},
-    EXPAND: { width: "100%", height: "100%", scale: 1, duration: 1, ease: "power4.inOut"},
+    EXPAND: { width: "100%", height: "85%", scale: 1, duration: 1, ease: "power4.inOut"},
     BUTTON: {
       INITIAL: { width: "0", height: "0", opacity: 0},
       EXPAND: { width: "30px", height: "42px", duration: 0.3, ease: "power4.inOut", opacity: 1},
@@ -67,8 +67,6 @@ export const createNotchAnimationMobile = (target: string) => {
   });
   tl.to(target, ANIMATION_CONFIG_MOBILE.NOTCH.EXPAND);
   tl.to(target, { 
-    borderBottomLeftRadius: "50px",
-    borderBottomRightRadius: "50px",
     duration: 0.2, 
     ease: "power4.inOut",
     onComplete: () => {

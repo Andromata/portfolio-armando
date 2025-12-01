@@ -1,24 +1,35 @@
+"use client";
 import styles from "./Gallery.module.css";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import { Share_Tech_Mono, Manrope } from "next/font/google";
 import gsap from "gsap";
+import { useTranslations } from "next-intl";
 
 const shareTechMono = Share_Tech_Mono({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-share-tech-mono',
-  display: 'swap',
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-share-tech-mono",
+  display: "swap",
+  fallback: ["Courier New", "Courier", "monospace"],
 });
 
 const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['200', '300', '400', '500', '600', '700', '800'],
+  subsets: ["latin"],
+  weight: ["200", "300", "400", "500", "600", "700", "800"],
+  fallback: [
+    "system-ui",
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Segoe UI",
+    "Roboto",
+    "sans-serif",
+  ],
+  display: "swap",
 });
 
-
-
 const Gallery = () => {
+  const tWebDesign = useTranslations("webDesign");
   useGSAP(() => {
     SplitText.create("#gallery-text-intro", {
       type: "words,lines",
@@ -32,11 +43,11 @@ const Gallery = () => {
           scrollTrigger: {
             trigger: "#gallery-section",
             scrub: 1.5,
-            start: "top 95%",
+            start: "top 70%",
             end: "bottom 90%",
-          }
+          },
         });
-      }
+      },
     });
 
     // Establecer estado inicial
@@ -47,47 +58,58 @@ const Gallery = () => {
       opacity: 1,
       scrollTrigger: {
         trigger: "#gallery-section",
-        start: "clamp(20% 20%)",
-        end: "clamp(60% center)",
+        start: "top 70%",
+        end: "top 20%",
         scrub: 3,
-      }
+      },
     });
-
   }, []);
 
-    return (
-      <section id="gallery-container" className="flex justify-center items-center">
-        <div id="gallery-section" className={styles.gallery}>
-          <div className="flex flex-col gap-4 justify-center items-center md:w-[50%] text-black px-[2rem] md:p-[2rem]">
-            <div className="w-full h-[1px] bg-gray-300 mt-3" />
-            <div className="flex flex-row justify-space-between w-full gap-2">
-              <span className={`${shareTechMono.className} w-full text-left text-sm`}>2025</span>
-              <span className={`${shareTechMono.className} w-full text-center text-sm`}>Web Design</span>
-              <span className={`${shareTechMono.className} w-full text-right text-sm`}>Love</span>
-            </div>
-
-            <span id="gallery-text-intro" className={`${manrope.className} ${styles.galleryDescription} text-2xl font-bold md:text-2xl text-left md:text-center mt-3`}>
-              I’m drawn to finding meaning in visuals, to shaping ideas that speak without words, and to crafting digital moments that feel human, not just functional
+  return (
+    <section
+      id="gallery-container"
+      className="flex justify-center items-center bg-white h-[70svh]"
+    >
+      <div id="gallery-section" className="relative w-full">
+        <div className="flex flex-col gap-4 justify-center items-center text-black px-[2rem] md:p-[2rem] md:w-1/2 md:mx-auto">
+          <div className="flex flex-row justify-space-between w-full gap-2 mt-4">
+            <span
+              className={`${shareTechMono.className} w-full text-left text-sm`}
+            >
+              2025
             </span>
-            <span id="gallery-text-description" className={`${manrope.className} ${styles.galleryDescription} text-sm md:text-2xl text-left md:text-center`}>
-              I’m a <strong>Frontend Developer</strong> with over 5 years of experience working with <strong>React</strong> and <strong>Next.js</strong>.
-              I’ve collaborated with teams from <strong>Mercado Libre</strong> and <strong>DuxSoftware</strong>, turning concepts into fast, engaging interfaces.
-              Blending my background in <strong>graphic design</strong> with motion tools like <strong>Framer Motion</strong>, <strong>GSAP</strong>, and <strong>Lottie</strong>, I aim to create experiences that <strong>feel as good as they look</strong>.
+            <span
+              className={`${shareTechMono.className} w-full text-right text-sm`}
+            >
+              Web Design
             </span>
           </div>
 
+          <span
+            id="gallery-text-intro"
+            className={`${manrope.className} ${styles.galleryDescription} text-2xl font-bold md:text-2xl text-left md:text-center mt-3`}
+          >
+            {tWebDesign("intro")}
+          </span>
+          <span
+            id="gallery-text-description"
+            className={`${manrope.className} ${styles.galleryDescription} text-sm md:text-2xl text-left md:text-center`}
+            dangerouslySetInnerHTML={{ __html: tWebDesign.raw("description") }}
+          />
         </div>
-      </section>
-    )
+      </div>
+    </section>
+  );
+};
 
-  };
+export default Gallery;
 
-  export default Gallery;
-
-  {/* <div className={`${styles.galleryContent}`}>
+{
+  /* <div className={`${styles.galleryContent}`}>
           <Column images={[images[6], images[0], images[5]]} columnId="column-one" />
           <Column images={[images[3], images[2], images[1]]} columnId="column-two" />
-        </div> */}
+        </div> */
+}
 
 // useGSAP(() => {
 //   const columnOne = document.querySelector("#column-one") as HTMLElement;

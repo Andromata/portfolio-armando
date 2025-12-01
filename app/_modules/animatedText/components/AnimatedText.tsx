@@ -8,9 +8,10 @@ interface AnimatedTextProps {
   children: React.ReactNode;
   twoPhase?: boolean; 
   containerId?: string;
+  className?: string;
 }
 
-const AnimatedText = ({ children, containerId }: AnimatedTextProps) => {
+const AnimatedText = ({ children, containerId, className }: AnimatedTextProps) => {
   const textRef = useRef<HTMLHeadingElement>(null);
 
   useGSAP(() => {
@@ -35,7 +36,7 @@ const AnimatedText = ({ children, containerId }: AnimatedTextProps) => {
   
 
   return (
-    <h1 ref={textRef} className={styles.animatedText}>
+    <h1 ref={textRef} className={`${styles.animatedText} ${className}`}>
       {children}
     </h1>
   )

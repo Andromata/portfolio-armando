@@ -37,8 +37,11 @@
 /* desde pantallas medianas hacia arriba */
 @media (min-width: 900px) {
   .heroContainer {
-    padding: 4rem;
+    padding: 6rem;
+    justify-content: center;
+    align-items: center;
   }
+
 
   .heroTitle {
     font-size: 2rem;
@@ -60,8 +63,8 @@
 
   .heroTitle {
     text-align: left;
-    padding: 3rem 0 0 3rem;
-    font-size: 2rem;
+    padding: 0 0 0 2rem;
+    font-size: 10rem;
     font-weight: 400;
     color: var(--primary-color-light);
     will-change: transform;

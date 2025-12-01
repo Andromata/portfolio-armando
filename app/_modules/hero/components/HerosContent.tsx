@@ -2,7 +2,6 @@
 import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Rubik_Glitch } from "next/font/google";
-import styles from "./HerosContent.module.css";
 import { useGLTF, OrbitControls, PerspectiveCamera, Environment } from "@react-three/drei";
 import Lottie from "lottie-react";
 import coding from "../../../../public/coding.json";
@@ -14,6 +13,8 @@ import gsap from "gsap";
 const rubikGlitch = Rubik_Glitch({
   subsets: ['latin'],
   weight: ['400'],
+  fallback: ['Arial', 'Helvetica', 'sans-serif'],
+  display: 'swap',
 })
 
 const createDesignEntryAnimation = (target: string) => {
@@ -67,7 +68,7 @@ export const HeroDesign = () => {
         id="design-img"
         src="/mq.svg"
         alt="hero"
-        className="absolute bottom-0 right-0 translate-x-[50%] translate-y-[20%] transform origin-bottom-center max-w-none h-[80vh]"
+        className="absolute bottom-0 right-0 translate-x-[30%] translate-y-[20%] transform origin-bottom-center max-w-none h-[70vh]"
       />
     </div>
   )
@@ -75,8 +76,8 @@ export const HeroDesign = () => {
 
 export const HeroDevelopment = () => {
   return (
-    <div id="development-img" className={`${styles.heroContent}`}>
-      <Lottie className={`${styles.developmentHeroLottie} md:pl-[10rem] md:w-[60%] md:h-[80%]`} animationData={coding} />
+    <div className="flex justify-end h-full">
+      <Lottie className="max-h-content" animationData={coding} width={1000} height={1000}/>
     </div>
   )
 };
@@ -125,9 +126,8 @@ const GlassesModel = () => {
 export const HeroBranding = () => {
 
   return (
-    <div id="branding-img" className={`${styles.heroContent} md:pr-[5rem]`}>
-      <h1 className={`${styles.brandingHeroTitle} ${rubikGlitch.className}`}>IDENTITY</h1>
-      <div className={`${styles.brandingHeroCanvas} md:w-[60%] md:h-[80%]`}>
+    <div id="branding-img" className={`md:pr-[5rem]`}>
+      <div className={`md:w-[30%] md:h-[40%]`}>
         <Canvas>
           <Suspense fallback={null}>
             <PerspectiveCamera makeDefault position={[0, 0, 5]} />

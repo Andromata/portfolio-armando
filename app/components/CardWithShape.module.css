@@ -1,0 +1,18 @@
+.shapeCard {
+  position: relative;
+  width: 100%; /* Escalable al ancho del contenedor padre */
+  height: 70svh;
+  clip-path: url(#custom-clip);
+  overflow: hidden; /* Evita que el contenido se desborde de la forma */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 440px) {
+  .shaped-card {
+    aspect-ratio: auto; /* Opcional: permite altura basada en contenido en pantallas pequeñas */
+    min-height: 400px; /* Altura mínima para evitar colapso */
+  }
+}

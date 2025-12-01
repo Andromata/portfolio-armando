@@ -10,7 +10,7 @@
 }
 
 .services {
-  @apply md:pt-0 md:justify-center md:h-[100svh];
+  @apply md:pt-0 md:h-[50svh];
 }
 
 .servicesHeader {
@@ -18,10 +18,6 @@
   width: 100%;
   padding: 0 2rem;
   will-change: transform;
-}
-
-.servicesHeader img {
-  object-fit: contain;
 }
 
 .servicesHeader:nth-child(1),

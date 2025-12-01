@@ -8,6 +8,8 @@ import { SplitText } from "gsap/SplitText";
 const climateCrisis = Climate_Crisis({
   subsets: ['latin'],
   weight: ['400'],
+  fallback: ['Arial Black', 'Arial', 'sans-serif'],
+  display: 'swap',
 })
 
 

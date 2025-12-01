@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import SmoothScroll from '@/hooks/SmoothScroll';
-import { Manrope } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { hasLocale } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
-import { Navbar, Menu } from '../_modules/Fixed/components';
+import { Navbar, Menu, ProgressBar } from '../_modules/Fixed/components';
 import { MenuProvider } from '../_modules/Fixed/context';
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ['latin'],
   weight: ['200', '300', '400', '500', '600', '700', '800'],
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -36,12 +38,13 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <body className={`bg-black text-white bodyClass ${manrope.className}`} suppressHydrationWarning={true}>
+      <body className={`bg-black text-white bodyClass ${inter.className}`} suppressHydrationWarning={true}>
         <SmoothScroll>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <MenuProvider>
             <Navbar />
             <Menu />
+            <ProgressBar />
             {children}
             </MenuProvider>
           </NextIntlClientProvider>

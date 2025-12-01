@@ -19,6 +19,7 @@
     }
   },
   "menu": {
+    "printButton": "Télécharger CV",
     "sections": {
       "home": "Accueil",
       "services": "Services",

@@ -19,6 +19,7 @@
     }
   },
   "menu": {
+    "printButton": "Lebenslauf herunterladen",
     "sections": {
       "home": "Startseite",
       "services": "Dienstleistungen",

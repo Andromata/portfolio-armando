@@ -6,7 +6,7 @@ import { ReactNode } from 'react'
 interface ButtonProps {
   children: ReactNode
   variant?: 'primary' | 'secondary'
-  size?: 'normal' | 'large'
+  size?: 'normal' | 'large' | 'small'
   onClick?: () => void
 }
 
@@ -18,7 +18,7 @@ export default function Button({
 }: ButtonProps) {
   const className = [
     variant === 'primary' ? styles.button : styles.buttonSecondary,
-    size === 'large' ? styles.buttonLarge : ''
+    size === 'large' ? styles.buttonLarge : size === 'small' ? styles.buttonSmall : ''
   ].join(' ')
 
   return (

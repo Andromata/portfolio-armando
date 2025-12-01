@@ -1,26 +1,93 @@
+.progressBarContainer {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  border-radius: 50px;
+  padding: 10px 5px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.progressBarContainer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  padding: 1px;
+  background: linear-gradient(180deg, 
+    rgba(90, 155, 124, 0.3) 0%, 
+    rgba(90, 155, 124, 0.1) 50%,
+    transparent 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 .progressBars {
-  @apply w-full h-full flex flex-col gap-[20%];
-  @apply md:gap-[10] md:w-auto md:h-[20px];
+  @apply flex flex-col gap-2;
+  position: relative;
 }
 
 .progressBar {
-  width: 15px;
-  height: 100%;
-  background-color: #b1b1b1;
-  border-radius: 2px;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(180deg, 
+    rgba(177, 177, 177, 0.4) 0%, 
+    rgba(177, 177, 177, 0.8) 100%);
+  border-radius: 1px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  position: relative;
+}
+
+.progressBar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, 
+    rgba(255, 255, 255, 0) 0%, 
+    rgba(255, 255, 255, 0.2) 100%);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .progressBar:hover {
-  background-color: #ffffff;
-  transform: scale(1.1);
+  background: linear-gradient(180deg, 
+    rgba(90, 155, 124, 0.6) 0%, 
+    rgba(90, 155, 124, 1) 100%);
+  box-shadow: 0 0 12px rgba(90, 155, 124, 0.6),
+              0 0 24px rgba(90, 155, 124, 0.3);
+  width: 3px;
+}
+
+.progressBar:hover::before {
+  opacity: 1;
 }
 
 .progressBarActive {
-  width: 30px;
-  height: 100%;
-  background-color: #ffffff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  width: 3px;
+  height: 20px;
+  background: linear-gradient(180deg, 
+    rgba(90, 155, 124, 0.8) 0%, 
+    rgba(90, 155, 124, 1) 100%);
+  box-shadow: 0 0 16px rgba(90, 155, 124, 0.8),
+              0 0 32px rgba(90, 155, 124, 0.4),
+              inset 0 0 8px rgba(255, 255, 255, 0.3);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(90, 155, 124, 0.8),
+                0 0 32px rgba(90, 155, 124, 0.4),
+                inset 0 0 8px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(90, 155, 124, 1),
+                0 0 40px rgba(90, 155, 124, 0.6),
+                inset 0 0 12px rgba(255, 255, 255, 0.5);
+  }
 }
 

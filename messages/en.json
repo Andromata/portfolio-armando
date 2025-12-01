@@ -1,7 +1,7 @@
 {
   "default": {
     "about": {
-      "description": "I am a multidisciplinary professional who combines design, development, and branding to create seamless digital experiences. I am passionate about co-creating identities that connect ideas, visuals, and technology, conveying authenticity and generating a significant impact."
+      "description": "I'm a creative who fuses design and development to build authentic digital experiences that bridge bold visuals with cutting-edge tech."
     },
     "nav": {
       "branding": {
@@ -10,7 +10,7 @@
       },
       "design": {
         "description": "Graphic stories to communicate powerful ideas",
-        "title": "Design"
+        "title": "I DESIGN I CREATE I DEVELOP I"
       },
       "development": {
         "description": "Unique digital experiences to connect",
@@ -19,6 +19,7 @@
     }
   },
   "menu": {
+    "printButton": "Download CV",
     "sections": {
       "home": "Home",
       "services": "Services",
@@ -85,5 +86,9 @@
       "bullet-4": "Official Documentation — React 18 and Next.js 14",
       "bullet-5": "Third Year of Chemical Engineering — National Technological University"
     }
+  },
+  "webDesign": {
+    "intro": "I’m drawn to finding meaning in visuals, to shaping ideas that speak without words, and to crafting digital moments that feel human, not just functional",
+    "description": "I’m a <strong>Frontend Developer</strong> with over 5 years of experience working with <strong>React</strong> and <strong>Next.js</strong>. I’ve collaborated with teams from <strong>Mercado Libre</strong> and <strong>DuxSoftware</strong>, turning concepts into fast, engaging interfaces. Blending my background in <strong>graphic design</strong> with motion tools like <strong>Framer Motion</strong>, <strong>GSAP</strong>, and <strong>Lottie</strong>, I aim to create experiences that <strong>feel as good as they look</strong>."
   }
 }
