@@ -1,6 +1,5 @@
 "use client";
 
-import { Hero } from "../_modules/hero";
 import { About } from "../_modules/about";
 import { WhatIDo } from "../_modules/whatIDo";
 import { Gallery } from "../_modules/gallery";
@@ -15,7 +14,6 @@ export default function Home() {
       className="min-h-screen w-full overflow-hidden bg-secondary"
     >
       <HomeContainer />
-      {/* <Hero /> */}
       <WhatIDo />
       <About />
       <Gallery />
