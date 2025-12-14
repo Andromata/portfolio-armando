@@ -9,6 +9,7 @@ import {
   cloneElement,
   isValidElement,
 } from "react";
+import { useSwipeable } from "react-swipeable";
 
 export interface HeroCarouselProps {
   children: ReactNode[];
@@ -140,8 +141,21 @@ const HeroCarousel = ({
     };
   }, [render]);
 
+  const handlers = useSwipeable({
+    onSwipedLeft: () => handleNext(),
+    onSwipedRight: () => handlePrev(),
+    preventScrollOnSwipe: true,
+    trackMouse: true,
+    trackTouch: true,
+    delta: 10,
+    swipeDuration: 500,
+    touchEventOptions: { passive: false },
+  });
+
+  const { ref: swipeRef, ...swipeHandlers } = handlers;
+
   return (
-    <div className="w-full h-full">
+    <div ref={swipeRef} className="w-full h-full" {...swipeHandlers}>
       {/* Contenedor de cards */}
       <div ref={containerRef} className="w-full h-full relative">
         {Children.map(children, (child, index) => {
@@ -164,22 +178,6 @@ const HeroCarousel = ({
             </div>
           );
         })}
-      </div>
-
-      {/* Controles */}
-      <div className="fixed bottom-[100px] left-1/2 -translate-x-1/2 flex gap-4 z-[100]">
-        <button
-          onClick={handlePrev}
-          className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-        >
-          ←
-        </button>
-        <button
-          onClick={handleNext}
-          className="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-        >
-          →
-        </button>
       </div>
     </div>
   );

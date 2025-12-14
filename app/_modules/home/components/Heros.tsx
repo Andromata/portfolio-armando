@@ -149,7 +149,7 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
       <h1 className="hero-animate font-space text-space-h1 text-secondary leading-tight opacity-0">
         I CAN MAKE IT
       </h1>
-      <div className="w-full h-[50svh] flex items-center justify-center">
+      <div className="w-full flex items-center justify-center">
         <svg id="Capa_1" viewBox="0 0 158.94 77.59">
           <defs>
             <clipPath id="clippath">
