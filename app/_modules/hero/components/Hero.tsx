@@ -70,7 +70,8 @@ const Hero = () => {
     // },
   ];
 
-  const { currentSection, setIsAnimating, initializeHero, goNext, goPrev } = useHeroAnimation({ sections });
+  const { currentSection, setIsAnimating, initializeHero, goNext, goPrev } =
+    useHeroAnimation({ sections });
 
   useGSAP(() => {
     const tl = gsap.timeline();
@@ -89,10 +90,10 @@ const Hero = () => {
               ref={section.ref}
             >
               <div
-                className={`absolute top-0 left-0 w-full h-full`}
-                style={section.style}
+                className={`absolute top-0 left-0 w-full h-full bg-white`}
+                // style={section.style}
               >
-                {section.component}
+                {/* {section.component} */}
               </div>
               <div className={`absolute top-0 left-0 w-full h-full`}>
                 {section.text}

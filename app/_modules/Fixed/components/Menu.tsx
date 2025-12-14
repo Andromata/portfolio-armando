@@ -38,6 +38,48 @@ const Menu = () => {
 
   useGSAP(
     () => {
+      if (!isMenuOpen) return;
+
+      const tl = gsap.timeline();
+
+      // Animar el cover image
+      tl.fromTo(
+        "#menu-cover-image",
+        {
+          height: 0,
+          opacity: 0,
+        },
+        {
+          height: "300px",
+          opacity: 1,
+          duration: 0.8,
+          ease: "power3.out",
+        }
+      );
+
+      // Animar la imagen de perfil después con efecto explosivo
+      tl.fromTo(
+        "#profile-image-content",
+        {
+          scale: 0,
+          opacity: 1,
+          rotation: -180,
+        },
+        {
+          scale: 1,
+          opacity: 1,
+          rotation: 0,
+          duration: 1.2,
+          ease: "elastic.out(1, 0.4)",
+        },
+        "-=0.2" // Empieza 0.2s antes de que termine la animación anterior
+      );
+    },
+    { dependencies: [isMenuOpen], revertOnUpdate: true }
+  );
+
+  useGSAP(
+    () => {
       if (!isMenuOpen || !menuItemsRef.current || !nameRef.current) return;
 
       const menuItems = menuItemsRef.current.querySelectorAll("li a");
@@ -119,18 +161,20 @@ const Menu = () => {
           </svg>
         </button>
 
-        <CardWithShape
-          id="profile-image"
-          className="relative bg-white h-[300px] min-h-[150px] md:min-h-[300px]"
-        >
-          <Image
-            src="/gradient-green.jpg"
-            alt="Profile"
-            width={200}
-            height={300}
-            className="w-full h-full object-cover"
-          />
-        </CardWithShape>
+        <div className="w-full h-[300px] relative">
+          <CardWithShape
+            id="menu-cover-image"
+            className="relative bg-white overflow-hidden w-full absolute bottom-0"
+          >
+            <Image
+              src="/gradient-green.jpg"
+              alt="Profile"
+              width={200}
+              height={300}
+              className="w-full h-full object-cover"
+            />
+          </CardWithShape>
+        </div>
 
         <div className="w-full flex justify-center items-center h-[50px]">
           <div

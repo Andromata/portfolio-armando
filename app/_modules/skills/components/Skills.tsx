@@ -14,7 +14,10 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills-section" className="flex justify-center items-center bg-white px-4 py-[5rem]">
+    <section
+      id="skills-section"
+      className="flex justify-center items-center bg-background px-4 py-[5rem]"
+    >
       <div className={styles.skillsGrid}>
         {skills.map((skill, index) => (
           <div key={index} className="flex justify-center items-center">
@@ -31,4 +34,3 @@ const Skills = () => {
 };
 
 export default Skills;
-

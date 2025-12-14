@@ -13,7 +13,8 @@ export const useSplitHover = (selector: string) => {
       // Hover IN
       char.addEventListener("mouseenter", () => {
         gsap.to(char, {
-          fontWeight: 700,
+          fontWeight: 900,
+          fontFamily: "var(--font-league-spartan)",
           scale: gsap.utils.random(1.3, 1.5), // Random for organic feel
           y: gsap.utils.random(-6, -10),
           rotation: gsap.utils.random(-4, -8),
@@ -25,12 +26,13 @@ export const useSplitHover = (selector: string) => {
       // Hover OUT
       char.addEventListener("mouseleave", () => {
         gsap.to(char, {
-          fontWeight: 600,
+          fontWeight: 400,
+          fontFamily: "var(--font-space-grotesk)",
           scale: 1,
           y: 0,
           rotation: 0,
           duration: 0.4,
-          ease: "elastic.out(1, 0.75)", // Softer return for fluidity
+          ease: "sine.in", // Softer return for fluidity
         });
       });
     });

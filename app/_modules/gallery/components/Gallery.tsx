@@ -68,7 +68,7 @@ const Gallery = () => {
   return (
     <section
       id="gallery-container"
-      className="flex justify-center items-center bg-white h-[100svh]"
+      className="flex justify-center items-start bg-background"
     >
       <div id="gallery-section" className="relative w-full">
         <div className="flex flex-col gap-4 justify-center items-center text-black p-[1rem] md:p-[2rem] md:w-1/2 md:mx-auto">

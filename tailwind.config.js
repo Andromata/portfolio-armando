@@ -1,28 +1,80 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
+      // Colores del diseño
+      colors: {
+        primary: "#E63946",
+        secondary: "#191A23",
+        background: "#D9D9D9",
+        highlights: "#A8DADC",
+        neutral: "#F1F1F1",
+        error: "#FF0000",
+      },
+      // Fuentes
+      fontFamily: {
+        space: ["var(--font-space-grotesk)", "sans-serif"],
+        league: ["var(--font-league-spartan)", "sans-serif"],
+      },
+      // Tamaños de fuente responsivos con clamp()
+      fontSize: {
+        // Space Grotesk - Headings y párrafos
+        "space-h1": [
+          "clamp(3.125rem, 11.36vw + 0.5rem, 7.5rem)",
+          { lineHeight: "auto", fontWeight: "400" },
+        ], // 50px - 120px
+        "space-h2": [
+          "clamp(1.75rem, 3.5vw, 2.5rem)",
+          { lineHeight: "auto", fontWeight: "400" },
+        ], // 28px - 40px
+        "space-h3": [
+          "clamp(1.375rem, 2.5vw, 1.875rem)",
+          { lineHeight: "auto", fontWeight: "400" },
+        ], // 22px - 30px
+        "space-h4": [
+          "clamp(1.125rem, 2vw, 1.5rem)",
+          { lineHeight: "auto", fontWeight: "400" },
+        ], // 18px - 24px
+        "space-p": [
+          "clamp(1rem, 1.5vw, 1.125rem)",
+          { lineHeight: "auto", fontWeight: "400" },
+        ], // 16px - 18px
+
+        // League Spartan - Display headings
+        "league-h1": [
+          "clamp(3rem, 40vw, 25rem)",
+          { lineHeight: "0.57", fontWeight: "900" },
+        ], //122px, line-height: 70% letter spacing: -12%
+        "league-h2": [
+          "clamp(3.5rem, 10vw, 7.625rem)",
+          { lineHeight: "0.57", fontWeight: "900" },
+        ], // 56px - 122px, line-height: 70/122
+        "league-h3": [
+          "clamp(1.75rem, 4vw, 2.5rem)",
+          { lineHeight: "1.05", fontWeight: "900" },
+        ], // 28px - 40px, line-height: 42/40
+      },
       perspective: {
-        '500': '500px',
-        '1000': '1000px',
+        500: "500px",
+        1000: "1000px",
       },
     },
   },
   plugins: [
-    function({ matchUtilities, theme }) {
+    function ({ matchUtilities, theme }) {
       matchUtilities(
         {
           perspective: (value) => ({
             perspective: value,
           }),
         },
-        { values: theme('perspective') }
-      )
+        { values: theme("perspective") }
+      );
     },
   ],
-}
+};

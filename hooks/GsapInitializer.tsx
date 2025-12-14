@@ -1,19 +1,19 @@
 // components/GsapInitializer.js
 "use client";
 
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { TextPlugin } from 'gsap/TextPlugin';
-import { SplitText } from 'gsap/SplitText';
-import { useLenis } from 'lenis/react';
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { TextPlugin } from "gsap/TextPlugin";
+import { SplitText } from "gsap/SplitText";
+import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
+
+import { useLenis } from "lenis/react";
 
 // Registra plugins de GSAP
-gsap.registerPlugin(ScrollTrigger, SplitText, TextPlugin);
+gsap.registerPlugin(ScrollTrigger, SplitText, TextPlugin, MorphSVGPlugin);
 
 export default function GsapInitializer() {
   const lenis = useLenis(ScrollTrigger.update); // Hook para acceder a la instancia de Lenis
 
   return null; // Este componente solo gestiona la lógica, no renderiza UI
-};
-
-    
+}

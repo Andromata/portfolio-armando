@@ -2,26 +2,7 @@
 import { useTranslations } from "next-intl";
 import AnimatedText from "../../animatedText/components/AnimatedText";
 import CardWithShape from "@/app/components/CardWithShape";
-import { Inter } from "next/font/google";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useParallax } from "@/hooks/UseParallax";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
-  variable: "--font-inter",
-  display: "swap",
-  fallback: [
-    "system-ui",
-    "-apple-system",
-    "BlinkMacSystemFont",
-    "Segoe UI",
-    "Roboto",
-    "sans-serif",
-  ],
-});
 
 const About = () => {
   const tAbout = useTranslations("default.about");
@@ -30,48 +11,46 @@ const About = () => {
     start: "top bottom",
     end: "bottom top",
     parallaxTarget: "#img-circle-frame",
-    initialPosition: { y: 1000, xPercent: -30 },
-    finalPosition: { y: 400, xPercent: 0 },
+    initialPosition: { y: 10, xPercent: -30 },
+    finalPosition: { y: -200, xPercent: 30 },
   });
 
   useParallax({
     triggerContainer: "#about-section",
     start: "top bottom",
-    end: "bottom top",
-    parallaxTarget: "#img-circle",
-    initialPosition: { yPercent: 50 },
+    end: "bottom 30%",
+    parallaxTarget: "#portrait-image",
+    initialPosition: { yPercent: 30 },
     finalPosition: { yPercent: 0 },
   });
 
   return (
-    <div className="h-[100svh] bg-white">
-      <CardWithShape id="about-section" className="bg-black relative h-full">
-        <div className="flex flex-col items-center gap-4">
-          <AnimatedText
-            containerId="#about-section"
-            className={`leading-[40px] ${inter.className}`}
-          >
-            {tAbout("description")}
-          </AnimatedText>
-          <div
-            id="img-circle-frame"
-            className="
-            w-[200vw] aspect-square rounded-full bg-white absolute z-0
-            md:w-[50vw]
-            "
-          />
-          <div
-            id="img-circle"
-            className="h-[70svh] w-[80svw] md:h-[90svh] md:w-[90svw] relative z-10 overflow-hidden rounded-3xl"
-          >
-            <img
-              src="/autoretrato.png"
-              alt="Armando"
-              className="w-full h-full object-contain"
-            />
-          </div>
-        </div>
-      </CardWithShape>
+    <div className="bg-background h-[60svh]">
+      <div
+        id="about-section"
+        className="h-full relative rounded-br-[300px] overflow-hidden"
+        style={{
+          backgroundImage:
+            "linear-gradient(335deg,rgba(230, 57, 70, 1) 0%, rgba(143, 36, 45, 1) 8%, rgba(69, 12, 12, 1) 19%, rgba(25, 26, 35, 1) 33%)",
+        }}
+      >
+        <AnimatedText
+          containerId="#about-section"
+          className={`font-space text-space-p`}
+        >
+          {tAbout("description")}
+        </AnimatedText>
+        <img
+          id="portrait-image"
+          src="/autoretrato.png"
+          alt="Armando"
+          className="absolute w-full h-full object-contain z-10"
+        />
+        <div
+          id="img-circle-frame"
+          className="absolute w-[250px] h-[250px] aspect-square rounded-full bg-background z-0 bottom-[-100px]"
+        />
+      </div>
     </div>
   );
 };
