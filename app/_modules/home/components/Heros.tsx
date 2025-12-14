@@ -3,12 +3,7 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import type { CarouselCardProps } from "./HeroCarousel";
-import MorphingCutoutText from "@/app/components/MorphingCutoutText";
 import { useSplitHover } from "@/hooks/UseSplitHover";
-import { SVG_PATHS } from "@/app/lib/svg-paths";
-import MorphingCutoutTextNoTransforms from "@/app/components/ExampleTwo";
-import TextWithSvgCutout from "@/app/components/ExampleTwo";
-import SkullTextMask from "@/app/components/Example";
 
 // Props base para todos los heroes
 interface HeroProps extends Partial<CarouselCardProps> {}
