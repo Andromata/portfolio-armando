@@ -1,7 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
 import AnimatedText from "../../animatedText/components/AnimatedText";
-import CardWithShape from "@/app/components/CardWithShape";
 import { useParallax } from "@/hooks/UseParallax";
 
 const About = () => {

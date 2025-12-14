@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import "./AnimatedText.scss";
+import styles from "./AnimatedText.module.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface AnimatedTextProps {
@@ -38,7 +38,7 @@ const AnimatedText = ({
   }, []);
 
   return (
-    <h1 ref={textRef} className={`animated-text ${className}`}>
+    <h1 ref={textRef} className={`${styles.animatedText} ${className}`}>
       {children}
     </h1>
   );
