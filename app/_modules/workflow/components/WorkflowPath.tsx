@@ -5,8 +5,8 @@ import {
   useEffect,
   useImperativeHandle,
   useId,
+  useState,
 } from "react";
-import styles from "./Wrokflow.module.css";
 import gsap from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 
@@ -39,6 +39,10 @@ export interface WorkflowPathProps {
   radiusControlPoints?: number;
   /** Densidad de círculos (multiplicador, 1 = normal) */
   density?: number;
+  /** Ancho total del path (opcional, si no se pasa toma el ancho del contenedor automáticamente) */
+  totalWidth?: number;
+  /** Si es true, usa el ancho del contenedor automáticamente (ignora totalWidth) */
+  autoWidth?: boolean;
 }
 
 export interface WorkflowPathRef {
@@ -61,6 +65,8 @@ const WorkflowPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
       radiusEnd,
       radiusControlPoints = 5,
       density = 0.15,
+      totalWidth,
+      autoWidth = false,
     },
     ref
   ) => {
@@ -71,10 +77,44 @@ const WorkflowPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
     const progressRef = useRef(0);
     const circlesRef = useRef<SVGCircleElement[]>([]);
     const controlPointsRef = useRef<number[]>([]);
+    const [containerWidth, setContainerWidth] = useState<number>(0);
+    const [containerHeight, setContainerHeight] = useState<number>(0);
+
+    // Detectar el ancho del contenedor automáticamente si autoWidth es true
+    useEffect(() => {
+      if (!autoWidth || !svgRef.current) return;
+
+      const updateWidth = () => {
+        if (svgRef.current) {
+          const parent = svgRef.current.parentElement;
+          if (parent) {
+            const width = parent.offsetWidth;
+            const height = parent.offsetHeight;
+            setContainerWidth(width);
+            setContainerHeight(height);
+          }
+        }
+      };
+
+      // Actualizar inicialmente
+      updateWidth();
+
+      // Observar cambios de tamaño
+      const resizeObserver = new ResizeObserver(updateWidth);
+      const parent = svgRef.current.parentElement;
+      if (parent) {
+        resizeObserver.observe(parent);
+      }
+
+      return () => {
+        resizeObserver.disconnect();
+      };
+    }, [autoWidth]);
 
     // Exponer métodos al padre
     useImperativeHandle(ref, () => ({
       setProgress: (progress: number) => {
+        // El progreso siempre va de 0 a 1 (0% a 100%)
         progressRef.current = Math.max(0, Math.min(1, progress));
         updateCirclesVisibility();
       },
@@ -186,28 +226,51 @@ const WorkflowPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
       radiusEnd,
       radiusControlPoints,
       density,
+      totalWidth,
+      autoWidth,
+      containerWidth,
     ]);
+
+    const originalPathWidth = 4419;
+    const originalPathHeight = 1024;
+    const offsetY = originalPathHeight - containerHeight;
+    const effectiveHeight =
+      autoWidth && containerHeight > 0
+        ? containerHeight
+        : originalPathHeight || 0;
+    const effectiveWidth =
+      autoWidth && containerWidth > 0 ? containerWidth : totalWidth || 0;
+    const scaleX = effectiveWidth > 0 ? effectiveWidth / originalPathWidth : 1;
 
     return (
       <svg
         ref={svgRef}
-        className={`${styles.pathSvg} ${className || ""}`}
-        viewBox="0 -350 4200 1500"
+        className={`${className || ""}`}
+        width="100%"
+        height="1024"
+        viewBox={
+          effectiveWidth > 0
+            ? `-50 ${offsetY} ${effectiveWidth} ${effectiveHeight}`
+            : `-50 ${offsetY} 4419 ${effectiveHeight}`
+        }
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMinYMid meet"
+        preserveAspectRatio="xMidYMid meet"
       >
-        {/* Path invisible para referencia */}
-        <path
-          ref={pathRef}
-          d={PATH_D}
-          stroke="transparent"
-          strokeWidth="1"
-          fill="none"
-        />
+        {/* Grupo con transformación para escalar horizontalmente */}
+        <g transform={`scale(${scaleX}, 1)`}>
+          {/* Path invisible para referencia */}
+          <path
+            ref={pathRef}
+            d={PATH_D}
+            stroke="transparent"
+            strokeWidth="1"
+            fill="none"
+          />
 
-        {/* Grupo de círculos que forman el gradiente */}
-        <g ref={circlesGroupRef} id={`gradient-circles-${uniqueId}`} />
+          {/* Grupo de círculos que forman el gradiente */}
+          <g ref={circlesGroupRef} id={`gradient-circles-${uniqueId}`} />
+        </g>
       </svg>
     );
   }

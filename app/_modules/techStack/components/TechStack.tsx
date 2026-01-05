@@ -1,8 +1,8 @@
 "use client";
 
-import styles from "./Skills.module.css";
+import styles from "./TechStack.module.css";
 
-const Skills = () => {
+const TechStack = () => {
   const skills = [
     { name: "React", icon: "/skills/logo-react.svg" },
     { name: "Next.js", icon: "/skills/nextjs.svg" },
@@ -15,7 +15,7 @@ const Skills = () => {
 
   return (
     <section
-      id="skills-section"
+      id="techstack-section"
       className="flex justify-center items-center bg-background px-4 py-[5rem]"
     >
       <div className={styles.skillsGrid}>
@@ -33,4 +33,4 @@ const Skills = () => {
   );
 };
 
-export default Skills;
+export default TechStack;

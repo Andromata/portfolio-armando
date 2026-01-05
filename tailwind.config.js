@@ -36,20 +36,18 @@ module.exports = {
           "clamp(1.375rem, 2.5vw, 1.875rem)",
           { lineHeight: "auto", fontWeight: "400" },
         ], // 22px - 30px
-        "space-h4": [
-          "clamp(1.125rem, 2vw, 1.5rem)",
-          { lineHeight: "auto", fontWeight: "400" },
-        ], // 18px - 24px
-        "space-p": [
-          "clamp(1rem, 1.5vw, 1.125rem)",
-          { lineHeight: "auto", fontWeight: "400" },
-        ], // 16px - 18px
-
+        "space-h4": ["24px", { lineHeight: "auto", fontWeight: "500" }],
+        "space-p": ["18px", { lineHeight: "auto", fontWeight: "400" }],
+        "space-p-small": ["14px", { lineHeight: "auto", fontWeight: "400" }],
         // League Spartan - Display headings
         "league-h1": [
           "clamp(3rem, 40vw, 25rem)",
           { lineHeight: "0.57", fontWeight: "900" },
         ], //122px, line-height: 70% letter spacing: -12%
+        "league-big": [
+          "clamp(3rem, 30vw, 25rem)",
+          { lineHeight: "0.57", fontWeight: "900" },
+        ],
         "league-h2": [
           "clamp(3.5rem, 10vw, 7.625rem)",
           { lineHeight: "0.57", fontWeight: "900" },
@@ -58,6 +56,12 @@ module.exports = {
           "clamp(1.75rem, 4vw, 2.5rem)",
           { lineHeight: "1.05", fontWeight: "900" },
         ], // 28px - 40px, line-height: 42/40
+
+        // Hero title - fluido desde mobile pequeño hasta desktop grande
+        "hero-title": [
+          "clamp(1.5rem, 17.25vw - 31.2px, 18.75rem)",
+          { lineHeight: "1", fontWeight: "400" },
+        ], // 24px (320px viewport) - 300px (1920px viewport)
       },
       perspective: {
         500: "500px",

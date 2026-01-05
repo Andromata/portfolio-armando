@@ -18,6 +18,21 @@
       }
     }
   },
+  "hero": {
+    "one": {
+      "title": "Web-Apps Erstellen, Die",
+      "highlight": "BEGEISTERN",
+      "description": "Senior Frontend-Ingenieur — Teams leiten und skalierbare Web-Apps entwickeln."
+    },
+    "two": {
+      "description": "Interaktive Web-Erlebnisse mit bewegungsorientierten Schnittstellen schaffen."
+    },
+    "three": {
+      "title": "BAUEN. FÜHREN. SKALIEREN.",
+      "description": "Frontend-Teams zu großem Einfluss führen."
+    },
+    "contactButton": "Kontaktiere mich"
+  },
   "menu": {
     "printButton": "Lebenslauf herunterladen",
     "sections": {

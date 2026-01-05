@@ -1,5 +1,6 @@
 .menu {
   backdrop-filter: blur(10px);
+  transition: opacity 0.2s ease-in-out;
 }
 
 .menuOpen {
@@ -9,4 +10,3 @@
 .menu:not(.menuOpen) {
   pointer-events: none;
 }
-

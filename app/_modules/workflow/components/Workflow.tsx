@@ -1,17 +1,14 @@
 "use client";
-import { useRef, ReactNode } from "react";
+import { useRef, ReactNode, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { League_Spartan } from "next/font/google";
 import WorkflowPath, { WorkflowPathRef } from "./WorkflowPath";
-
-const leagueSpartan = League_Spartan({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-league-spartan",
-  display: "swap",
-});
+import { HandFist, MapPin, PencilRuler, Bubbles, Rocket } from "lucide-react";
+import WorkflowPathV2 from "./WorkflowPathV2";
+import { createWorkflowTimeline } from "../helpers/animations";
 
 // Tipo para el primer slide (título grande)
 interface HeroSlide {
@@ -29,244 +26,183 @@ interface ContentSlide {
 
 type WorkflowSlide = HeroSlide | ContentSlide;
 
+// Array de slides - fusión de diseño, desarrollo y liderazgo
+const SLIDES: WorkflowSlide[] = [
+  {
+    type: "hero",
+    title: "MY WORK FLOW",
+  },
+  {
+    type: "content",
+    icon: <MapPin className="w-6 h-6" color="#A8DADC" strokeWidth={2} />,
+    title: "1° MEETING POINT",
+    subtitle: "Brief, goals & technical requirements",
+  },
+  {
+    type: "content",
+    icon: <PencilRuler className="w-6 h-6" color="#A8DADC" strokeWidth={2} />,
+    title: "VISUAL EXPLORATION & ARCHITECTURE",
+    subtitle: "Design system thinking & component planning",
+  },
+  {
+    type: "content",
+    icon: <HandFist className="w-6 h-6" color="#A8DADC" strokeWidth={2} />,
+    title: "INITIAL PROPOSAL",
+    subtitle: "Interactive prototype & tech stack definition",
+  },
+  {
+    type: "content",
+    icon: <MapPin className="w-6 h-6" color="#A8DADC" strokeWidth={2} />,
+    title: "2° MEETING POINT",
+    subtitle: "Team feedback & sprint iterations",
+  },
+  {
+    type: "content",
+    icon: <Bubbles className="w-6 h-6" color="#A8DADC" strokeWidth={2} />,
+    title: "RULE OF 3",
+    subtitle: "Code review, performance & accessibility",
+  },
+  {
+    type: "content",
+    icon: <MapPin className="w-6 h-6" color="#A8DADC" strokeWidth={2} />,
+    title: "ADD SOME MAGIC",
+    subtitle: "Motion design, animations & UX polish",
+  },
+  {
+    type: "content",
+    icon: <Rocket className="w-6 h-6" color="#A8DADC" strokeWidth={2} />,
+    title: "RELEASE",
+    subtitle: "Deployment, monitoring & team celebration",
+  },
+];
+
 const Workflow = () => {
+  const [workflowTotalWidth, setWorkflowTotalWidth] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const blackFillRef = useRef<HTMLDivElement>(null);
   const textsContainerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<WorkflowPathRef>(null);
-
-  // Array de slides - el primero es el título, los demás tienen icono/title/subtitle
-  const slides: WorkflowSlide[] = [
-    {
-      type: "hero",
-      title: "MY WORK FLOW",
-    },
-    {
-      type: "content",
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 6v6l4 2" />
-        </svg>
-      ),
-      title: "Research",
-      subtitle: "Understanding the problem and gathering insights",
-    },
-    {
-      type: "content",
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M12 2L2 7l10 5 10-5-10-5z" />
-          <path d="M2 17l10 5 10-5" />
-          <path d="M2 12l10 5 10-5" />
-        </svg>
-      ),
-      title: "Design",
-      subtitle: "Creating visual solutions and prototypes",
-    },
-    {
-      type: "content",
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <polyline points="16 18 22 12 16 6" />
-          <polyline points="8 6 2 12 8 18" />
-        </svg>
-      ),
-      title: "Develop",
-      subtitle: "Building robust and scalable solutions",
-    },
-    {
-      type: "content",
-      icon: (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
-      ),
-      title: "Deliver",
-      subtitle: "Launching and iterating based on feedback",
-    },
-  ];
-
-  const numberOfSlides = slides.length;
+  const pathContainerRef = useRef<HTMLDivElement>(null);
+  const heroTitleRef = useRef<HTMLHeadingElement>(null);
+  const [numberOfSlides] = useState<number>(SLIDES.length);
 
   useGSAP(() => {
-    if (
-      !sectionRef.current ||
-      !blackFillRef.current ||
-      !textsContainerRef.current ||
-      !pathRef.current
-    )
-      return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Estado inicial
-    gsap.set(blackFillRef.current, {
-      clipPath: "ellipse(0% 100% at 100% 50%)",
-    });
-
-    gsap.set(textsContainerRef.current, {
-      opacity: 0,
-    });
-
-    // Estado inicial del path
-    pathRef.current.setProgress(0);
+    if (!sectionRef.current || !textsContainerRef.current) return;
 
     // Calcular scroll horizontal
+    // La primera slide (hero) es 100dvw, las del medio son 150dvw, la última es 100dvw
     const viewportWidth = window.innerWidth;
-    const totalScrollX = (numberOfSlides - 1) * viewportWidth;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "+=500%", // Scroll largo = más lento
-        scrub: 1, // Suavizado
-        pin: true,
-        markers: false,
-      },
-    });
+    // Ancho total del workflow: 100dvw + ((n-2) * 150dvw) + 100dvw
+    // = 100dvw + (n-2)*150dvw + 100dvw
+    // = 200dvw + (n-2)*150dvw
+    const totalWidth =
+      2 * viewportWidth + (numberOfSlides - 2) * 1.5 * viewportWidth;
+    setWorkflowTotalWidth(totalWidth);
 
-    // Mostrar textos
-    tl.to(
+    // Scroll total = ancho total - viewport visible
+    const totalScrollX = totalWidth - viewportWidth;
+
+    console.log("=== WORKFLOW DEBUG ===");
+    console.log("Viewport Width:", viewportWidth);
+    console.log("Number of Slides:", numberOfSlides);
+    console.log("Workflow Total Width:", workflowTotalWidth);
+    console.log("Total Scroll X:", totalScrollX);
+
+    // Crear la timeline con pin, scroll horizontal y animación del hero
+    createWorkflowTimeline(
+      "#workflow-section",
       textsContainerRef.current,
-      {
-        opacity: 1,
-        duration: 0.5,
-        ease: "power2.out",
-      },
-      "-=0.3"
+      heroTitleRef.current,
+      totalScrollX,
+      pathRef
     );
 
-    // Fase 1: Semicírculo se forma
-    tl.to(blackFillRef.current, {
-      clipPath: "ellipse(50% 100% at 100% 50%)",
-      duration: 1,
-      ease: "none",
-    });
-
-    // Fase 2: Llena toda la pantalla
-    tl.to(blackFillRef.current, {
-      clipPath: "ellipse(150% 100% at 100% 50%)",
-      duration: 1,
-      ease: "none",
-    });
-
-    // Objeto proxy para animar el progreso del path
-    const progressProxy = { value: 0 };
-
-    // Scroll horizontal + dibujar path
-    tl.to(
-      textsContainerRef.current,
-      {
-        x: -totalScrollX,
-        duration: 3,
-        ease: "none",
-      },
-      "horizontalScroll"
-    );
-
-    tl.to(
-      progressProxy,
-      {
-        value: 1,
-        duration: 3,
-        ease: "none",
-        onUpdate: () => {
-          pathRef.current?.setProgress(progressProxy.value);
-        },
-      },
-      "horizontalScroll"
-    );
+    // Con autoWidth=true, el path detecta automáticamente el ancho de su contenedor
+    // No es necesario calcular ni ajustar manualmente pathWidth
   }, [numberOfSlides]);
 
   return (
     <section
       id="workflow-section"
-      className="relative overflow-hidden bg-background h-screen min-h-screen min-h-svh min-h-dvh w-full min-w-full"
+      className="relative bg-secondary h-screen min-h-screen min-h-svh min-h-dvh w-full min-w-full overflow-hidden"
       ref={sectionRef}
     >
-      {/* Capa negra que se expande */}
-      <div
-        className="absolute inset-0 bg-black clip-path-ellipse-100-50-100-50 z-[1]"
-        ref={blackFillRef}
-      ></div>
-
       {/* Contenedor de slides horizontales */}
       <div
-        className="absolute inset-0 flex flex-row items-center z-[2] opacity-0"
+        className="absolute inset-0 flex flex-row items-center z-[2]"
         ref={textsContainerRef}
       >
         {/* Slides */}
-        {slides.map((slide, index) =>
-          slide.type === "hero" ? (
+        {SLIDES.map((SLIDE, index) => {
+          // Determinar el ancho del slide: primer slide = 100%, último slide = 100%, resto = 150%
+          const isFirstSlide = index === 0;
+          const isLastSlide = index === SLIDES.length - 1;
+          const slideWidth =
+            isFirstSlide || isLastSlide ? "w-[100dvw]" : "w-[150dvw]";
+
+          return SLIDE.type === "hero" ? (
             <div
               key={index}
-              className="flex-shrink-0 w-full h-full flex flex-col items-center justify-center text-white text-center px-4 py-8 relative z-[1] gap-4"
+              className={`flex-shrink-0 ${slideWidth} h-full flex flex-col items-center justify-center text-white text-center p-3 relative z-[2] gap-4`}
+              style={{ perspective: "1000px" }}
             >
               <h1
-                className={`${leagueSpartan.className} text-2xl font-bold leading-none max-w-90% word-spacing-100vw`}
+                ref={heroTitleRef}
+                id="workflow-hero-title"
+                className="font-league text-league-big p-3 opacity-0"
+                style={{ transformStyle: "preserve-3d" }}
               >
-                {slide.title}
+                {SLIDE.title}
               </h1>
             </div>
           ) : (
             <div
               key={index}
-              className="flex-shrink-0 w-full h-full flex flex-col items-center justify-center text-white text-center px-4 py-8 relative z-[1] gap-4"
+              className={`flex-shrink-0 ${slideWidth} h-full flex items-center justify-center relative z-[2]`}
             >
-              <div className="w-10 h-10 flex items-center justify-center">
-                {slide.icon}
+              {/* Contenedor interno limitado al ancho del viewport */}
+              <div className="w-full max-w-[100dvw] flex flex-col items-center justify-center text-white text-center px-4 py-8 gap-4">
+                <div className="flex items-center justify-center bg-highlight">
+                  {SLIDE.icon}
+                </div>
+                <h2 className="font-league text-league-h2 leading-none text-center">
+                  {SLIDE.title}
+                </h2>
+                <p className="font-space text-space-p text-center">
+                  {SLIDE.subtitle}
+                </p>
               </div>
-              <h2 className="text-2xl font-bold leading-none">{slide.title}</h2>
-              <p className="text-sm opacity-80 max-w-60% line-clamp-2">
-                {slide.subtitle}
-              </p>
             </div>
-          )
-        )}
+          );
+        })}
 
-        {/* SVG Path de fondo con gradiente dinámico y radio variable */}
-        <WorkflowPath
-          ref={pathRef}
-          gradientColors={[
-            "#E63946",
-            "#1D060A",
-            "#E63946",
-            "#1D060A",
-            "#E63946",
-            "#E63946",
-          ]}
-          strokeWidth={170}
-          dynamicRadius={true}
-          radiusMin={25}
-          radiusMax={100}
-          radiusStart={40}
-          radiusEnd={60}
-          radiusControlPoints={8}
-          density={0.15}
-        />
+        {/* SVG Path de fondo - se mueve con el scroll horizontal */}
+        <div
+          ref={pathContainerRef}
+          className="absolute top-0 left-0 right-0 bottom-0 z-[1] pointer-events-none"
+          style={{ height: "100%", width: `${workflowTotalWidth}px` }}
+        >
+          <WorkflowPath
+            ref={pathRef}
+            autoWidth={true}
+            gradientColors={[
+              "#E63946",
+              "#1D060A",
+              "#E63946",
+              "#1D060A",
+              "#E63946",
+              "#E63946",
+            ]}
+            strokeWidth={170}
+            dynamicRadius={true}
+            radiusMin={25}
+            radiusMax={100}
+            radiusStart={40}
+            radiusEnd={60}
+            radiusControlPoints={8}
+            density={0.15}
+          />
+        </div>
       </div>
     </section>
   );

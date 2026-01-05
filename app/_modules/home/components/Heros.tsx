@@ -2,8 +2,10 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
+import { useTranslations } from "next-intl";
 import type { CarouselCardProps } from "./HeroCarousel";
-import { useSplitHover } from "@/hooks/UseSplitHover";
+import AdobeFonts from "@/app/components/AdobeFonts";
 
 // Props base para todos los heroes
 interface HeroProps extends Partial<CarouselCardProps> {}
@@ -52,6 +54,7 @@ const useHeroAnimation = (
 };
 
 export const HeroOne = ({ isActive = false }: HeroProps) => {
+  const t = useTranslations("hero.one");
   const containerRef = useRef<HTMLDivElement>(null);
   const vibeRef = useRef<HTMLHeadingElement>(null);
 
@@ -99,34 +102,40 @@ export const HeroOne = ({ isActive = false }: HeroProps) => {
   return (
     <div
       ref={containerRef}
-      className="flex flex-col items-center justify-center text-center gap-2"
+      className="flex flex-col h-full items-center justify-center text-center gap-2 px-3"
     >
       {/* Títulos principales */}
-      <h1 className="hero-animate font-space text-space-h1 text-secondary leading-tight opacity-0">
-        I CAN MAKE YOUR BRAND
+      <h1
+        className="
+      hero-animate font-space text-hero-title text-secondary leading-tight opacity-0
+      "
+      >
+        {t("title")}
       </h1>
       {/* Display grande - VIBE */}
       <h1
         ref={vibeRef}
-        className="hero-animate font-league text-[96px] text-secondary tracking-[0.05em] leading-[0.90] opacity-0"
+        className="hero-animate font-league text-[100px] text-secondary tracking-[0.05em] leading-[0.90] opacity-0"
       >
-        VIBE
+        {t("highlight")}
       </h1>
       {/* Descripción */}
       <p className="hero-animate font-space text-space-p text-secondary/80 max-w-[280px] mt-4 opacity-0">
-        From sketch to motion: graphic design, branding, and web application
-        development
+        {t("description")}
       </p>
     </div>
   );
 };
 
 export const HeroTwo = ({ isActive = false }: HeroProps) => {
+  const t = useTranslations("hero.two");
   const containerRef = useRef<HTMLDivElement>(null);
   useHeroAnimation(containerRef, isActive);
 
   useGSAP(() => {
-    let tl = gsap
+    if (!isActive) return;
+
+    const tl = gsap
       .timeline({
         defaults: { duration: 2, ease: "expo.inOut" },
         repeat: -1,
@@ -134,17 +143,17 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
       .to("#skull", { morphSVG: "#alien" })
       .to("#skull", { morphSVG: "#robot" })
       .to("#skull", { morphSVG: "#skull" });
-  }, []);
+
+    return () => {
+      tl.kill();
+    };
+  }, [isActive]);
   return (
     <div
       ref={containerRef}
-      className="flex flex-col items-center justify-center text-center gap-1"
+      className="flex flex-col h-full items-center justify-center text-center w-full p-5"
     >
-      {/* Título superior */}
-      <h1 className="hero-animate font-space text-space-h1 text-secondary leading-tight opacity-0">
-        I CAN MAKE IT
-      </h1>
-      <div className="w-full flex items-center justify-center">
+      <div className="w-full">
         <svg id="Capa_1" viewBox="0 0 158.94 77.59">
           <defs>
             <clipPath id="clippath">
@@ -176,23 +185,113 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
           />
         </svg>
       </div>
+      {/* Descripción */}
+      <p className="hero-animate font-space text-space-p text-secondary/80 max-w-[280px] mt-4 opacity-0">
+        {t("description")}
+      </p>
     </div>
   );
 };
 
 export const HeroThree = ({ isActive = false }: HeroProps) => {
+  const t = useTranslations("hero.three");
   const containerRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLHeadingElement>(null);
   useHeroAnimation(containerRef, isActive);
-  useSplitHover(".louder-text");
+
+  // Cargar Adobe Fonts solo para este componente
+  // Se renderiza pero no muestra nada visualmente
+
+  useGSAP(() => {
+    if (!textRef.current || !isActive) return;
+
+    // Dividir en palabras y letras en un solo paso
+    const split = new SplitText(textRef.current, {
+      type: "words,chars",
+      wordsClass: "louder-word",
+      charsClass: "louder-char",
+    });
+
+    const words = split.words as HTMLElement[];
+    const chars = split.chars as HTMLElement[];
+
+    // Mantener palabras juntas y aplicar fuente variable
+    // Cada palabra en su propia línea
+    words.forEach((word) => {
+      word.style.whiteSpace = "nowrap";
+      word.style.display = "block"; // Cambiar a block para que cada palabra esté en su línea
+    });
+
+    chars.forEach((char) => {
+      char.style.display = "inline-block";
+      char.style.fontFamily =
+        "var(--font-space-grotesk-variable, var(--font-space-grotesk))";
+      gsap.set(char, {
+        fontVariationSettings: "'wght' 300",
+        fontSize: "3rem",
+      });
+    });
+
+    const isMobile = window.innerWidth < 768 || "ontouchstart" in window;
+
+    if (isMobile) {
+      gsap.to(chars, {
+        fontVariationSettings: "'wght' 900",
+        fontSize: "4.5rem",
+        duration: 1,
+        ease: "elastic.out(1, 0.5)",
+        stagger: 0.07,
+        delay: 1,
+        yoyo: true,
+        repeat: -1,
+        repeatDelay: 3,
+      });
+    } else {
+      // Hover desktop: solo cambia peso
+      chars.forEach((char) => {
+        char.addEventListener("mouseenter", () => {
+          gsap.to(char, {
+            fontVariationSettings: "'wght' 700",
+            duration: 0.3,
+            ease: "power2.out",
+          });
+        });
+        char.addEventListener("mouseleave", () => {
+          gsap.to(char, {
+            fontVariationSettings: "'wght' 300",
+            duration: 0.4,
+            ease: "power2.inOut",
+          });
+        });
+      });
+    }
+
+    return () => split.revert();
+  }, [isActive]);
+
   return (
-    <div
-      ref={containerRef}
-      className="flex flex-col items-center justify-center text-center gap-2 px-3 mb-9"
-    >
-      {/* Títulos principales */}
-      <h1 className="hero-animate louder-text font-space text-space-h1 text-secondary leading-tight opacity-0">
-        I CAN MAKE YOU SPEAK LOUDER
-      </h1>
-    </div>
+    <>
+      <AdobeFonts />
+      <div
+        ref={containerRef}
+        className="h-full flex flex-col items-center justify-center text-center gap-2"
+      >
+        {/* Títulos principales */}
+        <h1
+          ref={textRef}
+          className="hero-animate louder-text font-space text-space-h1 text-secondary leading-tight opacity-0"
+          style={{
+            fontFamily:
+              "var(--font-space-grotesk-variable, var(--font-space-grotesk))",
+          }}
+        >
+          {t("title")}
+        </h1>
+        {/* Descripción */}
+        <p className="hero-animate font-space text-space-p text-secondary/80 max-w-[280px] mt-4 opacity-0">
+          {t("description")}
+        </p>
+      </div>
+    </>
   );
 };

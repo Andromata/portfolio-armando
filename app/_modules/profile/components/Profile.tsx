@@ -3,10 +3,10 @@ import { useTranslations } from "next-intl";
 import AnimatedText from "../../animatedText/components/AnimatedText";
 import { useParallax } from "@/hooks/UseParallax";
 
-const About = () => {
+const Profile = () => {
   const tAbout = useTranslations("default.about");
   useParallax({
-    triggerContainer: "#about-section",
+    triggerContainer: "#profile-section",
     start: "top bottom",
     end: "bottom top",
     parallaxTarget: "#img-circle-frame",
@@ -15,7 +15,7 @@ const About = () => {
   });
 
   useParallax({
-    triggerContainer: "#about-section",
+    triggerContainer: "#profile-section",
     start: "top bottom",
     end: "bottom 30%",
     parallaxTarget: "#portrait-image",
@@ -24,9 +24,9 @@ const About = () => {
   });
 
   return (
-    <div className="bg-background h-[60svh]">
+    <div className="bg-background h-[80dvh]">
       <div
-        id="about-section"
+        id="profile-section"
         className="h-full relative rounded-br-[300px] overflow-hidden"
         style={{
           backgroundImage:
@@ -34,10 +34,11 @@ const About = () => {
         }}
       >
         <AnimatedText
-          containerId="#about-section"
-          className={`font-space text-space-p`}
+          containerId="#profile-section"
+          className="font-space text-space-p"
         >
-          {tAbout("description")}
+          Angel, a creative who fuses design and development to build authentic
+          digital experiences that bridge bold visuals with cutting-edge tech.
         </AnimatedText>
         <img
           id="portrait-image"
@@ -54,4 +55,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default Profile;

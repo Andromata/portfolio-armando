@@ -18,6 +18,21 @@
       }
     }
   },
+  "hero": {
+    "one": {
+      "title": "Costruendo App Web Che",
+      "highlight": "VIBRANO",
+      "description": "Ingegnere Frontend Senior — guidando team e costruendo app web scalabili."
+    },
+    "two": {
+      "description": "Creando esperienze web interattive con interfacce guidate dal movimento."
+    },
+    "three": {
+      "title": "COSTRUIRE. GUIDARE. SCALARE.",
+      "description": "Guidando team frontend per un impatto su vasta scala."
+    },
+    "contactButton": "Contattami"
+  },
   "menu": {
     "printButton": "Scarica Curriculum",
     "sections": {

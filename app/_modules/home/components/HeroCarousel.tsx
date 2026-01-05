@@ -10,6 +10,8 @@ import {
   isValidElement,
 } from "react";
 import { useSwipeable } from "react-swipeable";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { useInView } from "@/app/hooks/useInView";
 
 export interface HeroCarouselProps {
   children: ReactNode[];
@@ -41,12 +43,20 @@ const HeroCarousel = ({
   initialIndex = 0,
 }: HeroCarouselProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const carouselWrapperRef = useRef<HTMLDivElement>(null);
   const thetaRef = useRef(
     -Math.PI / 2 - initialIndex * ((2 * Math.PI) / Children.count(children))
   );
   const animationRef = useRef<number | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const hasInitialized = useRef(false);
+
+  // Detectar cuando el carousel está en vista
+  const isInView = useInView(carouselWrapperRef, {
+    threshold: 0.3,
+    triggerOnce: false,
+  });
 
   const total = Children.count(children);
   const step = (2 * Math.PI) / total;
@@ -123,12 +133,16 @@ const HeroCarousel = ({
     animateTo(thetaRef.current + step, newIndex);
   }, [animateTo, step, activeIndex, total]);
 
-  // Render inicial y resize
+  // Render inicial y resize - SOLO cuando está en vista
   useEffect(() => {
-    // Render inicial
-    render(thetaRef.current);
-    // Mostrar cards después del primer render
-    setIsReady(true);
+    if (!isInView) return;
+
+    // Render inicial solo la primera vez que entra en vista
+    if (!hasInitialized.current) {
+      render(thetaRef.current);
+      setIsReady(true);
+      hasInitialized.current = true;
+    }
 
     const handleResize = () => render(thetaRef.current);
     window.addEventListener("resize", handleResize);
@@ -139,11 +153,11 @@ const HeroCarousel = ({
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, [render]);
+  }, [render, isInView]);
 
   const handlers = useSwipeable({
-    onSwipedLeft: () => handleNext(),
-    onSwipedRight: () => handlePrev(),
+    onSwipedLeft: () => isInView && handleNext(),
+    onSwipedRight: () => isInView && handlePrev(),
     preventScrollOnSwipe: true,
     trackMouse: true,
     trackTouch: true,
@@ -155,9 +169,44 @@ const HeroCarousel = ({
   const { ref: swipeRef, ...swipeHandlers } = handlers;
 
   return (
-    <div ref={swipeRef} className="w-full h-full" {...swipeHandlers}>
+    <div
+      id="swiper-controller"
+      ref={(node) => {
+        // Asignar ambas refs
+        swipeRef(node);
+        (
+          carouselWrapperRef as React.MutableRefObject<HTMLDivElement | null>
+        ).current = node;
+      }}
+      className="w-full h-screen relative"
+      {...swipeHandlers}
+    >
+      {/* Flechas absolutas centradas en el viewport dentro del carrusel */}
+      {isInView && (
+        <>
+          <button
+            onClick={handlePrev}
+            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white text-2xl z-10 hover:scale-110 transition-transform"
+            aria-label="Anterior"
+          >
+            <IoIosArrowBack />
+          </button>
+          <button
+            onClick={handleNext}
+            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white text-2xl z-10 hover:scale-110 transition-transform"
+            aria-label="Siguiente"
+          >
+            <IoIosArrowForward />
+          </button>
+        </>
+      )}
+
       {/* Contenedor de cards */}
-      <div ref={containerRef} className="w-full h-full relative">
+      <div
+        id="carousel-container"
+        ref={containerRef}
+        className="w-full relative"
+      >
         {Children.map(children, (child, index) => {
           // Clonar el child y añadirle las props de carousel
           const enhancedChild = isValidElement(child)
@@ -170,7 +219,7 @@ const HeroCarousel = ({
           return (
             <div
               key={index}
-              className={`carousel-card absolute origin-center transition-opacity duration-300 ${
+              className={`carousel-card w-full h-[100dvh] absolute origin-center transition-opacity duration-300 pt-[84px] pb-[45%] ${
                 isReady ? "opacity-100" : "opacity-0"
               }`}
             >

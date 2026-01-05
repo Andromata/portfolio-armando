@@ -18,6 +18,21 @@
       }
     }
   },
+  "hero": {
+    "one": {
+      "title": "Construyendo Apps Web Que",
+      "highlight": "VIBRAN",
+      "description": "Ingeniero Frontend Senior — liderando equipos y construyendo apps web escalables."
+    },
+    "two": {
+      "description": "Creando experiencias web interactivas con interfaces impulsadas por movimiento."
+    },
+    "three": {
+      "title": "CONSTRUIR. LIDERAR. ESCALAR.",
+      "description": "Liderando equipos frontend para generar impacto a gran escala."
+    },
+    "contactButton": "Contáctame"
+  },
   "menu": {
     "printButton": "Descargar CV",
     "sections": {

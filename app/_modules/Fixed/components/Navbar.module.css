@@ -1,5 +1,5 @@
 .navbar::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -33,15 +33,3 @@
   /* Tablet y Desktop (768px+) */
   @apply md:h-[45px];
 }
-
-.sandwichMenu {
-  /* Base - Móvil */
-  @apply h-[35px] w-[35px] bg-black rounded-[50px] flex items-center justify-center transition-colors duration-300 ease-in-out;
-  /* Tablet y Desktop (768px+) */
-  @apply md:h-[45px] md:w-[45px];
-
-  &:hover {
-    @apply bg-zinc-800;
-  }
-}
-

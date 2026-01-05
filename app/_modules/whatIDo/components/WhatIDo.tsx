@@ -46,10 +46,17 @@ const WhatIDo = () => {
           const scale = 1 - scaleProgress * (1 - minScale);
           const yOrigin = -100;
           const moveDown = `${yOrigin + scaleProgress * 100}%`;
+
+          // ← Aquí calculamos el color progresivo
+          const r = Math.round(255 + scaleProgress * (168 - 255)); // 255 → 168 (A8)
+          const g = Math.round(255 + scaleProgress * (218 - 255)); // 255 → 218 (DA)
+          const b = Math.round(255 + scaleProgress * (220 - 255)); // 255 → 220 (DC)
+          const progressiveColor = `rgb(${r}, ${g}, ${b})`;
+
           gsap.set(headers[2], {
             scale,
             y: moveDown,
-            color: "#A8DADC",
+            color: progressiveColor, // ¡Ahora cambia suavemente!
           });
         }
       },

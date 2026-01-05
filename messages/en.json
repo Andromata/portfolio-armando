@@ -18,6 +18,21 @@
       }
     }
   },
+  "hero": {
+    "one": {
+      "title": "Building Web Apps That",
+      "highlight": "VIBE",
+      "description": "Senior Frontend Engineer — leading teams and building scalable web apps."
+    },
+    "two": {
+      "description": "Creating interactive web experiences with motion-driven interfaces."
+    },
+    "three": {
+      "title": "BUILD. LEAD. SCALE.",
+      "description": "Leading frontend teams to impact at scale."
+    },
+    "contactButton": "Contact me"
+  },
   "menu": {
     "printButton": "Download CV",
     "sections": {

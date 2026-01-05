@@ -12,10 +12,14 @@
   --primary-color-light: #dfdcff;
   --notch-color: #000000;
   --corner-size: 14px;
-  
+
   /* breakpoints */
   --bp-sm: 600px;
   --bp-md: 900px;
   --bp-lg: 1200px;
   --bp-xl: 1600px;
+
+  /* Adobe Fonts Variable - Space Grotesk Variable */
+  --font-space-grotesk-variable: "space-grotesk-variable",
+    "var(--font-space-grotesk)", sans-serif;
 }
