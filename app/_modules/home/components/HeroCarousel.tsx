@@ -1,4 +1,5 @@
 "use client";
+// React
 import {
   useEffect,
   useRef,
@@ -9,8 +10,12 @@ import {
   cloneElement,
   isValidElement,
 } from "react";
+
+// Librerías externas
 import { useSwipeable } from "react-swipeable";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+
+// Hooks
 import { useInView } from "@/app/hooks/useInView";
 
 export interface HeroCarouselProps {
@@ -219,7 +224,7 @@ const HeroCarousel = ({
           return (
             <div
               key={index}
-              className={`carousel-card w-full h-[100dvh] absolute origin-center transition-opacity duration-300 pt-[84px] pb-[45%] ${
+              className={`carousel-card w-full h-[100dvh] absolute origin-center transition-opacity duration-300 pt-[84px] pb-[45%] sm:pb-[30%] lg:pb-[10%] ${
                 isReady ? "opacity-100" : "opacity-0"
               }`}
             >

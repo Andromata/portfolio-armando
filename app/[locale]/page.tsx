@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { Home } from "../_modules/home";
 import { Profile } from "../_modules/profile";
-import { WhatIDo } from "../_modules/whatIDo";
+import { Iam } from "../_modules/iam";
 import { Introduction } from "../_modules/introduction";
 import { TechStack } from "../_modules/techStack";
 import { Credentials } from "../_modules/credentials";
@@ -52,13 +52,13 @@ export default function Page() {
         className="min-h-screen w-full overflow-x-hidden bg-secondary"
       >
         <Home />
-        <WhatIDo />
+        <Iam />
         <Profile />
         <Introduction />
         <TechStack />
-        <Credentials />
+        {/* <Credentials />
         <Workflow />
-        <Contact />
+        <Contact /> */}
       </main>
     </>
   );

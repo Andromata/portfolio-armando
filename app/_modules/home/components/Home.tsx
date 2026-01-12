@@ -1,13 +1,23 @@
 "use client";
+// React
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+
+// Librerías externas
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
+import { FaGithub, FaWhatsapp, FaBehance, FaLinkedinIn } from "react-icons/fa";
+
+// Navegación
+import { Link } from "@/i18n/navigation";
+
+// Hooks
+import { useInView } from "@/app/hooks/useInView";
+import { useResponsiveRadius } from "../hooks/useResponsiveRadius";
+
+// Componentes
 import HeroCarousel from "./HeroCarousel";
 import { HeroOne, HeroTwo, HeroThree } from "./Heros";
-import { Link } from "@/i18n/navigation";
-import { FaGithub, FaWhatsapp, FaBehance, FaLinkedinIn } from "react-icons/fa";
-import { useInView } from "@/app/hooks/useInView";
 
 const Home = () => {
   const t = useTranslations("hero");
@@ -20,6 +30,9 @@ const Home = () => {
     threshold: 0.3,
     triggerOnce: false,
   });
+
+  // Hook personalizado para obtener el radio responsivo
+  const radius = useResponsiveRadius();
 
   useGSAP(() => {
     if (!overlayRef.current || !isInView || hasAnimated.current) return;
@@ -102,7 +115,7 @@ const Home = () => {
         ref={overlayRef}
         className="absolute inset-0 bg-secondary z-10 opacity-0"
       />
-      <HeroCarousel onActiveChange={handleActiveChange}>
+      <HeroCarousel onActiveChange={handleActiveChange} radius={radius}>
         <HeroOne />
         <HeroTwo />
         <HeroThree />

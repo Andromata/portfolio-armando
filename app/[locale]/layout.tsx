@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import { Navbar, Menu } from "../_modules/Fixed/components";
 import { MenuProvider } from "../_modules/Fixed/context";
+import { WindowSizeProvider } from "@/app/hooks";
 
 // Space Grotesk - Font principal (reducir pesos)
 const spaceGrotesk = Space_Grotesk({
@@ -31,11 +32,10 @@ const leagueSpartan = League_Spartan({
 
 export const metadata: Metadata = {
   title: "Armando Tazkuvel - Portfolio",
-  description: "Frontend Developer & Creative Leader. Specialized in React, Next.js, GSAP animations and modern web experiences.",
+  description:
+    "Frontend Developer & Creative Leader. Specialized in React, Next.js, GSAP animations and modern web experiences.",
   icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
 };
 
@@ -62,11 +62,13 @@ export default async function RootLayout({
       >
         <SmoothScroll>
           <NextIntlClientProvider locale={locale} messages={messages}>
-            <MenuProvider>
-              <Navbar />
-              <Menu />
-              {children}
-            </MenuProvider>
+            <WindowSizeProvider>
+              <MenuProvider>
+                <Navbar />
+                <Menu />
+                {children}
+              </MenuProvider>
+            </WindowSizeProvider>
           </NextIntlClientProvider>
         </SmoothScroll>
       </body>

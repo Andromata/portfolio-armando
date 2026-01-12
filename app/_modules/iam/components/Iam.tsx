@@ -2,13 +2,27 @@
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
+import { useResponsiveAnimationPosition } from "../hooks/useResponsiveText";
 
-const WhatIDo = () => {
+const Iam = () => {
+  const { animationOne, animationTwo } = useResponsiveAnimationPosition();
+
   useGSAP(() => {
+    if (!animationOne || !animationTwo) return;
+
+    console.log(animationOne?.start, animationOne?.end, "animationOne");
+
+    // Limpiar ScrollTriggers anteriores si existen
+    ScrollTrigger.getAll().forEach((trigger) => {
+      if (trigger.vars.trigger === "#services-section") {
+        trigger.kill();
+      }
+    });
+
     ScrollTrigger.create({
       trigger: "#services-section",
-      start: "top 50%",
-      end: "top 20%",
+      start: animationOne?.start,
+      end: animationOne?.end,
       scrub: 1,
       onUpdate: (self) => {
         const headers = document.querySelectorAll(".serviceHeader");
@@ -20,7 +34,7 @@ const WhatIDo = () => {
 
     ScrollTrigger.create({
       trigger: "#services-section",
-      start: "top 20%",
+      start: animationTwo?.start,
       end: `+=${window.innerHeight * 0.7}`,
       pin: true,
       scrub: 1,
@@ -61,7 +75,7 @@ const WhatIDo = () => {
         }
       },
     });
-  }, []);
+  }, [animationOne, animationTwo]);
 
   const Text = ({ className }: { className?: string }) => {
     return (
@@ -85,7 +99,7 @@ const WhatIDo = () => {
   return (
     <section
       id="services-section"
-      className="relative mt-10 w-full h-full flex flex-col justify-end bg-secondary"
+      className="relative mt-10 sm:mt-0 w-full h-full flex flex-col justify-end bg-secondary"
     >
       <Text className="translate-x-[100%] text-white" />
       <Text className="translate-x-[-100%] z-2 text-primary" />
@@ -94,4 +108,4 @@ const WhatIDo = () => {
   );
 };
 
-export default WhatIDo;
+export default Iam;

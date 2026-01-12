@@ -1,11 +1,23 @@
 "use client";
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+// React
+import { useRef, useMemo } from "react";
+
+// Librerías externas
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import { useTranslations } from "next-intl";
-import type { CarouselCardProps } from "./HeroCarousel";
+
+// Componentes
 import AdobeFonts from "@/app/components/AdobeFonts";
+
+// Helpers
+import { getHighlightClasses } from "../helpers/calculateFontSize";
+
+// Types
+import type { CarouselCardProps } from "./HeroCarousel";
+import { useHeroThreeFontSizes } from "../hooks/useResponsiveText";
+import { useWindowSize } from "@/app/hooks";
 
 // Props base para todos los heroes
 interface HeroProps extends Partial<CarouselCardProps> {}
@@ -58,6 +70,13 @@ export const HeroOne = ({ isActive = false }: HeroProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const vibeRef = useRef<HTMLHeadingElement>(null);
 
+  // Calcular tamaño de fuente según longitud del texto
+  const highlightText = t("highlight");
+  const highlightSizeClasses = useMemo(
+    () => getHighlightClasses(highlightText.length),
+    [highlightText]
+  );
+
   useHeroAnimation(containerRef, isActive);
 
   // Animación de shake intenso sin punto de pivote
@@ -102,12 +121,12 @@ export const HeroOne = ({ isActive = false }: HeroProps) => {
   return (
     <div
       ref={containerRef}
-      className="flex flex-col h-full items-center justify-center text-center gap-2 px-3"
+      className="flex flex-col h-full items-center justify-center text-center gap-2 px-9"
     >
       {/* Títulos principales */}
       <h1
         className="
-      hero-animate font-space text-hero-title text-secondary leading-tight opacity-0
+      hero-animate font-space text-secondary leading-tight opacity-0 text-[2rem] sm:text-[3rem] lg:text-[4rem]
       "
       >
         {t("title")}
@@ -115,12 +134,12 @@ export const HeroOne = ({ isActive = false }: HeroProps) => {
       {/* Display grande - VIBE */}
       <h1
         ref={vibeRef}
-        className="hero-animate font-league text-[100px] text-secondary tracking-[0.05em] leading-[0.90] opacity-0"
+        className={`hero-animate font-league text-secondary leading-[0.90] opacity-0 text-[3.5rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem]`}
       >
-        {t("highlight")}
+        {highlightText}
       </h1>
       {/* Descripción */}
-      <p className="hero-animate font-space text-space-p text-secondary/80 max-w-[280px] mt-4 opacity-0">
+      <p className="hero-animate font-space text-secondary/80 max-w-[280px] sm:max-w-[320px] lg:max-w-[360px] text-[1rem] sm:text-[1.125rem] lg:text-[1.25rem] mt-4 opacity-0">
         {t("description")}
       </p>
     </div>
@@ -151,10 +170,14 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
   return (
     <div
       ref={containerRef}
-      className="flex flex-col h-full items-center justify-center text-center w-full p-5"
+      className="flex flex-col h-full items-center justify-center text-center w-full px-9 gap-4"
     >
-      <div className="w-full">
-        <svg id="Capa_1" viewBox="0 0 158.94 77.59">
+      <div className="h-[30vh] sm:h-[50vh] lg:h-[55vh] w-auto max-w-full flex items-center justify-center">
+        <svg
+          id="Capa_1"
+          viewBox="0 0 158.94 77.59"
+          className="h-full w-auto max-w-full"
+        >
           <defs>
             <clipPath id="clippath">
               <path
@@ -186,7 +209,7 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
         </svg>
       </div>
       {/* Descripción */}
-      <p className="hero-animate font-space text-space-p text-secondary/80 max-w-[280px] mt-4 opacity-0">
+      <p className="hero-animate font-space text-secondary/80 max-w-[320px] sm:max-w-[400px] lg:max-w-[500px] text-[1.125rem] sm:text-[1.25rem] lg:text-[1.375rem] opacity-0">
         {t("description")}
       </p>
     </div>
@@ -197,8 +220,10 @@ export const HeroThree = ({ isActive = false }: HeroProps) => {
   const t = useTranslations("hero.three");
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLHeadingElement>(null);
+  const { baseFontSize, expandedFontSize } = useHeroThreeFontSizes();
+  const { width } = useWindowSize();
+  console.log(width);
   useHeroAnimation(containerRef, isActive);
-
   // Cargar Adobe Fonts solo para este componente
   // Se renderiza pero no muestra nada visualmente
 
@@ -228,16 +253,16 @@ export const HeroThree = ({ isActive = false }: HeroProps) => {
         "var(--font-space-grotesk-variable, var(--font-space-grotesk))";
       gsap.set(char, {
         fontVariationSettings: "'wght' 300",
-        fontSize: "3rem",
+        fontSize: baseFontSize,
       });
     });
 
-    const isMobile = window.innerWidth < 768 || "ontouchstart" in window;
+    const isMobile = width < 768 || "ontouchstart" in window;
 
     if (isMobile) {
       gsap.to(chars, {
         fontVariationSettings: "'wght' 900",
-        fontSize: "4.5rem",
+        fontSize: expandedFontSize,
         duration: 1,
         ease: "elastic.out(1, 0.5)",
         stagger: 0.07,
@@ -252,6 +277,7 @@ export const HeroThree = ({ isActive = false }: HeroProps) => {
         char.addEventListener("mouseenter", () => {
           gsap.to(char, {
             fontVariationSettings: "'wght' 700",
+            fontSize: expandedFontSize,
             duration: 0.3,
             ease: "power2.out",
           });
@@ -259,6 +285,7 @@ export const HeroThree = ({ isActive = false }: HeroProps) => {
         char.addEventListener("mouseleave", () => {
           gsap.to(char, {
             fontVariationSettings: "'wght' 300",
+            fontSize: baseFontSize,
             duration: 0.4,
             ease: "power2.inOut",
           });
@@ -267,7 +294,7 @@ export const HeroThree = ({ isActive = false }: HeroProps) => {
     }
 
     return () => split.revert();
-  }, [isActive]);
+  }, [isActive, width]);
 
   return (
     <>
@@ -279,7 +306,7 @@ export const HeroThree = ({ isActive = false }: HeroProps) => {
         {/* Títulos principales */}
         <h1
           ref={textRef}
-          className="hero-animate louder-text font-space text-space-h1 text-secondary leading-tight opacity-0"
+          className="hero-animate louder-text font-space text-[1rem] sm:text-[3rem] lg:text-[4rem] text-secondary leading-tight opacity-0"
           style={{
             fontFamily:
               "var(--font-space-grotesk-variable, var(--font-space-grotesk))",
