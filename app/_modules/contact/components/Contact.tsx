@@ -3,8 +3,7 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
-import { Mail, MessageSquare, Send } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { Mail, Send } from "lucide-react";
 
 const Contact = () => {
   const sectionRef = useRef<HTMLDivElement>(null);

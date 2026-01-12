@@ -1,13 +1,8 @@
 "use client";
 import { useRef, ReactNode, useState } from "react";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import gsap from "gsap";
-import { League_Spartan } from "next/font/google";
 import WorkflowPath, { WorkflowPathRef } from "./WorkflowPath";
 import { HandFist, MapPin, PencilRuler, Bubbles, Rocket } from "lucide-react";
-import WorkflowPathV2 from "./WorkflowPathV2";
 import { createWorkflowTimeline } from "../helpers/animations";
 
 // Tipo para el primer slide (título grande)
@@ -101,12 +96,6 @@ const Workflow = () => {
 
     // Scroll total = ancho total - viewport visible
     const totalScrollX = totalWidth - viewportWidth;
-
-    console.log("=== WORKFLOW DEBUG ===");
-    console.log("Viewport Width:", viewportWidth);
-    console.log("Number of Slides:", numberOfSlides);
-    console.log("Workflow Total Width:", workflowTotalWidth);
-    console.log("Total Scroll X:", totalScrollX);
 
     // Crear la timeline con pin, scroll horizontal y animación del hero
     createWorkflowTimeline(

@@ -8,12 +8,7 @@ import {
   useState,
 } from "react";
 import gsap from "gsap";
-import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-
-// Registrar plugin
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(MotionPathPlugin);
-}
+import { useGSAP } from "@gsap/react";
 
 // Path data extraído para reutilizar
 const PATH_D =
@@ -134,7 +129,7 @@ const WorkflowPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
       });
     };
 
-    useEffect(() => {
+    useGSAP(() => {
       if (!svgRef.current || !circlesGroupRef.current || !pathRef.current)
         return;
 

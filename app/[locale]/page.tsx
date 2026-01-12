@@ -56,9 +56,9 @@ export default function Page() {
         <Profile />
         <Introduction />
         <TechStack />
-        {/* <Credentials />
+        <Credentials />
         <Workflow />
-        <Contact /> */}
+        <Contact />
       </main>
     </>
   );
