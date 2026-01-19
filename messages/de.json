@@ -116,5 +116,11 @@
     "category": "Webdesign",
     "intro": "Ich fühle mich zu visuellen Inhalten hingezogen, zu Ideen, die ohne Worte sprechen, und zu digitalen Momenten, die menschlich wirken, nicht nur funktional",
     "description": "Ich bin ein <strong>Frontend-Entwickler</strong> mit über 5 Jahren Erfahrung in <strong>React</strong> und <strong>Next.js</strong>. Ich habe mit Teams von <strong>Mercado Libre</strong> und <strong>DuxSoftware</strong> zusammengearbeitet und Konzepte in schnelle, ansprechende Interfaces umgesetzt. Durch die Kombination meines Hintergrunds im <strong>Grafikdesign</strong> mit Bewegungstools wie <strong>Framer Motion</strong>, <strong>GSAP</strong> und <strong>Lottie</strong> möchte ich Erfahrungen schaffen, die <strong>sich genauso gut anfühlen wie sie aussehen</strong>."
+  },
+  "contact": {
+    "now": "Jetzt,",
+    "letsGetItDone": "lass es uns tun!",
+    "pingMeOnWhatsApp": "Schreiben Sie mir auf WhatsApp",
+    "sayHi": "Sag Hallo!"
   }
 }

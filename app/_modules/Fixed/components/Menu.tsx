@@ -381,7 +381,27 @@ const Menu = () => {
               </div>
 
               <div className="flex flex-col gap-[0.5rem] my-[1rem] w-full">
-                <button className="w-full rounded-3xl bg-primary text-white py-2 px-4 flex flex-row items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
+                <button
+                  className="w-full rounded-3xl bg-primary text-white py-2 px-4 flex flex-row items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
+                  onClick={async () => {
+                    try {
+                      const response = await fetch("/CV Armando Angel Zarate.pdf");
+                      const blob = await response.blob();
+                      const url = window.URL.createObjectURL(blob);
+                      const link = document.createElement("a");
+                      link.href = url;
+                      link.download = "CV Armando Angel Zarate.pdf";
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      window.URL.revokeObjectURL(url);
+                    } catch (error) {
+                      console.error("Error al descargar el CV:", error);
+                      // Fallback: abrir en nueva pestaña si falla la descarga
+                      window.open("/CV Armando Angel Zarate.pdf", "_blank");
+                    }
+                  }}
+                >
                   <FaDownload className="w-5 h-5" />
                   <span className="text-space text-space-p-small font-semibold">
                     {tMenu("downloadButton")}

@@ -102,5 +102,11 @@
     "category": "Web Design",
     "intro": "I'm drawn to finding meaning in visuals, to shaping ideas that speak without words, and to crafting digital moments that feel human, not just functional",
     "description": "I'm a <strong>Frontend Developer</strong> with over 5 years of experience working with <strong>React</strong> and <strong>Next.js</strong>. I've collaborated with teams from <strong>Mercado Libre</strong> and <strong>DuxSoftware</strong>, turning concepts into fast, engaging interfaces. Blending my background in <strong>graphic design</strong> with motion tools like <strong>Framer Motion</strong>, <strong>GSAP</strong>, and <strong>Lottie</strong>, I aim to create experiences that <strong>feel as good as they look</strong>."
+  },
+  "contact": {
+    "now": "Now,",
+    "letsGetItDone": "let's get it done!",
+    "pingMeOnWhatsApp": "Ping me on WhatsApp",
+    "sayHi": "Say Hi!"
   }
 }

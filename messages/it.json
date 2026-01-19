@@ -116,5 +116,11 @@
     "category": "Web Design",
     "intro": "Sono attratto dal trovare significato nei visual, dal modellare idee che parlano senza parole e dal creare momenti digitali che si sentano umani, non solo funzionali",
     "description": "Sono uno <strong>Sviluppatore Frontend</strong> con oltre 5 anni di esperienza lavorando con <strong>React</strong> e <strong>Next.js</strong>. Ho collaborato con team di <strong>Mercado Libre</strong> e <strong>DuxSoftware</strong>, trasformando concetti in interfacce veloci e coinvolgenti. Combinando il mio background nel <strong>graphic design</strong> con strumenti di movimento come <strong>Framer Motion</strong>, <strong>GSAP</strong> e <strong>Lottie</strong>, cerco di creare esperienze che <strong>si sentano tanto buone quanto sembrano</strong>."
+  },
+  "contact": {
+    "now": "Ora,",
+    "letsGetItDone": "facciamolo!",
+    "pingMeOnWhatsApp": "Scrivimi su WhatsApp",
+    "sayHi": "Saluta!"
   }
 }
