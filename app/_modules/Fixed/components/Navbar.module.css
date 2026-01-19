@@ -1,35 +1,31 @@
-.navbar::before {
-  content: "";
+.links-section {
+  width: 100%;
+  height: 2rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  overflow: hidden;
+}
+
+.link h1 {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.01) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
+  width: 100%;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.5em;
+  line-height: 1;
+  color: #E63946;
+  user-select: none;
+  transform: translateY(100%);
 }
 
-.navbarMenu {
-  /* Base - Móvil */
-  @apply flex flex-row items-center gap-3 hidden;
-  /* Tablet y Desktop (768px+) */
-  @apply md:flex;
-
-  & a {
-    @apply whitespace-nowrap transition-colors duration-300 ease-in-out;
-
-    &:hover {
-      @apply text-lime-600;
-    }
-  }
+.link.default h1 {
+  color: #D9D9D9;
+  transform: translateY(100%);
 }
 
-.printButton {
-  /* Base - Móvil */
-  @apply h-[35px] bg-lime-600 hover:bg-lime-600/90 text-white p-2 rounded-[50px] flex items-center gap-2 min-w-max;
-  /* Tablet y Desktop (768px+) */
-  @apply md:h-[45px];
+.link h1 .letter {
+  position: relative;
+  transform: translateY(0%);
+  will-change: transform;
 }

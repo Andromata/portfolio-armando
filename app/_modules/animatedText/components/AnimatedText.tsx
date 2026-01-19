@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { useGSAP } from "@gsap/react";
 import styles from "./AnimatedText.module.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,16 +17,28 @@ const AnimatedText = ({
   className,
 }: AnimatedTextProps) => {
   const textRef = useRef<HTMLHeadingElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+
+  // Actualizar data-text cuando cambie el children
+  useEffect(() => {
+    const element = textRef.current;
+    if (!element) return;
+    element.setAttribute("data-text", element.textContent?.trim() || "");
+  }, [children]);
 
   useGSAP(() => {
     const element = textRef.current;
-    if (!element) return;
+    if (!element || !containerId) return;
 
-    element.setAttribute("data-text", element.textContent?.trim() || "");
+    // Limpiar ScrollTrigger previo si existe
+    if (scrollTriggerRef.current) {
+      scrollTriggerRef.current.kill();
+    }
 
-    ScrollTrigger.create({
+    // Crear nuevo ScrollTrigger
+    scrollTriggerRef.current = ScrollTrigger.create({
       trigger: containerId,
-      start: "top 50%",
+      start: "top 70%",
       end: "top 30%",
       scrub: 1,
       pinSpacing: false,
@@ -35,7 +47,14 @@ const AnimatedText = ({
         element.style.setProperty("--clip-value", `${clipValue}%`);
       },
     });
-  }, []);
+
+    return () => {
+      if (scrollTriggerRef.current) {
+        scrollTriggerRef.current.kill();
+        scrollTriggerRef.current = null;
+      }
+    };
+  }, [containerId]);
 
   return (
     <h1 ref={textRef} className={`${styles.animatedText} ${className}`}>

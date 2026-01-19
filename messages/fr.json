@@ -1,7 +1,7 @@
 {
   "default": {
     "about": {
-      "description": "Je suis un professionnel multidisciplinaire qui combine design, développement et branding pour créer des expériences numériques fluides. Je suis passionné par la co-création d'identités qui relient idées, visuels et technologie, transmettant authenticité et générant un impact significatif."
+      "description": "Angel, un créatif qui fusionne design et développement pour créer des expériences numériques authentiques qui unissent des visuels audacieux avec une technologie de pointe."
     },
     "nav": {
       "branding": {
@@ -35,63 +35,73 @@
   },
   "menu": {
     "printButton": "Télécharger CV",
+    "downloadButton": "Télécharger CV",
+    "contactButton": "Contactez-moi",
+    "role": "Expert Reactjs & Nextjs",
+    "location": "(Actuellement à) Serbie, Belgrade",
+    "aboutText": "Je suis un ingénieur logiciel passionné par la création d'applications web. Je travaille actuellement comme ingénieur logiciel dans une startup en Serbie.",
+    "tabs": {
+      "navigation": "Navigation",
+      "information": "Informations",
+      "aboutMe": "À PROPOS DE MOI"
+    },
+    "stats": {
+      "yearsDeveloper": "Années en tant que développeur",
+      "yearsDesigner": "Années en tant que designer",
+      "clients": "Mes Clients",
+      "companies": "Entreprises pour lesquelles j'ai travaillé"
+    },
     "sections": {
       "home": "Accueil",
-      "services": "Services",
+      "profile": "Profil",
       "about": "À propos",
-      "gallery": "Galerie",
+      "experience": "Expérience",
       "cv": "CV",
       "language": "Langue"
     }
   },
   "cv": {
-    "summary": "Développeur Frontend avec plus de 5 ans d’expérience, spécialisé en React et Next.js. Axé sur la création d’interfaces évolutives, performantes et accessibles. Expérience en architecture frontend, SSR et gestion d’état ; également compétent en développement backend avec Node.js, Express et PostgreSQL. Passionné par le clean code, la collaboration et l’amélioration continue.",
-    "title-experience": "Expérience",
+    "summary": "Senior Frontend Developer & Tech Lead avec plus de 5 ans d'expérience dans la création d'applications web évolutives avec React et Next.js. Bilan prouvé de leadership d'équipes frontend, de définition d'architectures et de gestion de migrations à grande échelle. Forte attention portée aux performances, au code propre et à la productivité des développeurs.",
+    "title-experience": "PARCOURS PROFESSIONNEL",
     "experience": {
       "dux": {
-        "date": "Février 2024 - Présent",
-        "description": "Je dirige la migration du CRM d’entreprise vers ReactJS 19 et NextJS 14, en mettant en œuvre le SSR et l’Atomic Design.",
-        "role": "Team Leader — Front-End Sr Developer",
+        "date": "Fév 2024 – Présent",
+        "description": "Tech Lead / Senior Frontend Developer chez Dux Software",
+        "role": "Tech Lead / Senior Frontend Developer",
         "company": "Dux Software",
         "bullets": {
-          "bullet-1": "Je dirige une équipe de 7 développeurs dans la migration du CRM d’entreprise vers ReactJS 19 et NextJS 14 avec SSR et Atomic Design.",
-          "bullet-2": "J’ai défini la structure du projet, établissant une architecture évolutive et modulaire.",
-          "bullet-3": "J’ai intégré et étendu la bibliothèque PrimeReact avec des composants personnalisés réutilisables.",
-          "bullet-4": "J’ai optimisé l’interface utilisateur, l’accessibilité et les performances globales (Lazy Loading, Code Splitting).",
-          "bullet-5": "J’ai dirigé le processus de migration et la formation technique de l’équipe.",
-          "bullet-6": "Je collabore avec l’équipe Produit pour analyser les besoins et planifier les livraisons.",
-          "bullet-7": "Je gère les tâches dans Jira et j’assure le leadership technique, y compris le coaching et la sélection des talents."
+          "bullet-1": "Architecture & Évolutivité : Conception d'une architecture frontend évolutive (Next.js, Atomic Design, middleware, ProxyHandler).",
+          "bullet-2": "Gestion d'Équipe & Projets : Construction, recrutement, intégration et direction d'une équipe de 8 développeurs frontend sur plusieurs initiatives de migration.",
+          "bullet-3": "Processus & Productivité : Définition de GitFlow, cadence de release et workflows inter-équipes, réduction des PR vers master de 10–20/semaine à 3.",
+          "bullet-4": "Innovation Technique & Qualité : Intégration de New Relic ; amélioration des performances UI, du monitoring et de la maintenabilité du code."
         }
       },
       "ml": {
-        "date": "Novembre 2021 - Février 2024",
-        "description": "J’ai refactorisé et optimisé le module 'Avantages' de Mercado Pago grâce à une analyse du flux de données.",
-        "role": "Front-End Ssr Developer",
+        "date": "Nov 2021 – Fév 2024",
+        "description": "Frontend Developer chez Mercado Libre",
+        "role": "Frontend Developer",
         "company": "Mercado Libre",
         "bullets": {
-          "bullet-1": "J’ai refactorisé et optimisé le module 'Avantages' de Mercado Pago grâce à une analyse du flux de données.",
-          "bullet-2": "J’ai amélioré la qualité du code et les performances en appliquant les meilleures pratiques et méthodologies.",
-          "bullet-3": "J’ai développé des WebViews en React intégrées dans l’application native Mercado Pago.",
-          "bullet-4": "J’ai formé de nouveaux membres de l’équipe sur React, JavaScript, CSS et les outils internes.",
-          "bullet-5": "J’ai rédigé de la documentation technique pour standardiser les processus et améliorer la maintenabilité.",
-          "bullet-6": "J’ai amélioré la rétention et l’expérience utilisateur du module 'Avantages' dans l’écosystème de tooling.",
-          "bullet-7": "Formation continue en cybersécurité (XSS, SQLi, DI, CSRF) et en tests."
+          "bullet-1": "Architecture WebView & Optimisation : Refactorisation et optimisation du module 'Beneficios' dans Mercado Pago, amélioration des performances et de la maintenabilité.",
+          "bullet-2": "Développement React WebView : Développement et intégration de WebViews basées sur React dans l'application native Mercado Pago pour les fonctionnalités de paiement clés.",
+          "bullet-3": "UX & Performances : Amélioration de la réactivité et de l'expérience utilisateur sur différents appareils, contribuant à un engagement utilisateur plus élevé.",
+          "bullet-4": "Capacitation d'Équipe : Formation et intégration de nouveaux développeurs ; introduction de documentation et standardisation des pratiques frontend."
         }
       }
     },
-    "title-skills": "Compétences",
+    "title-skills": "COMPÉTENCES PRINCIPALES",
     "skills": {
-      "frontend": "Frontend",
-      "styling": "Styles & Animation",
-      "testing": "Tests & Qualité",
-      "backend": "Backend & SSR",
-      "tools": "Outils",
-      "others": "Autres"
+      "frontendArchitecture": "Architecture Frontend",
+      "ux": "UX/UI",
+      "backendIntegration": "Backend & Intégration",
+      "engineeringPractices": "Pratiques d'Ingénierie",
+      "leadershipCollaboration": "Leadership & Collaboration"
     },
     "title-languages": "Langues",
     "languages": {
-      "bullet-1": "Espagnol natif",
-      "bullet-2": "Anglais avancé (C1)"
+      "bullet-1": "Anglais (C1)",
+      "bullet-2": "Espagnol (Natif)",
+      "bullet-3": "Français & Portugais (Base)"
     },
     "title-education": "Formation",
     "education": {
@@ -101,5 +111,10 @@
       "bullet-4": "Documentation officielle — React 18 et Next.js 14",
       "bullet-5": "Troisième année de Génie Chimique — Université Technologique Nationale"
     }
+  },
+  "webDesign": {
+    "category": "Web Design",
+    "intro": "Je suis attiré par la recherche de sens dans le visuel, par le façonnage d'idées qui parlent sans mots, et par la création de moments numériques qui semblent humains, pas seulement fonctionnels",
+    "description": "Je suis un <strong>Développeur Frontend</strong> avec plus de 5 ans d'expérience travaillant avec <strong>React</strong> et <strong>Next.js</strong>. J'ai collaboré avec des équipes de <strong>Mercado Libre</strong> et <strong>DuxSoftware</strong>, transformant des concepts en interfaces rapides et engageantes. En mélangeant mon background en <strong>design graphique</strong> avec des outils de mouvement comme <strong>Framer Motion</strong>, <strong>GSAP</strong> et <strong>Lottie</strong>, je vise à créer des expériences qui <strong>se sentent aussi bonnes qu'elles en ont l'air</strong>."
   }
 }

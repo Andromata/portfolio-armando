@@ -8,10 +8,10 @@ import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { useRef } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import {
   FaBriefcase,
   FaGlobe,
-  FaExternalLinkAlt,
   FaDownload,
   FaWhatsapp,
   FaLinkedinIn,
@@ -22,6 +22,7 @@ import CardWithShape from "@/app/components/CardWithShape";
 
 const Menu = () => {
   const { isMenuOpen, closeMenu, buttonPosition } = useMenu();
+  const tMenu = useTranslations("menu");
   const menuItemsRef = useRef<HTMLUListElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
   const circleRef = useRef<HTMLDivElement>(null);
@@ -45,10 +46,10 @@ const Menu = () => {
           Math.max(buttonPosition.x, window.innerWidth - buttonPosition.x),
           2
         ) +
-          Math.pow(
-            Math.max(buttonPosition.y, window.innerHeight - buttonPosition.y),
-            2
-          )
+        Math.pow(
+          Math.max(buttonPosition.y, window.innerHeight - buttonPosition.y),
+          2
+        )
       );
 
       if (isMenuOpen) {
@@ -215,7 +216,7 @@ const Menu = () => {
     () => {
       if (!isMenuOpen || !menuItemsRef.current || !nameRef.current) return;
 
-      const menuItems = menuItemsRef.current.querySelectorAll("li a");
+      const menuItems = menuItemsRef.current.querySelectorAll("li a, li button");
 
       // Delay para esperar a que aparezca el contenido (después de la animación de la portada)
       const delayAfterContent = 1.8; // Tiempo total hasta que aparece el contenido
@@ -348,7 +349,7 @@ const Menu = () => {
                     ref={nameRef}
                     className="text-league text-3xl font-bold text-background"
                   >
-                    Angelo Zar
+                    Angel Zarate
                   </span>
                   <LanguageSelector />
                 </div>
@@ -356,14 +357,14 @@ const Menu = () => {
                 <div className="flex items-center gap-[0.5rem]">
                   <FaBriefcase className="w-[15px] h-[15px] text-[#b5b5b5]" />
                   <span className="text-space text-[12px]">
-                    Reactjs & Nextjs Expert
+                    {tMenu("role")}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-[0.5rem]">
                   <FaGlobe className="w-[15px] h-[15px] text-[#b5b5b5]" />
                   <span className="text-space text-[12px]">
-                    (Currently in) Serbia, Belgrado
+                    {tMenu("location")}
                   </span>
                 </div>
 
@@ -383,7 +384,7 @@ const Menu = () => {
                 <button className="w-full rounded-3xl bg-primary text-white py-2 px-4 flex flex-row items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
                   <FaDownload className="w-5 h-5" />
                   <span className="text-space text-space-p-small font-semibold">
-                    Download CV
+                    {tMenu("downloadButton")}
                   </span>
                 </button>
                 <button
@@ -394,13 +395,13 @@ const Menu = () => {
                 >
                   <FaWhatsapp className="w-5 h-5" />
                   <span className="text-space text-space-p-small font-semibold">
-                    Contact Me
+                    {tMenu("contactButton")}
                   </span>
                 </button>
               </div>
 
               <ProfileTabs
-                aboutText="I am a software engineer with a passion for building web applications. I am currently working as a software engineer at a startup in Serbia."
+                aboutText={tMenu("aboutText")}
                 closeMenu={closeMenu}
                 menuItemsRef={menuItemsRef}
               />

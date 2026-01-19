@@ -4,6 +4,7 @@ import { Kode_Mono } from "next/font/google";
 import styles from "./ProfileTabs.module.css";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import gsap from "gsap";
 
 const kodeMono = Kode_Mono({
   subsets: ["latin"],
@@ -29,25 +30,35 @@ const ProfileTabs = ({
   );
 
   const tMenu = useTranslations("menu");
+
+  const handleScrollTo = (sectionId: string, offsetY: number = 0) => {
+    closeMenu(); // Cerrar el menú primero
+    setTimeout(() => {
+      gsap.to(window, {
+        duration: 1.5,
+        scrollTo: { y: `#${sectionId}`, offsetY: offsetY },
+        ease: "power2.inOut",
+      });
+    }, 300); // Pequeño delay para que el menú se cierre primero
+  };
+
   return (
     <div className={styles.profileTabs}>
       {/* Pestañas */}
       <div className={styles.tabsContainer}>
         <button
-          className={`${styles.tab} ${
-            activeTab === "navigation" ? styles.tabActive : ""
-          }`}
+          className={`${styles.tab} ${activeTab === "navigation" ? styles.tabActive : ""
+            }`}
           onClick={() => setActiveTab("navigation")}
         >
-          Navegación
+          {tMenu("tabs.navigation")}
         </button>
         <button
-          className={`${styles.tab} ${
-            activeTab === "information" ? styles.tabActive : ""
-          }`}
+          className={`${styles.tab} ${activeTab === "information" ? styles.tabActive : ""
+            }`}
           onClick={() => setActiveTab("information")}
         >
-          Información
+          {tMenu("tabs.information")}
         </button>
       </div>
 
@@ -58,19 +69,19 @@ const ProfileTabs = ({
             {/* Estadísticas */}
             <div className={styles.statsContainer}>
               <div className={styles.statItem}>
-                <span className={styles.statLabel}>Years as developer</span>
+                <span className={styles.statLabel}>{tMenu("stats.yearsDeveloper")}</span>
                 <span className={styles.statValue}>5+</span>
               </div>
               <div className={styles.statItem}>
-                <span className={styles.statLabel}>Years as designer</span>
+                <span className={styles.statLabel}>{tMenu("stats.yearsDesigner")}</span>
                 <span className={styles.statValue}>8+</span>
               </div>
               <div className={styles.statItem}>
-                <span className={styles.statLabel}>My Clients</span>
+                <span className={styles.statLabel}>{tMenu("stats.clients")}</span>
                 <span className={styles.statValue}>+25</span>
               </div>
               <div className={styles.statItem}>
-                <span className={styles.statLabel}>Companies I worked for</span>
+                <span className={styles.statLabel}>{tMenu("stats.companies")}</span>
                 <span className={styles.statValue}>+5</span>
               </div>
             </div>
@@ -78,7 +89,7 @@ const ProfileTabs = ({
             {/* ABOUT ME */}
             <div className={styles.aboutSection}>
               <h2 className={`${kodeMono.className} ${styles.aboutTitle}`}>
-                ABOUT ME
+                {tMenu("tabs.aboutMe")}
               </h2>
               <p className={styles.aboutText}>{aboutText}</p>
             </div>
@@ -92,40 +103,36 @@ const ProfileTabs = ({
               className="flex flex-col gap-3 text-lg font-light text-left border-b border-white pb-8 mb-8 w-[70%]"
             >
               <li className="overflow-hidden">
-                <Link
-                  href="/#hero-section"
-                  onClick={closeMenu}
-                  className="hover:text-lime-600 transition-colors inline-block"
+                <button
+                  onClick={() => handleScrollTo("home-container")}
+                  className="hover:text-lime-600 transition-colors inline-block text-left"
                 >
                   {tMenu("sections.home")}
-                </Link>
+                </button>
               </li>
               <li className="overflow-hidden">
-                <Link
-                  href="/#services-section"
-                  onClick={closeMenu}
-                  className="hover:text-lime-600 transition-colors inline-block"
+                <button
+                  onClick={() => handleScrollTo("profile-container", 500)}
+                  className="hover:text-lime-600 transition-colors inline-block text-left"
                 >
-                  {tMenu("sections.services")}
-                </Link>
+                  {tMenu("sections.profile")}
+                </button>
               </li>
               <li className="overflow-hidden">
-                <Link
-                  href="/#about-section"
-                  onClick={closeMenu}
-                  className="hover:text-lime-600 transition-colors inline-block"
+                <button
+                  onClick={() => handleScrollTo("about-container")}
+                  className="hover:text-lime-600 transition-colors inline-block text-left"
                 >
                   {tMenu("sections.about")}
-                </Link>
+                </button>
               </li>
               <li className="overflow-hidden">
-                <Link
-                  href="/#gallery-section"
-                  onClick={closeMenu}
-                  className="hover:text-lime-600 transition-colors inline-block"
+                <button
+                  onClick={() => handleScrollTo("goals-container")}
+                  className="hover:text-lime-600 transition-colors inline-block text-left"
                 >
-                  {tMenu("sections.gallery")}
-                </Link>
+                  {tMenu("sections.experience")}
+                </button>
               </li>
               <li className="overflow-hidden">
                 <Link

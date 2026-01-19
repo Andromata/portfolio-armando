@@ -1,6 +1,7 @@
 .animatedText {
   position: relative;
-  width: 60%;
+  max-width: 600px;
+  width: 90%;
   margin: 0 auto;
   color: #4f4f4f;
   --clip-value: 100%;
@@ -11,8 +12,16 @@
     position: absolute;
     top: 0;
     left: 0;
+    width: 100%;
     color: #ffffff;
     clip-path: inset(0 0 var(--clip-value) 0);
     will-change: clip-path;
+  }
+}
+
+@media (max-width: 768px) {
+  .animatedText {
+    max-width: 90%;
+    width: 90%;
   }
 }

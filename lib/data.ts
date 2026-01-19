@@ -103,24 +103,21 @@ export type Experience = {
 }
 
 export const skills = {
-  frontend: [
-    "React 19",
-    "Next.js 14",
-    "JavaScript",
-    "TypeScript",
-    "HTML/CSS semántico",
-    "BEM",
-    "ARIA",
-    "Redux",
-    "TanStack Query",
-    "Context API",
-    "SSR",
+  frontendArchitecture: [
+    "React", "Next.js", "TypeScript", "Scalable Frontend Architecture", "Atomic Design", "SSR", "State Management (Redux, Zustand)"
   ],
-  styling: ["GSAP", "Sass", "Tailwind CSS", "PrimeReact", "Lottie", "Framer Motion"],
-  testing: ["Jest", "Cypress", "Sonar"],
-  backend: ["Node.js", "Express", "Sequelize", "PostgreSQL"],
-  tools: ["GitHub", "Bitbucket", "Jenkins", "Jira", "Figma", "Slack"],
-  others: ["WebViews", "KVS", "Tracking", "i18n"],
+  ux: [
+    "Design System", "Responsive Design", "Figma", "Animations (Framer Motion, GSAP)"
+  ],
+  backendIntegration: [
+    "Node.js", "Express", "PostgreSQL", "Sequelize", "API Design", "Monitoring (New Relic)"
+  ],
+  engineeringPractices: [
+    "GitFlow", "Code Reviews", "Testing (Jest, Cypress)", "CI/CD (Docker, Jenkins)"
+  ],
+  leadershipCollaboration: [
+    "Team Leadership", "Hiring & Onboarding", "Cross-team Collaboration", "Technical Mentoring"
+  ],
 } as const
 
 export const projects = [

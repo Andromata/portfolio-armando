@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { Home } from "../_modules/home";
-import { Profile } from "../_modules/profile";
-import { Iam } from "../_modules/iam";
-import { Introduction } from "../_modules/introduction";
-import { TechStack } from "../_modules/techStack";
-import { Credentials } from "../_modules/credentials";
-import { Workflow } from "../_modules/workflow";
-import { Contact } from "../_modules/contact";
+import { Hero } from "../_modules/1-hero";
+import { Intro } from "../_modules/2-intro";
+import { Profile } from "../_modules/3-profile";
+import { About } from "../_modules/4-about";
+import { Stack } from "../_modules/5-stack";
+import { Goals } from "../_modules/6-goals";
+import { Contact } from "../_modules/8-contact";
+
 import PageLoader from "../components/PageLoader";
 
 export default function Page() {
@@ -51,13 +51,13 @@ export default function Page() {
         id="main"
         className="min-h-screen w-full overflow-x-hidden bg-secondary"
       >
-        <Home />
-        <Iam />
+        <Hero />
+        <Intro />
         <Profile />
-        <Introduction />
-        <TechStack />
-        <Credentials />
-        <Workflow />
+        <About />
+        <Stack />
+        <Goals />
+        {/* <Workflow /> */}
         <Contact />
       </main>
     </>

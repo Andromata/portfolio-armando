@@ -1,7 +1,6 @@
 "use client"
 
 import { profile, skills } from "@/lib/data"
-import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 
 export default function CVPage() {
