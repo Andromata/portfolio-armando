@@ -123,5 +123,16 @@
     "letsGetItDone": "Manos a la obra!",
     "pingMeOnWhatsApp": "Escríbeme por WhatsApp",
     "sayHi": "Di hola!"
+  },
+  "stack": {
+    "categories": {
+      "frontend": "Frontend",
+      "uxui": "UX/UI",
+      "backend": "Backend & Integración",
+      "engineering": "Prácticas de Ingeniería",
+      "ai": "Experiencia con IA",
+      "leadership": "Liderazgo & Colaboración",
+      "languages": "Idiomas"
+    }
   }
 }
