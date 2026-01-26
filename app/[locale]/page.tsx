@@ -49,7 +49,7 @@ export default function Page() {
       {/* Contenido principal */}
       <main
         id="main"
-        className="min-h-screen w-full overflow-x-hidden bg-secondary"
+        className="min-h-screen w-full overflow-x-hidden bg-background"
       >
         <Hero />
         <Intro />

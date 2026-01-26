@@ -19,12 +19,12 @@
     }
   },
   "hero": {
-    "one": {
+    "two": {
       "title": "Créer Des Apps Web Qui",
       "highlight": "VIBRENT",
       "description": "Ingénieur Frontend Senior — dirigeant des équipes et créant des apps web évolutives."
     },
-    "two": {
+    "one": {
       "description": "Créer des expériences web interactives avec des interfaces animées."
     },
     "three": {
@@ -95,7 +95,8 @@
       "ux": "UX/UI",
       "backendIntegration": "Backend & Intégration",
       "engineeringPractices": "Pratiques d'Ingénierie",
-      "leadershipCollaboration": "Leadership & Collaboration"
+      "leadershipCollaboration": "Leadership & Collaboration",
+      "experienciaIA": "Expérience avec l'IA"
     },
     "title-languages": "Langues",
     "languages": {

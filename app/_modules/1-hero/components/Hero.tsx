@@ -40,8 +40,8 @@ const Hero = () => {
         zIndex="z-10"
       />
       <HeroCarousel onActiveChange={handleActiveChange} radius={radius}>
-        <HeroTwo />
         <HeroOne />
+        <HeroTwo />
         <HeroThree />
       </HeroCarousel>
       <div className="actions absolute bottom-[9%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-5 text-secondary">

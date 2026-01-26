@@ -118,6 +118,9 @@ export const skills = {
   leadershipCollaboration: [
     "Team Leadership", "Hiring & Onboarding", "Cross-team Collaboration", "Technical Mentoring"
   ],
+  experienciaIA: [
+    "ChatGPT", "Claude", "Cursor AI", "Agentes IA", "Gemini", "CLI", "v0"
+  ],
 } as const
 
 export const projects = [

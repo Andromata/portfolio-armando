@@ -19,12 +19,12 @@
     }
   },
   "hero": {
-    "one": {
+    "two": {
       "title": "Costruendo App Web Che",
       "highlight": "VIBRANO",
       "description": "Ingegnere Frontend Senior — guidando team e costruendo app web scalabili."
     },
-    "two": {
+    "one": {
       "description": "Creando esperienze web interattive con interfacce guidate dal movimento."
     },
     "three": {
@@ -95,7 +95,8 @@
       "ux": "UX/UI",
       "backendIntegration": "Backend & Integrazione",
       "engineeringPractices": "Pratiche di Ingegneria",
-      "leadershipCollaboration": "Leadership & Collaborazione"
+      "leadershipCollaboration": "Leadership & Collaborazione",
+      "experienciaIA": "Esperienza con IA"
     },
     "title-languages": "Lingue",
     "languages": {

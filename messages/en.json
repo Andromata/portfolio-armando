@@ -6,12 +6,12 @@
   },
   "hero": {
     "one": {
+      "description": "Creating interactive web experiences with motion-driven interfaces."
+    },
+    "two": {
       "title": "Building Web Apps That",
       "highlight": "VIBE",
       "description": "Senior Frontend Engineer — leading teams and building scalable web apps."
-    },
-    "two": {
-      "description": "Creating interactive web experiences with motion-driven interfaces."
     },
     "three": {
       "title": "BUILD. LEAD. SCALE.",
@@ -81,7 +81,8 @@
       "ux": "UX/UI",
       "backendIntegration": "Backend & Integration",
       "engineeringPractices": "Engineering Practices",
-      "leadershipCollaboration": "Leadership & Collaboration"
+      "leadershipCollaboration": "Leadership & Collaboration",
+      "experienciaIA": "AI Experience"
     },
     "title-languages": "Languages",
     "languages": {

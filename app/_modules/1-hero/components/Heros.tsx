@@ -1,6 +1,6 @@
 "use client";
 // React
-import { useRef, useMemo, useEffect } from "react";
+import { useRef, useEffect } from "react";
 
 // Librerías externas
 import gsap from "gsap";
@@ -11,8 +11,6 @@ import { useTranslations } from "next-intl";
 // Componentes
 import AdobeFonts from "@/app/components/AdobeFonts";
 
-// Helpers
-import { getHighlightClasses } from "../helpers/calculateFontSize";
 
 // Types
 import type { CarouselCardProps } from "./HeroCarousel";
@@ -65,17 +63,12 @@ const useHeroAnimation = (
   }, [isActive]);
 };
 
-export const HeroOne = ({ isActive = false }: HeroProps) => {
-  const t = useTranslations("hero.one");
+export const HeroTwo = ({ isActive = false }: HeroProps) => {
+  const t = useTranslations("hero.two");
   const containerRef = useRef<HTMLDivElement>(null);
   const vibeRef = useRef<HTMLHeadingElement>(null);
 
-  // Calcular tamaño de fuente según longitud del texto
   const highlightText = t("highlight");
-  const highlightSizeClasses = useMemo(
-    () => getHighlightClasses(highlightText.length),
-    [highlightText]
-  );
 
   useHeroAnimation(containerRef, isActive);
 
@@ -146,11 +139,8 @@ export const HeroOne = ({ isActive = false }: HeroProps) => {
   );
 };
 
-export const HeroTwo = ({ isActive = false }: HeroProps) => {
-  const t = useTranslations("hero.two");
-  const containerRef = useRef<HTMLDivElement>(null);
-  useHeroAnimation(containerRef, isActive);
-
+export const HeroOne = ({ isActive = false }: HeroProps) => {
+  const t = useTranslations("hero.one");
 
   const skullRef = useRef<SVGPathElement | null>(null);
   const alienRef = useRef<SVGPathElement | null>(null);
@@ -159,37 +149,55 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
   const initialDRef = useRef<string>("");
 
   useEffect(() => {
-    if (skullRef.current) {
-      initialDRef.current = skullRef.current.getAttribute("d") || "";
+    if (skullRef.current && initialDRef.current) {
+      skullRef.current.setAttribute("d", initialDRef.current);
     }
-  }, []);
+  }, [isActive]);
 
   useGSAP(() => {
-
     const skull = skullRef.current;
     const alien = alienRef.current;
     const robot = robotRef.current;
 
+    const appearElements = document.querySelectorAll(".appear")
 
     if (!skull || !alien || !robot) return;
 
-    gsap.defaults({ ease: "power2.inOut" });
-    gsap.set(containerRef.current, { autoAlpha: 1 });
+    gsap.set(appearElements, {
+      y: 40,
+      opacity: 0,
+    },)
 
-    const tl = gsap.timeline({ repeat: -1, id: "morphing", paused: false, defaults: { duration: 2, ease: "expo.inOut" } })
+    gsap.to(appearElements,
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+      }
+    )
+    // Guardamos la timeline para poder matarla si se desmonta
+    let tl = gsap.timeline({ repeat: -1, paused: false, defaults: { duration: 2, ease: "expo.inOut" } })
       .to(skull, { morphSVG: { shape: alien } })
       .to(skull, { morphSVG: { shape: robot } }, "+=0.5")
-      .to(skull, { morphSVG: { shape: skull } }, "+=0.5")
+      .to(skull, { morphSVG: { shape: skull } }, "+=0.5");
 
     tl.progress(0.0001);
 
+    // Cleanup al desmontar
+    return () => tl.kill();
   }, [isActive]);
 
+  if (!isActive) {
+    return (
+      <div className="mt-3">
+        ...
+      </div>
+    )
+  }
   return (
-    <div
-      ref={containerRef}
-      className="flex flex-col h-full items-center justify-center text-center w-full px-9 gap-4"
-    >
+    <div className="appear flex flex-col h-full items-center justify-center text-center w-full px-9 gap-4">
       <div className="h-[30vh] sm:h-[50vh] lg:h-[55vh] w-auto max-w-full flex items-center justify-center">
         <svg
           id="Capa_1"
@@ -206,6 +214,7 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
             </clipPath>
           </defs>
           <path
+            fill="#191A23"
             id="text-under"
             d="M158.17,24.12c-.51-1.3-1.23-2.46-2.15-3.47-.92-1.01-2.01-1.88-3.28-2.61-1.26-.73-2.66-1.34-4.18-1.84-1.56-.53-2.8-1.01-3.69-1.42-.9-.42-1.54-.82-1.92-1.22-.37-.4-.56-.83-.56-1.31,0-.69.34-1.18,1.04-1.46.69-.29,1.56-.43,2.61-.43.89,0,1.82.16,2.79.5.97.34,1.84.72,2.62,1.14.78.43,1.33.76,1.65,1l5.43-9.2c-.28-.22-1.02-.63-2.24-1.25-1.22-.61-2.81-1.19-4.78-1.73C149.54.27,147.29,0,144.76,0s-4.7.46-6.85,1.38c-2.16.92-3.91,2.24-5.25,3.96-1.35,1.72-2.02,3.79-2.02,6.2s.47,4.35,1.42,5.94c.95,1.58,2.18,2.86,3.68,3.85,1.5.99,3.09,1.79,4.75,2.41,1.72.61,3.05,1.15,3.99,1.61.94.47,1.59.91,1.96,1.32.36.42.55.86.55,1.34,0,.67-.3,1.19-.89,1.54-.6.36-1.52.54-2.76.54-.93,0-1.94-.16-3.03-.46-1.09-.31-2.14-.68-3.16-1.12-1.02-.43-1.89-.85-2.61-1.24-.72-.4-1.19-.68-1.41-.86l-3.62,6.18V.71h-11.48v26.57L106.1.71h-15.52v29.66L78.36.71h-11.25l-13.37,32.45-5.38-9.04c.97-.21,2.03-.71,3.18-1.48,1.14-.77,2.13-1.93,2.95-3.49.82-1.55,1.23-3.58,1.23-6.09s-.51-4.73-1.54-6.58c-1.03-1.85-2.46-3.27-4.28-4.27s-3.91-1.5-6.29-1.5H0v9.97h8.45v29.2h2.42v37h11.52v-14.66h11.05c.23,1.05.54,2.06.93,3.04.97,2.46,2.36,4.62,4.16,6.47,1.8,1.85,3.96,3.29,6.48,4.32,2.52,1.03,5.34,1.54,8.47,1.54s5.83-.51,8.34-1.54c2.51-1.03,4.68-2.47,6.51-4.32,1.49-1.51,2.7-3.22,3.63-5.13v10.28h11.52v-13.45l7.3,13.45h23.29v-19.47l-.48-8.07,1.81,9.41,4.57,14.33h11.25l4.6-14.33,1.81-9.41-.48,8.07v19.47h11.48v-36.88c.11-.03.22-.05.33-.08,1.85-.44,3.53-1.14,5.03-2.09,1.5-.95,2.7-2.19,3.6-3.72.9-1.54,1.35-3.39,1.35-5.57,0-1.64-.25-3.11-.77-4.42ZM72.72,14.48h.09l3.09,8.63h-6.26l3.08-8.63ZM37.56,9.64h1.99c1.05,0,2.04.25,2.97.75.93.49,1.39,1.51,1.39,3.05s-.48,2.56-1.44,3.06c-.96.49-1.96.74-3.01.74h-1.9v-7.6ZM19.94,37.71V10.68h6.11v27.03h-6.11ZM38.82,42.85c-1.86,1.84-3.31,3.99-4.34,6.45-.41.96-.73,1.96-.98,2.98h-11.11v-4.6h12.66v-7.8h2.51v-13.45l6.81,12.55c-2.09.99-3.94,2.28-5.55,3.87ZM61.02,62.09c-.72,1.45-1.71,2.61-3,3.47-1.29.86-2.8,1.29-4.54,1.29s-3.22-.43-4.51-1.29-2.28-2.02-3-3.47c-.71-1.46-1.06-3.06-1.06-4.82s.35-3.37,1.06-4.81c.72-1.44,1.71-2.6,3-3.47s2.79-1.31,4.51-1.31,3.25.44,4.54,1.31c1.29.87,2.28,2.03,3,3.47.71,1.44,1.06,3.05,1.06,4.81s-.35,3.36-1.06,4.82ZM71.96,37.71v10.38c-.96-1.96-2.21-3.71-3.75-5.24-1.4-1.39-2.98-2.56-4.76-3.48l2.33-6.29h13.97l1.7,4.63h-9.49ZM88.39,53.5c-.96.49-1.97.74-3.01.74h-1.9v-7.6h1.99c1.04,0,2.03.25,2.96.75.93.49,1.4,1.51,1.4,3.05s-.48,2.56-1.44,3.06ZM102.58,37.71v37.37l-8.3-13.96c.97-.21,2.02-.71,3.17-1.48,1.15-.77,2.13-1.93,2.95-3.49.82-1.55,1.24-3.58,1.24-6.09s-.52-4.73-1.55-6.58c-.82-1.47-1.89-2.68-3.21-3.6h5.18V13.1l10.88,24.61h-10.36ZM126.26,60.65l-.65,3.89-.65-3.89-5.38-20.77h9.93v-2.61c.18.1.37.2.58.31.57.3,1.21.6,1.92.87l-5.75,22.2Z"
           />
@@ -230,7 +239,7 @@ export const HeroTwo = ({ isActive = false }: HeroProps) => {
         </svg>
       </div>
       {/* Descripción */}
-      <p className="hero-animate font-space text-secondary/80 max-w-[320px] sm:max-w-[400px] lg:max-w-[500px] text-[1.125rem] sm:text-[1.25rem] lg:text-[1.375rem] opacity-0">
+      <p className="appear font-space text-secondary/80 max-w-[320px] sm:max-w-[400px] lg:max-w-[500px] text-[1.125rem] sm:text-[1.25rem] lg:text-[1.375rem] opacity-0">
         {t("description")}
       </p>
     </div>

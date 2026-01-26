@@ -19,9 +19,6 @@ import gsap from "gsap";
 import { useSwipeable } from "react-swipeable";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
-// Hooks
-import { useInView } from "@/app/hooks/useInView";
-
 /* =========================================================
    Types
 ========================================================= */
@@ -71,15 +68,6 @@ const HeroCarousel = ({
   const R = radius;
 
   /* =========================================================
-     Visibility
-  ========================================================= */
-
-  const isInView = useInView(carouselWrapperRef, {
-    threshold: 0.3,
-    triggerOnce: false,
-  });
-
-  /* =========================================================
      Render function (NO GSAP acá)
   ========================================================= */
 
@@ -118,7 +106,6 @@ const HeroCarousel = ({
 
   const animateTo = useCallback(
     (targetTheta: number, newActiveIndex: number) => {
-      if (!isInView) return;
 
       gsap.to(thetaRef.current, {
         current: targetTheta,
@@ -134,7 +121,7 @@ const HeroCarousel = ({
         },
       });
     },
-    [render, animationDuration, onActiveChange, isInView]
+    [render, animationDuration, onActiveChange]
   );
 
   /* =========================================================
@@ -156,8 +143,6 @@ const HeroCarousel = ({
   ========================================================= */
 
   useEffect(() => {
-    if (!isInView) return;
-
     if (!hasInitialized.current) {
       render(thetaRef.current.current);
       setIsReady(true);
@@ -174,15 +159,15 @@ const HeroCarousel = ({
       window.removeEventListener("resize", handleResize);
       gsap.killTweensOf(thetaRef.current);
     };
-  }, [render, isInView]);
+  }, [render]);
 
   /* =========================================================
      Swipe
   ========================================================= */
 
   const handlers = useSwipeable({
-    onSwipedLeft: () => isInView && handleNext(),
-    onSwipedRight: () => isInView && handlePrev(),
+    onSwipedLeft: () => handleNext(),
+    onSwipedRight: () => handlePrev(),
     preventScrollOnSwipe: true,
     trackMouse: true,
     trackTouch: true,
@@ -206,25 +191,23 @@ const HeroCarousel = ({
       className="w-full h-screen relative"
       {...swipeHandlers}
     >
-      {isInView && (
-        <>
-          <button
-            onClick={handlePrev}
-            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white text-2xl z-10 hover:scale-110 transition-transform duration-300 ease-out bg-primary/80 rounded-full p-2"
-            aria-label="Anterior"
-          >
-            <IoIosArrowBack />
-          </button>
+      <>
+        <button
+          onClick={handlePrev}
+          className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white text-2xl z-10 hover:scale-110 transition-transform duration-300 ease-out bg-primary/80 rounded-full p-2"
+          aria-label="Anterior"
+        >
+          <IoIosArrowBack />
+        </button>
 
-          <button
-            onClick={handleNext}
-            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white text-2xl z-10 hover:scale-110 transition-transform duration-300 ease-out bg-primary/80 rounded-full p-2"
-            aria-label="Siguiente"
-          >
-            <IoIosArrowForward />
-          </button>
-        </>
-      )}
+        <button
+          onClick={handleNext}
+          className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white text-2xl z-10 hover:scale-110 transition-transform duration-300 ease-out bg-primary/80 rounded-full p-2"
+          aria-label="Siguiente"
+        >
+          <IoIosArrowForward />
+        </button>
+      </>
 
       <div
         ref={containerRef}

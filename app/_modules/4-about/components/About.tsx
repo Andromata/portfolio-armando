@@ -19,8 +19,8 @@ const About = () => {
           scrollTrigger: {
             trigger: "#about-container",
             scrub: 1.5,
-            start: "top 50%",
-            end: "bottom 50%",
+            start: "top 80%",
+            end: "top 20%",
           },
         });
       },
@@ -44,7 +44,7 @@ const About = () => {
   return (
     <section
       id="about-container"
-      className="flex justify-center items-center bg-background h-[80dvh]"
+      className="flex justify-center items-center bg-background h-auto"
     >
       <div id="about-section" className="relative w-full">
         <div className="flex flex-col gap-4 justify-center items-center text-black p-[1rem] md:p-[2rem] md:w-1/2 md:mx-auto">

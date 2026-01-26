@@ -30,6 +30,13 @@ const AnimatedText = ({
     const element = textRef.current;
     if (!element || !containerId) return;
 
+    // Verificar que el elemento del containerId existe antes de crear ScrollTrigger
+    const triggerElement = document.querySelector(containerId);
+    if (!triggerElement) {
+      console.warn(`Element not found: ${containerId}`);
+      return;
+    }
+
     // Limpiar ScrollTrigger previo si existe
     if (scrollTriggerRef.current) {
       scrollTriggerRef.current.kill();
