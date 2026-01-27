@@ -51,8 +51,10 @@ export default function Page() {
         id="main"
         className="min-h-screen w-full overflow-x-hidden bg-background"
       >
-        <Hero />
-        <Intro />
+        <div className="bg-secondary">
+          <Hero />
+          <Intro />
+        </div>
         <Profile />
         <About />
         <Stack />
