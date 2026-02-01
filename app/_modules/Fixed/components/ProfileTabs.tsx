@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { Kode_Mono } from "next/font/google";
 import styles from "./ProfileTabs.module.css";
-import Link from "next/link";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import gsap from "gsap";
 
@@ -26,20 +26,29 @@ const ProfileTabs = ({
   closeMenu,
 }: ProfileTabsProps) => {
   const [activeTab, setActiveTab] = useState<"navigation" | "information">(
-    "information"
+    "navigation"
   );
 
   const tMenu = useTranslations("menu");
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleScrollTo = (sectionId: string, offsetY: number = 0) => {
-    closeMenu(); // Cerrar el menú primero
-    setTimeout(() => {
-      gsap.to(window, {
-        duration: 1.5,
-        scrollTo: { y: `#${sectionId}`, offsetY: offsetY },
-        ease: "power2.inOut",
-      });
-    }, 300); // Pequeño delay para que el menú se cierre primero
+    closeMenu();
+
+    // Si estamos en la página CV, navegamos a home con hash (la página principal hará el scroll)
+    if (pathname.includes("/cv")) {
+      router.push(`/#${sectionId}`);
+    } else {
+      // Si ya estamos en home, hacemos scroll directamente
+      setTimeout(() => {
+        gsap.to(window, {
+          duration: 1.5,
+          scrollTo: { y: `#${sectionId}`, offsetY },
+          ease: "power2.inOut",
+        });
+      }, 300);
+    }
   };
 
   return (
@@ -105,7 +114,7 @@ const ProfileTabs = ({
               <li className="overflow-hidden">
                 <button
                   onClick={() => handleScrollTo("home-container")}
-                  className="hover:text-lime-600 transition-colors inline-block text-left"
+                  className="hover:text-highlights transition-colors inline-block text-left"
                 >
                   {tMenu("sections.home")}
                 </button>
@@ -113,7 +122,7 @@ const ProfileTabs = ({
               <li className="overflow-hidden">
                 <button
                   onClick={() => handleScrollTo("profile-container", 500)}
-                  className="hover:text-lime-600 transition-colors inline-block text-left"
+                  className="hover:text-highlights transition-colors inline-block text-left"
                 >
                   {tMenu("sections.profile")}
                 </button>
@@ -121,7 +130,7 @@ const ProfileTabs = ({
               <li className="overflow-hidden">
                 <button
                   onClick={() => handleScrollTo("about-container")}
-                  className="hover:text-lime-600 transition-colors inline-block text-left"
+                  className="hover:text-highlights transition-colors inline-block text-left"
                 >
                   {tMenu("sections.about")}
                 </button>
@@ -129,7 +138,7 @@ const ProfileTabs = ({
               <li className="overflow-hidden">
                 <button
                   onClick={() => handleScrollTo("goals-container")}
-                  className="hover:text-lime-600 transition-colors inline-block text-left"
+                  className="hover:text-highlights transition-colors inline-block text-left"
                 >
                   {tMenu("sections.experience")}
                 </button>
@@ -138,7 +147,7 @@ const ProfileTabs = ({
                 <Link
                   href="/cv"
                   onClick={closeMenu}
-                  className="hover:text-lime-600 transition-colors inline-block"
+                  className="hover:text-highlights transition-colors inline-block"
                 >
                   {tMenu("sections.cv")}
                 </Link>

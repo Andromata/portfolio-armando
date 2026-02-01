@@ -2,9 +2,11 @@
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
+import { useTranslations } from "next-intl";
 import { useResponsiveAnimationPosition } from "../hooks/useResponsiveText";
 
 const Intro = () => {
+  const t = useTranslations("intro");
   const { animationOne, animationTwo } = useResponsiveAnimationPosition();
 
   useGSAP(() => {
@@ -87,8 +89,8 @@ const Intro = () => {
       serviceHeader
        `}
       >
-        <span className="text-league-h1 leading-[0.8]" data-original="I AM">
-          I AM
+        <span className="text-league-h1 leading-[0.8]" data-original={t("text")}>
+          {t("text")}
         </span>
       </div>
     );

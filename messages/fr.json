@@ -134,5 +134,39 @@
       "leadership": "Leadership & Collaboration",
       "languages": "Langues"
     }
+  },
+  "intro": {
+    "text": "JE SUIS"
+  },
+  "goals": {
+    "title": "Quelques-unes de mes réalisations",
+    "intro": "Un parcours à travers le design et le développement, alliant créativité et expertise technique pour offrir des expériences numériques percutantes.",
+    "credentials": {
+      "graphicDesign": {
+        "title": "Design graphique et branding",
+        "number": "+8 ans",
+        "description": "Création de logos, identités visuelles et branding avec Photoshop et Illustrator."
+      },
+      "webDevelopment": {
+        "title": "Développement Web",
+        "number": "+5 ans",
+        "description": "Création d'expériences numériques interactives et efficaces."
+      },
+      "teamLeadership": {
+        "title": "Leadership d'Équipe",
+        "number": "8 personnes",
+        "description": "Coordination et gestion d'équipes frontend, organisation de projets et dynamiques d'équipe."
+      },
+      "designProjects": {
+        "title": "Projets de Design",
+        "number": "+10 projets",
+        "description": "Branding, UI et développement web pour des clients diversifiés."
+      },
+      "techExperience": {
+        "title": "Expérience dans l'Industrie Tech",
+        "number": "5+ entreprises",
+        "description": "Des rôles frontend au leadership technique dans des entreprises comme Mercadolibre, Coca-Cola, Pluriza, Dux et plus."
+      }
+    }
   }
 }

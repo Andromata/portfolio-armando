@@ -162,7 +162,7 @@ const Stack = () => {
     <section
       id="techstack-section"
       ref={sectionRef}
-      className="relative flex flex-col justify-center items-center bg-secondary  md:rounded-tl-[300px] md:rounded-tr-[300px]  px-4 py-[5rem] overflow-hidden gap-8"
+      className="relative flex flex-col justify-center items-center bg-secondary sm:rounded-tl-[100px] sm:rounded-tr-[100px] md:rounded-tl-[300px] md:rounded-tr-[300px]  px-4 py-[5rem] overflow-hidden gap-8"
     >
       <AnimatedOverlay
         containerRef={sectionRef}

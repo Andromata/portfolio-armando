@@ -3,54 +3,27 @@ import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useTranslations } from "next-intl";
+import { FaChevronDown } from "react-icons/fa";
 
 interface CredentialItem {
   id: number;
-  number: string;
-  title: string;
-  description: string;
+  key: string;
 }
 
-const CREDENTIALS: CredentialItem[] = [
-  {
-    id: 1,
-    title: "Graphic design & branding",
-    number: "+8 years",
-    description:
-      "Creating logos, visual identities, and branding using Photoshop and Illustrator.",
-  },
-  {
-    id: 2,
-    number: "+5 years",
-    title: "Web Development",
-    description: "Building interactive and efficient digital experiences.",
-  },
-  {
-    id: 3,
-    number: "8 people",
-    title: "Team Leadership",
-    description:
-      "Coordinating and managing front-end teams, project organization, and team dynamics.",
-  },
-  {
-    id: 4,
-    number: "+10 projects",
-    title: "Design Projects",
-    description: "Branding, UI, and web development for diverse clients.",
-  },
-  {
-    id: 5,
-    number: "5+ companies",
-    title: "Tech Industry Experience",
-    description:
-      "From front-end roles to technical leadership at companies like Mercadolibre, Coca-Cola, Pluriza, Dux, and more.",
-  },
+const CREDENTIAL_KEYS: CredentialItem[] = [
+  { id: 1, key: "graphicDesign" },
+  { id: 2, key: "webDevelopment" },
+  { id: 3, key: "teamLeadership" },
+  { id: 4, key: "designProjects" },
+  { id: 5, key: "techExperience" },
 ];
 
 const Goals = () => {
+  const t = useTranslations("goals");
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const [activeCard, setActiveCard] = useState<number | null>(null);
+  const [activeCard, setActiveCard] = useState<number | null>(0);
 
   // Función para alternar el estado de la card
   const handleCardClick = (index: number) => {
@@ -193,13 +166,18 @@ const Goals = () => {
   return (
     <section
       id="goals-container"
-      className="flex flex-col justify-center items-center bg-secondary px-4 py-[5rem] relative gap-[10rem]"
+      className="flex flex-col justify-center items-center bg-secondary px-4 py-[5rem] relative gap-16"
     >
-      <span className="font-space text-4xl text-background w-[50%] text-center">
-        Some of my goals
-      </span>
-      <div className="flex flex-col gap-[3rem] min-h-[100dvh]" id="credentials-container">
-        {CREDENTIALS.map((item, index) => {
+      <div className="flex flex-col gap-4 w-full max-w-4xl">
+        <span className="font-league text-5xl text-background w-full text-left">
+          {t("title")}
+        </span>
+        <p className="font-space text-space-p text-background/80 max-w-2xl text-left">
+          {t("intro")}
+        </p>
+      </div>
+      <div className="flex flex-col gap-[3rem] min-h-[100dvh] w-full max-w-4xl" id="credentials-container">
+        {CREDENTIAL_KEYS.map((item, index) => {
           return (
             <div
               key={item.id}
@@ -211,24 +189,35 @@ const Goals = () => {
               id={`credentials-card-${item.id}`}
             >
               <div className="absolute inset-0 bg-gradient-to-l from-secondary to-primary opacity-0 background"></div>
+              
+              {/* Icono indicador en la esquina superior derecha */}
+              <div className="absolute top-4 right-5 z-10">
+                <FaChevronDown 
+                  className={`text-background transition-transform duration-300 ${
+                    activeCard === index ? "rotate-180" : ""
+                  }`}
+                  size={20}
+                />
+              </div>
+
               <div className="relative flex flex-col gap-4">
                 {/* Título - Space Grotesk */}
                 <h3 className="font-space text-space-h3 text-background">
-                  {item.title}
+                  {t(`credentials.${item.key}.title`)}
                 </h3>
 
-                {/* Valor - League Spartan, black 900, tracking -12% */}
+                {/* Valor - League Spartan, black 900, tracking ajustado */}
                 <span
                   className="font-league text-league-h2 font-black text-highlights number"
-                  style={{ letterSpacing: "-0.12em" }}
+                  style={{ letterSpacing: "-0.06em" }}
                 >
-                  {item.number}
+                  {t(`credentials.${item.key}.number`)}
                 </span>
 
                 {/* Descripción - Space Grotesk regular 18px (space-p) */}
                 <div className="max-h-0 opacity-0 overflow-hidden description">
                   <p className="font-space text-space-p text-neutral">
-                    {item.description}
+                    {t(`credentials.${item.key}.description`)}
                   </p>
                 </div>
               </div>
