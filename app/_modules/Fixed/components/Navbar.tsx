@@ -7,6 +7,7 @@ import AnimatedNavButton from "./AnimatedNavButton";
 import { Link } from "@/i18n/navigation";
 import { navSections } from "../navigation";
 import { useSectionNavigation } from "./useSectionNavigation";
+import { useNavSurface } from "./useNavSurface";
 import { site } from "@/lib/site";
 
 const HomeLogo = () => {
@@ -27,21 +28,38 @@ const Navbar = () => {
   const sectionLink = useSectionNavigation();
   const mainSections = navSections.filter((s) => s.id !== "contact");
   const contact = sectionLink("contact");
+  const surface = useNavSurface();
 
   return (
     <header className="print:hidden">
+      {/* Backing for sections that mark themselves with [data-nav-surface]:
+          headings scrolling under the bar stay readable. Absent elsewhere. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-x-0 top-0 z-[190] h-[68px] backdrop-blur-sm transition-[opacity,background-color] duration-300 ${
+          surface === "dark" ? "bg-secondary/90" : "bg-background/90"
+        } ${surface ? "opacity-100" : "opacity-0"}`}
+      />
+
+      {/* Logo: its own fixed layer so mix-blend-difference blends with the page
+          behind it (inside the bars it would only blend with the bar itself).
+          White + difference = dark on light backgrounds, light on dark ones. */}
+      <div className="fixed z-[200] top-0 left-0 p-5 text-white mix-blend-difference">
+        <div className="flex items-center h-12 lg:h-11">
+          <HomeLogo />
+        </div>
+      </div>
+
       {/* Mobile */}
-      <div className="fixed z-[200] top-0 right-0 w-full p-5 flex justify-between items-center lg:hidden">
-        <HomeLogo />
+      <div className="fixed z-[200] top-0 right-0 p-5 flex items-center lg:hidden">
         <MenuButton />
       </div>
 
       {/* Desktop */}
       <nav
         aria-label={tNav("primary")}
-        className="fixed z-[200] top-0 right-0 w-full p-5 hidden lg:flex justify-between items-center"
+        className="fixed z-[200] top-0 right-0 p-5 hidden lg:flex items-center"
       >
-        <HomeLogo />
         <div className="relative flex items-center gap-6 px-6">
           {/* Pill de fondo */}
           <div

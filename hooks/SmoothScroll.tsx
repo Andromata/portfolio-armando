@@ -24,6 +24,8 @@ export default function SmoothScroll({
             syncTouch: true,
             syncTouchLerp: 0.15,
             touchMultiplier: 1,
+            // Sliders keep their native drag: Lenis never turns it into page scroll.
+            prevent: (node: HTMLElement) => node instanceof HTMLInputElement && node.type === "range",
           },
     [reducedMotion]
   );

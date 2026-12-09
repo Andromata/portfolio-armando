@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 import { featuredWork, previousWork } from "@/lib/content/work";
 import FeaturedWork from "./FeaturedWork";
+import FeaturedPreview from "./FeaturedPreview";
+import { projectCompositions } from "../projects";
 
 /** Selected Work: featured case studies as editorial bands, earlier work as a compact index. */
 export default function WorkSection() {
@@ -9,8 +11,10 @@ export default function WorkSection() {
   const previous = previousWork();
 
   return (
-    <section id="work" aria-labelledby="work-title" className="bg-background text-secondary">
+    <section id="work" aria-labelledby="work-title" data-nav-surface="light" className="bg-background text-secondary">
       <header className="mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16 pt-24 md:pt-32 pb-4 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+        {/* Red rule: picks up the CRAFT mark that resolves just above this header. */}
+        <span aria-hidden="true" className="md:col-span-12 block h-1 w-16 bg-primary" />
         <h2
           id="work-title"
           className="md:col-span-8 font-league font-black uppercase leading-[0.85] tracking-[-0.05em] text-[clamp(3rem,10vw,8rem)]"
@@ -22,9 +26,13 @@ export default function WorkSection() {
         </p>
       </header>
 
-      {featured.map((entry, index) => (
-        <FeaturedWork key={entry.slug} entry={entry} index={index} />
-      ))}
+      {featured.map((entry, index) =>
+        projectCompositions[entry.slug]?.PreviewGraphic ? (
+          <FeaturedPreview key={entry.slug} entry={entry} index={index} />
+        ) : (
+          <FeaturedWork key={entry.slug} entry={entry} index={index} />
+        )
+      )}
 
       {previous.length > 0 && <PreviousWork slugs={previous.map((p) => p.slug)} />}
     </section>

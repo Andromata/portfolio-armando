@@ -1,18 +1,31 @@
 {
   "hero": {
-    "one": {
-      "description": "Creating interactive web experiences with motion-driven interfaces."
+    "form": {
+      "description": "Creating interactive web experiences with motion-driven interfaces.",
+      "artworkLabel": "TRANSFORM, the lettering revealed through a shape that morphs from skull to alien to robot"
     },
-    "two": {
-      "title": "Building Web Apps That",
-      "highlight": "VIBE",
+    "motion": {
+      "title": "Interfaces in",
       "description": "Design Engineer — bridging visual design, frontend engineering and product."
     },
-    "three": {
-      "title": "BUILD. LEAD. SCALE.",
+    "system": {
+      "tiers": [
+        "BUILD.",
+        "LEAD.",
+        "SCALE."
+      ],
+      "tiersLabel": "Focus areas",
       "description": "Leading frontend teams to impact at scale."
     },
-    "contactButton": "Contact me"
+    "cta": "Explore my work",
+    "contactButton": "Contact me",
+    "carousel": {
+      "region": "Hero scenes",
+      "prev": "Previous scene",
+      "next": "Next scene",
+      "index": "Scenes",
+      "announce": "Scene {position} of {total}: {label}"
+    }
   },
   "menu": {
     "contactButton": "Message me on WhatsApp",
@@ -84,9 +97,6 @@
       "bullet-5": "Third Year of Chemical Engineering — National Technological University"
     }
   },
-  "intro": {
-    "text": "I AM"
-  },
   "metadata": {
     "title": "Ángel Zárate — Design Engineer",
     "description": "Design Engineer based in Buenos Aires, working where visual design, frontend architecture and product meet. Background in graphic design, senior frontend engineering and technical leadership.",
@@ -125,7 +135,15 @@
       "readCaseStudy": "Read the case study",
       "caseStudy": "Case study",
       "backToWork": "Back to Selected Work",
-      "nextCase": "Next case study"
+      "nextCase": "Next case study",
+      "project": "Project",
+      "exploreCaseStudy": "Explore case study",
+      "details": "Implementation details",
+      "chaptersNav": "Chapters",
+      "contributions": "Explore the contributions",
+      "challenge": "Challenge",
+      "contribution": "Contribution",
+      "showcase": "Product showcase"
     },
     "projects": {
       "multitravel": {
@@ -133,7 +151,7 @@
         "headline": "Modernizing travel technology through design, engineering and AI.",
         "summary": "Connecting design systems, scalable frontend architecture, agentic workflows and analytics infrastructure to evolve a digital travel platform.",
         "role": "Senior Frontend Engineer",
-        "period": "2026 — Present",
+        "period": "July 2026 — Present",
         "industry": "Travel Tech & E-commerce",
         "type": "Professional work",
         "discipline": "Design Engineering",
@@ -154,7 +172,10 @@
               "Built reusable AI agent skills that translate design decisions into Tailwind CSS design tokens and internal shadcn/ui-based components.",
               "Set a component-driven approach: a design change updates shared visual foundations instead of isolated implementations.",
               "Built and improved responsive travel booking interfaces and interaction patterns."
-            ]
+            ],
+            "short": "Design to Code",
+            "challenge": "Design decisions got lost between mockups and code.",
+            "contribution": "I built AI-assisted workflows that translate design decisions into shared Tailwind tokens and reusable shadcn/ui components, bridging the gap between designers and engineers."
           },
           "two": {
             "title": "Engineering for Humans and Agents",
@@ -165,7 +186,10 @@
               "Integrated Claude Code into daily development, with project-specific skills that encode architecture, conventions and design system guidelines.",
               "Applied AI-assisted development to implementation, refactoring and engineering automation.",
               "Automated GitFlow processes and shared workflows to reduce repetitive manual steps across the team."
-            ]
+            ],
+            "short": "Humans & Agents",
+            "challenge": "Developers and AI coding agents needed to work to the same standards.",
+            "contribution": "I integrated Claude Code with project skills that encode architecture, conventions and design system guidelines, and automated GitFlow steps for the team."
           },
           "three": {
             "title": "Building a Measurable Product",
@@ -176,7 +200,253 @@
               "Developed strategies to monitor real-user performance and Core Web Vitals.",
               "Implemented tracking architecture across frontend and backend with Google Tag Manager, server-side GTM, GA4, Google Ads and Meta.",
               "Defined event architecture, conversion tracking and measurement strategies to evaluate new features and interactions."
-            ]
+            ],
+            "short": "Measurable Product",
+            "challenge": "New features needed evidence, not guesses.",
+            "contribution": "I implemented tracking across frontend and backend with Google Tag Manager, server-side GTM, GA4, Google Ads and Meta, alongside performance and technical SEO work."
+          }
+        },
+        "disciplines": [
+          "Design Engineering",
+          "Agentic Workflows",
+          "Analytics Engineering"
+        ],
+        "previewCaption": "Travel technology / 2026",
+        "previewGraphic": "A plane flies a dashed route around the number 01.",
+        "tagline": "Design. Engineering. AI.",
+        "headerGraphic": "A plane flies a dashed route through the number 01.",
+        "demos": {
+          "designToCode": {
+            "eyebrow": "Design-to-code · conceptual demo",
+            "title": "One change. An entire system.",
+            "lead": "An independent reconstruction of the engineering concept. It is not Multitravel's design system, and no AI agent runs here.",
+            "stepsLabel": "Workflow",
+            "steps": [
+              {
+                "title": "Design intent",
+                "text": "A designer describes a change in plain language."
+              },
+              {
+                "title": "Agent skill",
+                "text": "A reusable skill maps that intent to the token that should change."
+              },
+              {
+                "title": "Design tokens",
+                "text": "The token is updated once, in one shared place."
+              },
+              {
+                "title": "Component library",
+                "text": "Every component that uses the token picks it up."
+              },
+              {
+                "title": "Production UI",
+                "text": "The interface changes consistently, with nothing edited by hand."
+              }
+            ],
+            "intentLabel": "Choose a design intent",
+            "intents": [
+              {
+                "label": "Rounder interactive components",
+                "brief": "Increase the border radius of interactive components.",
+                "maps": "Interactive shape → radius token"
+              },
+              {
+                "label": "Warmer primary action",
+                "brief": "Use a warmer accent for primary actions.",
+                "maps": "Brand accent → accent token"
+              },
+              {
+                "label": "More breathing room",
+                "brief": "Give the search form more breathing room.",
+                "maps": "Layout rhythm → spacing token"
+              }
+            ],
+            "skillNote": "Conceptual: a fixed mapping shown for explanation, not generated by an AI.",
+            "mapsTo": "Maps to",
+            "consumers": "Components that use it",
+            "tokensLabel": "Tokens",
+            "accent": "Accent",
+            "radius": "Radius",
+            "spacing": "Spacing",
+            "values": "Live token values",
+            "reset": "Reset",
+            "next": "Next step",
+            "back": "Back",
+            "before": "Before",
+            "after": "After",
+            "swatches": [
+              "Red",
+              "Ink",
+              "Teal",
+              "Amber"
+            ],
+            "preview": {
+              "find": "Find your flight",
+              "from": "From",
+              "to": "To",
+              "fromValue": "Buenos Aires",
+              "toValue": "Madrid",
+              "search": "Search flights",
+              "flexible": "Flexible dates",
+              "economy": "Economy",
+              "premium": "Premium",
+              "business": "Business",
+              "result": "Direct · Morning departure",
+              "button": "Button",
+              "input": "Input",
+              "pill": "Pill",
+              "card": "Result card",
+              "cabin": "Cabin class"
+            },
+            "baseline": "Baseline",
+            "modified": "Modified",
+            "intentPrompt": "Select a use case"
+          },
+          "humansAgents": {
+            "eyebrow": "Humans & agents · conceptual map",
+            "title": "One architecture. Two kinds of builders.",
+            "hint": "Select a node to read what it does.",
+            "example": "Conceptual example",
+            "disclaimer": "Illustrative examples written for this portfolio. They are not Multitravel's internal documents or code.",
+            "listLabel": "Nodes",
+            "nodes": {
+              "human": {
+                "label": "Human developers",
+                "text": "Developers read and extend the same conventions the agent follows."
+              },
+              "claude": {
+                "label": "Claude Code",
+                "text": "Works inside the project, guided by the same written conventions and skills."
+              },
+              "conventions": {
+                "label": "Architecture conventions",
+                "text": "How the app is organized: where code lives, what may import what, how components compose."
+              },
+              "skills": {
+                "label": "Agent skills",
+                "text": "Reusable instructions that package conventions and know-how, so an agent applies them consistently."
+              },
+              "workflows": {
+                "label": "Development workflows",
+                "text": "Repeatable paths such as plan, implement, review and verify, shared by people and agents."
+              },
+              "gitflow": {
+                "label": "GitFlow automation",
+                "text": "Branching, pull request and release steps automated so nobody repeats them by hand."
+              },
+              "codebase": {
+                "label": "Application codebase",
+                "text": "One application, extended by two kinds of builders under one set of rules."
+              }
+            },
+            "foundation": "Shared foundation"
+          },
+          "analytics": {
+            "eyebrow": "Analytics engineering · illustrative flow",
+            "title": "From interaction to insight.",
+            "trigger": "Trigger an example event",
+            "routeLabel": "Route",
+            "payloadLabel": "Example payload (sanitized)",
+            "notice": "Illustrative architecture: nothing is sent anywhere. Real routes differ per event and destination.",
+            "nodes": {
+              "web": "Web App",
+              "backend": "Backend",
+              "events": "Event service",
+              "sgtm": "sGTM",
+              "ga4": "GA4",
+              "ads": "Google Ads",
+              "capi": "Meta Conversions API",
+              "internal": "Internal consumers"
+            },
+            "events": {
+              "search": {
+                "label": "Search flights",
+                "kind": "Client-side event",
+                "explain": "A user behaviour event. The web app sends it to the event service, which routes it through the server-side container to GA4."
+              },
+              "booking": {
+                "label": "Booking confirmed",
+                "kind": "Server-side event",
+                "explain": "A business fact confirmed by the backend. It travels through the server-side container to GA4 and Meta, and Google Ads imports the conversion from GA4."
+              },
+              "lead": {
+                "label": "Generate lead",
+                "kind": "Multi-platform event",
+                "explain": "A user interaction, such as the WhatsApp CTA. The same event is named differently for each platform."
+              }
+            },
+            "fundamentals": {
+              "title": "Measured, fast, findable",
+              "work": "Professional work",
+              "concept": "Conceptual exploration",
+              "items": [
+                {
+                  "title": "Web performance",
+                  "text": "Rendering strategies and application-level optimization."
+                },
+                {
+                  "title": "Core Web Vitals",
+                  "text": "Monitoring real-user performance: LCP for loading, INP for responsiveness, CLS for visual stability."
+                },
+                {
+                  "title": "Technical SEO",
+                  "text": "Crawlable, well-structured pages as a foundation."
+                },
+                {
+                  "title": "Product experimentation",
+                  "text": "Event architecture and measurement strategies to evaluate new features."
+                }
+              ],
+              "read": {
+                "title": "Readable by people, crawlers and answer engines",
+                "text": "One flight offer, read three ways. A thought experiment, not a claim about implemented work.",
+                "tabs": [
+                  "People",
+                  "Crawlers",
+                  "Answer engines"
+                ],
+                "people": "Direct · Morning departure",
+                "answers": [
+                  "Route: Buenos Aires → Madrid",
+                  "Type: direct",
+                  "Departure: morning"
+                ]
+              }
+            },
+            "principles": {
+              "title": "One source of truth for events",
+              "items": [
+                {
+                  "title": "Single entry point",
+                  "text": "The web app and the backend send events to the same service, with one contract."
+                },
+                {
+                  "title": "Validate and enrich",
+                  "text": "Schema checks, consent and context are applied once, before any destination."
+                },
+                {
+                  "title": "sGTM orchestrates",
+                  "text": "Tags in the server container decide which destinations receive each event, without redeploying the apps."
+                },
+                {
+                  "title": "Also used internally",
+                  "text": "The same stream feeds internal consumers, not only marketing tools."
+                }
+              ]
+            },
+            "columns": {
+              "sources": "Sources",
+              "processing": "Processing",
+              "routing": "Routing",
+              "destinations": "Destinations"
+            },
+            "conversionImport": "Conversion import",
+            "mappingLabel": "Event name per destination",
+            "originLabel": "Origin",
+            "sub": {
+              "sgtm": "Server-side",
+              "capi": "Server"
+            }
           }
         }
       },
@@ -257,7 +527,23 @@
       "techniques": "Techniques",
       "source": "View source",
       "demo": "Interactive demo: {title}",
-      "reducedMotion": "Motion is reduced to match your system settings."
+      "reducedMotion": "Motion is reduced to match your system settings.",
+      "index": "Index",
+      "indexLabel": "Lab studies",
+      "study": "Study {number}",
+      "studies": "{count, plural, one {study} other {studies}}",
+      "select": "Select experiment",
+      "prev": "Prev",
+      "next": "Next",
+      "announce": "Study {current} of {total}: {title}",
+      "stage": "Study {number}: {title}",
+      "about": "About this experiment",
+      "live": "Live",
+      "moreControls": "More controls",
+      "lessControls": "Fewer controls",
+      "settings": "Settings",
+      "close": "Close",
+      "skip": "Skip Lab"
     },
     "experiments": {
       "kineticTypography": {
@@ -299,6 +585,88 @@
           "Seeded randomness"
         ],
         "progress": "Path progress"
+      },
+      "radialGeometry": {
+        "title": "The Geometry of Motion",
+        "category": "Radial Geometry / Parametric Motion",
+        "concept": "The hero's circular carousel, taken apart. Every element sits on a circle at an angle derived from its index, so layout and motion are the same equation. Change the inputs and GSAP interpolates between angular states.",
+        "instructions": "Use the sliders, the easing menu and the buttons. Every control works with the keyboard.",
+        "notes": [
+          "Positions come from pure functions in lib/geometry/radial.ts, the module the hero carousel uses. The experiment imports the math, not the carousel.",
+          "Angular separation is 2π/n. Changing n interpolates the spacing, so elements fan out or fold in instead of jumping.",
+          "GSAP tweens a single proxy (θ₀, R, spacing). Each update writes SVG attributes directly, so React does not re-render per frame.",
+          "In the hero, the same model rotates scenes around a center below the viewport, with every rotation measured relative to its container."
+        ],
+        "techniques": [
+          "lib/geometry/radial.ts",
+          "Trigonometry",
+          "GSAP interpolation",
+          "SVG"
+        ],
+        "controls": {
+          "radius": "Radius",
+          "count": "Elements",
+          "rotation": "Rotation θ₀",
+          "duration": "Duration",
+          "easing": "Easing",
+          "guides": "Geometry guides",
+          "play": "Play",
+          "pause": "Pause",
+          "reset": "Reset",
+          "model": "Model",
+          "live": "Element 0, live",
+          "legend": "Geometry controls",
+          "figure": "Circle with {n} elements, radius {r}, rotated {deg} degrees"
+        }
+      },
+      "svgMorphing": {
+        "title": "The Anatomy of Transformation",
+        "subtitle": "From vector illustration to algorithmic motion.",
+        "category": "SVG Morphing / Creative Coding",
+        "concept": "The TRANSFORM artwork from the hero, taken apart. A hand-drawn skull, alien and robot share one coordinate space; GSAP interpolates between them, and the moving shape becomes the window through which the red lettering appears.",
+        "instructions": "Choose a view, pick a source and a target shape, then scrub the progress or press Play. Every control works with the keyboard.",
+        "notes": [
+          "Illustrator preparation: pending. The exact preparation and export process will be documented by Ángel.",
+          "Shared coordinates: every shape and the lettering live in one viewBox (0 0 158.94 77.59), so their positions are registered against each other. The Layers view shows them superimposed.",
+          "Alignment is not correspondence. A shared space keeps the shapes in place, but MorphSVG still decides which points travel where: it converts paths to cubic Béziers, adds points when counts differ, matches subpaths (map) and picks a start point per subpath (shapeIndex).",
+          "Animated clipping: the morphing path lives inside a clipPath. The red lettering is drawn over the dark lettering and only shows through the current shape.",
+          "Lifecycle: one paused tween is scrubbed or played. It is rebuilt when the shapes change, paused off-screen, and the original path data is restored on reset and unmount.",
+          "Instances: every artwork gets its own clipPath id, so the hero and this experiment can be on the page at the same time."
+        ],
+        "techniques": [
+          "MorphSVGPlugin",
+          "SVG clipPath",
+          "Shared viewBox",
+          "GSAP"
+        ],
+        "controls": {
+          "mode": "View",
+          "modes": {
+            "composite": "Composite",
+            "vector": "Vector",
+            "layers": "Layers"
+          },
+          "figure": {
+            "composite": "TRANSFORM lettering revealed through the morphing shape",
+            "vector": "The morphing shape alone, on the shared coordinate grid",
+            "layers": "Skull, alien and robot superimposed in their shared coordinate space"
+          },
+          "source": "Source",
+          "target": "Target",
+          "shapes": {
+            "skull": "Skull",
+            "alien": "Alien",
+            "robot": "Robot"
+          },
+          "progress": "Interpolation",
+          "duration": "Duration",
+          "easing": "Easing",
+          "guides": "Geometry guides",
+          "play": "Play",
+          "pause": "Pause",
+          "reset": "Reset",
+          "legend": "Morph controls"
+        }
       }
     }
   },

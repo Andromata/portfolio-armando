@@ -6,6 +6,8 @@ import {
   type WorkEntry,
 } from "@/lib/content/work";
 import { CaseMediaGrid } from "./CaseMedia";
+import CaseStudyVisual from "./CaseStudyVisual";
+import { projectCompositions } from "../projects";
 
 const surfaces = {
   light: { accent: "text-primary", headerBand: "bg-secondary text-neutral", headerAccent: "text-primary" },
@@ -16,6 +18,12 @@ const container = "mx-auto max-w-[1440px] px-5 md:px-10 lg:px-16";
 
 /** Server-rendered case study. Copy from messages, media only when published. */
 export default function CaseStudy({ entry }: { entry: WorkEntry }) {
+  // Projects with their own composition use the visual narrative; the rest keep the editorial layout.
+  if (projectCompositions[entry.slug]?.HeaderGraphic) return <CaseStudyVisual entry={entry} />;
+  return <CaseStudyClassic entry={entry} />;
+}
+
+function CaseStudyClassic({ entry }: { entry: WorkEntry }) {
   const t = useTranslations(`work.projects.${entry.slug}`);
   const tLabels = useTranslations("work.labels");
   const s = surfaces[entry.surface];

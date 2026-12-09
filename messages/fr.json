@@ -1,18 +1,31 @@
 {
   "hero": {
-    "two": {
-      "title": "Créer Des Apps Web Qui",
-      "highlight": "VIBRENT",
+    "form": {
+      "description": "Créer des expériences web interactives avec des interfaces animées.",
+      "artworkLabel": "TRANSFORM, le lettrage révélé par une forme qui passe du crâne à l’alien puis au robot"
+    },
+    "motion": {
+      "title": "Des interfaces en",
       "description": "Design Engineer — entre design visuel, ingénierie frontend et produit."
     },
-    "one": {
-      "description": "Créer des expériences web interactives avec des interfaces animées."
-    },
-    "three": {
-      "title": "CONSTRUIRE. DIRIGER. ÉVOLUER.",
+    "system": {
+      "tiers": [
+        "CONSTRUIRE.",
+        "DIRIGER.",
+        "ÉVOLUER."
+      ],
+      "tiersLabel": "Domaines clés",
       "description": "Diriger des équipes frontend pour un impact à grande échelle."
     },
-    "contactButton": "Contactez-moi"
+    "cta": "Découvrir mon travail",
+    "contactButton": "Contactez-moi",
+    "carousel": {
+      "region": "Scènes d’accueil",
+      "prev": "Scène précédente",
+      "next": "Scène suivante",
+      "index": "Scènes",
+      "announce": "Scène {position} sur {total} : {label}"
+    }
   },
   "menu": {
     "contactButton": "Écrivez-moi sur WhatsApp",
@@ -84,9 +97,6 @@
       "bullet-5": "Troisième année de Génie Chimique — Université Technologique Nationale"
     }
   },
-  "intro": {
-    "text": "JE SUIS"
-  },
   "metadata": {
     "title": "Ángel Zárate — Design Engineer",
     "description": "Design Engineer à Buenos Aires, au croisement du design visuel, de l'architecture frontend et du produit. Parcours en design graphique, ingénierie frontend senior et leadership technique.",
@@ -125,7 +135,15 @@
       "readCaseStudy": "Lire l'étude de cas",
       "caseStudy": "Étude de cas",
       "backToWork": "Retour aux projets sélectionnés",
-      "nextCase": "Étude de cas suivante"
+      "nextCase": "Étude de cas suivante",
+      "project": "Projet",
+      "exploreCaseStudy": "Explorer l’étude de cas",
+      "details": "Détails d’implémentation",
+      "chaptersNav": "Chapitres",
+      "contributions": "Explorer les contributions",
+      "challenge": "Défi",
+      "contribution": "Contribution",
+      "showcase": "Vitrine du produit"
     },
     "projects": {
       "multitravel": {
@@ -133,7 +151,7 @@
         "headline": "Moderniser la technologie du voyage par le design, l'ingénierie et l'IA.",
         "summary": "Relier design systems, architecture frontend évolutive, workflows agentiques et infrastructure analytique pour faire évoluer une plateforme de voyage numérique.",
         "role": "Senior Frontend Engineer",
-        "period": "2026 — aujourd'hui",
+        "period": "Juillet 2026 — aujourd'hui",
         "industry": "Travel Tech et e-commerce",
         "type": "Travail professionnel",
         "discipline": "Design Engineering",
@@ -154,7 +172,10 @@
               "Création de skills d'agents IA réutilisables qui traduisent les décisions de design en design tokens Tailwind CSS et en composants internes basés sur shadcn/ui.",
               "Mise en place d'une approche par composants : un changement de design met à jour les fondations visuelles partagées plutôt que des implémentations isolées.",
               "Création et amélioration d'interfaces responsive de réservation de voyages et de patterns d'interaction."
-            ]
+            ],
+            "short": "Du design au code",
+            "challenge": "Les décisions de design se perdaient entre les maquettes et le code.",
+            "contribution": "J’ai construit des workflows assistés par IA qui traduisent les décisions de design en tokens Tailwind partagés et en composants shadcn/ui réutilisables, pour rapprocher designers et ingénieurs."
           },
           "two": {
             "title": "Une ingénierie pour les humains et les agents",
@@ -165,7 +186,10 @@
               "Intégration de Claude Code au développement quotidien, avec des skills propres au projet qui encodent l'architecture, les conventions et les règles du design system.",
               "Développement assisté par l'IA appliqué à l'implémentation, au refactoring et à l'automatisation.",
               "Automatisation des processus GitFlow et de workflows partagés pour réduire les étapes manuelles répétitives dans l'équipe."
-            ]
+            ],
+            "short": "Humains et agents",
+            "challenge": "Développeurs et agents IA devaient suivre les mêmes standards.",
+            "contribution": "J’ai intégré Claude Code avec des skills de projet qui encodent l’architecture, les conventions et les règles du design system, et automatisé des étapes GitFlow pour l’équipe."
           },
           "three": {
             "title": "Construire un produit mesurable",
@@ -176,7 +200,253 @@
               "Stratégies de suivi de la performance réelle des utilisateurs et des Core Web Vitals.",
               "Mise en place de l'architecture de tracking frontend et backend avec Google Tag Manager, GTM côté serveur, GA4, Google Ads et Meta.",
               "Définition de l'architecture d'événements, du suivi des conversions et des stratégies de mesure pour évaluer les nouvelles fonctionnalités et interactions."
-            ]
+            ],
+            "short": "Produit mesurable",
+            "challenge": "Les nouvelles fonctionnalités demandaient des preuves, pas des intuitions.",
+            "contribution": "J’ai mis en place le tracking front et back avec Google Tag Manager, GTM server-side, GA4, Google Ads et Meta, ainsi que des travaux de performance et de SEO technique."
+          }
+        },
+        "disciplines": [
+          "Design Engineering",
+          "Workflows agentiques",
+          "Analytics Engineering"
+        ],
+        "previewCaption": "Technologie du voyage / 2026",
+        "previewGraphic": "Un avion suit une route en pointillés autour du nombre 01.",
+        "tagline": "Design. Engineering. AI.",
+        "headerGraphic": "Un avion suit une route en pointillés à travers le nombre 01.",
+        "demos": {
+          "designToCode": {
+            "eyebrow": "Design-to-code · démo conceptuelle",
+            "title": "Un changement. Tout un système.",
+            "lead": "Reconstruction indépendante du concept d’ingénierie. Ce n’est pas le design system de Multitravel, et aucun agent IA ne s’exécute ici.",
+            "stepsLabel": "Workflow",
+            "steps": [
+              {
+                "title": "Intention de design",
+                "text": "Un designer décrit un changement en langage naturel."
+              },
+              {
+                "title": "Skill d’agent",
+                "text": "Une skill réutilisable associe cette intention au token à modifier."
+              },
+              {
+                "title": "Design tokens",
+                "text": "Le token est modifié une seule fois, à un seul endroit partagé."
+              },
+              {
+                "title": "Bibliothèque de composants",
+                "text": "Chaque composant qui utilise le token le reçoit."
+              },
+              {
+                "title": "UI en production",
+                "text": "L’interface change de façon cohérente, sans rien modifier à la main."
+              }
+            ],
+            "intentLabel": "Choisissez une intention de design",
+            "intents": [
+              {
+                "label": "Composants interactifs plus arrondis",
+                "brief": "Augmenter le rayon de bordure des composants interactifs.",
+                "maps": "Forme interactive → token de rayon"
+              },
+              {
+                "label": "Action principale plus chaude",
+                "brief": "Utiliser un accent plus chaud pour les actions principales.",
+                "maps": "Accent de marque → token d’accent"
+              },
+              {
+                "label": "Plus d’air",
+                "brief": "Donner plus d’air au formulaire de recherche.",
+                "maps": "Rythme de mise en page → token d’espacement"
+              }
+            ],
+            "skillNote": "Conceptuel : une correspondance fixe pour expliquer, non générée par une IA.",
+            "mapsTo": "Correspond à",
+            "consumers": "Composants qui l’utilisent",
+            "tokensLabel": "Tokens",
+            "accent": "Accent",
+            "radius": "Rayon",
+            "spacing": "Espacement",
+            "values": "Valeurs des tokens en direct",
+            "reset": "Réinitialiser",
+            "next": "Étape suivante",
+            "back": "Retour",
+            "before": "Avant",
+            "after": "Après",
+            "swatches": [
+              "Rouge",
+              "Encre",
+              "Turquoise",
+              "Ambre"
+            ],
+            "preview": {
+              "find": "Trouvez votre vol",
+              "from": "Départ",
+              "to": "Arrivée",
+              "fromValue": "Buenos Aires",
+              "toValue": "Madrid",
+              "search": "Rechercher des vols",
+              "flexible": "Dates flexibles",
+              "economy": "Économique",
+              "premium": "Premium",
+              "business": "Affaires",
+              "result": "Direct · Départ le matin",
+              "button": "Bouton",
+              "input": "Champ",
+              "pill": "Pill",
+              "card": "Carte de résultat",
+              "cabin": "Classe de cabine"
+            },
+            "baseline": "Référence",
+            "modified": "Modifié",
+            "intentPrompt": "Choisissez un cas d'usage"
+          },
+          "humansAgents": {
+            "eyebrow": "Humains et agents · carte conceptuelle",
+            "title": "Une architecture. Deux types de bâtisseurs.",
+            "hint": "Sélectionnez un nœud pour voir son rôle.",
+            "example": "Exemple conceptuel",
+            "disclaimer": "Exemples illustratifs écrits pour ce portfolio. Ce ne sont pas des documents ni du code internes de Multitravel.",
+            "listLabel": "Nœuds",
+            "nodes": {
+              "human": {
+                "label": "Développeurs",
+                "text": "Ils lisent et étendent les mêmes conventions que l’agent."
+              },
+              "claude": {
+                "label": "Claude Code",
+                "text": "Travaille dans le projet, guidé par les mêmes conventions et skills écrites."
+              },
+              "conventions": {
+                "label": "Conventions d’architecture",
+                "text": "Comment l’app est organisée : où vit le code, ce qui peut importer quoi, comment les composants se composent."
+              },
+              "skills": {
+                "label": "Skills d’agent",
+                "text": "Instructions réutilisables qui regroupent conventions et savoir-faire, pour qu’un agent les applique de façon cohérente."
+              },
+              "workflows": {
+                "label": "Workflows de développement",
+                "text": "Parcours répétables comme planifier, implémenter, relire et vérifier, partagés par humains et agents."
+              },
+              "gitflow": {
+                "label": "Automatisation GitFlow",
+                "text": "Étapes de branches, pull requests et releases automatisées pour ne plus les répéter à la main."
+              },
+              "codebase": {
+                "label": "Code de l’application",
+                "text": "Une application, étendue par deux types de bâtisseurs sous un même ensemble de règles."
+              }
+            },
+            "foundation": "Socle partagé"
+          },
+          "analytics": {
+            "eyebrow": "Analytics engineering · flux illustratif",
+            "title": "De l’interaction à l’insight.",
+            "trigger": "Déclencher un événement d’exemple",
+            "routeLabel": "Route",
+            "payloadLabel": "Payload d’exemple (assaini)",
+            "notice": "Architecture illustrative : rien n'est envoyé. Les routes réelles varient selon l'événement et la destination.",
+            "nodes": {
+              "web": "Web App",
+              "backend": "Backend",
+              "events": "Service d'événements",
+              "sgtm": "sGTM",
+              "ga4": "GA4",
+              "ads": "Google Ads",
+              "capi": "Meta Conversions API",
+              "internal": "Consommateurs internes"
+            },
+            "events": {
+              "search": {
+                "label": "Rechercher des vols",
+                "kind": "Événement client-side",
+                "explain": "Un événement de comportement utilisateur. L'app web l'envoie au service d'événements, qui le route via le conteneur server-side vers GA4."
+              },
+              "booking": {
+                "label": "Réservation confirmée",
+                "kind": "Événement server-side",
+                "explain": "Un fait métier confirmé par le backend. Il passe par le conteneur server-side vers GA4 et Meta, et Google Ads importe la conversion depuis GA4."
+              },
+              "lead": {
+                "label": "Générer un lead",
+                "kind": "Événement multi-plateforme",
+                "explain": "Une interaction utilisateur, comme le CTA WhatsApp. Le même événement porte un nom différent selon la plateforme."
+              }
+            },
+            "fundamentals": {
+              "title": "Mesuré, rapide, trouvable",
+              "work": "Travail professionnel",
+              "concept": "Exploration conceptuelle",
+              "items": [
+                {
+                  "title": "Performance web",
+                  "text": "Stratégies de rendu et optimisation au niveau de l’application."
+                },
+                {
+                  "title": "Core Web Vitals",
+                  "text": "Suivi de la performance réelle : LCP pour le chargement, INP pour la réactivité, CLS pour la stabilité visuelle."
+                },
+                {
+                  "title": "SEO technique",
+                  "text": "Des pages explorables et bien structurées comme fondation."
+                },
+                {
+                  "title": "Expérimentation produit",
+                  "text": "Architecture d’événements et stratégies de mesure pour évaluer de nouvelles fonctionnalités."
+                }
+              ],
+              "read": {
+                "title": "Lisible par les personnes, les crawlers et les moteurs de réponse",
+                "text": "Une offre de vol lue de trois façons. Une expérience de pensée, pas une affirmation sur du travail réalisé.",
+                "tabs": [
+                  "Personnes",
+                  "Crawlers",
+                  "Moteurs de réponse"
+                ],
+                "people": "Direct · Départ le matin",
+                "answers": [
+                  "Trajet : Buenos Aires → Madrid",
+                  "Type : direct",
+                  "Départ : matin"
+                ]
+              }
+            },
+            "principles": {
+              "title": "Une source unique pour les événements",
+              "items": [
+                {
+                  "title": "Un seul point d'entrée",
+                  "text": "L'app web et le backend envoient leurs événements au même service, avec un contrat unique."
+                },
+                {
+                  "title": "Valider et enrichir",
+                  "text": "Schéma, consentement et contexte sont appliqués une fois, avant toute destination."
+                },
+                {
+                  "title": "sGTM orchestre",
+                  "text": "Les tags du conteneur server-side décident quelles destinations reçoivent chaque événement, sans redéployer les apps."
+                },
+                {
+                  "title": "Aussi à usage interne",
+                  "text": "Le même flux alimente des consommateurs internes, pas seulement des outils marketing."
+                }
+              ]
+            },
+            "columns": {
+              "sources": "Sources",
+              "processing": "Traitement",
+              "routing": "Routage",
+              "destinations": "Destinations"
+            },
+            "conversionImport": "Import de conversions",
+            "mappingLabel": "Nom de l'événement par destination",
+            "originLabel": "Origine",
+            "sub": {
+              "sgtm": "Server-side",
+              "capi": "Serveur"
+            }
           }
         }
       },
@@ -257,7 +527,23 @@
       "techniques": "Techniques",
       "source": "Voir le code",
       "demo": "Démo interactive : {title}",
-      "reducedMotion": "Le mouvement est réduit selon les réglages de votre système."
+      "reducedMotion": "Le mouvement est réduit selon les réglages de votre système.",
+      "index": "Index",
+      "indexLabel": "Études du Lab",
+      "study": "Étude {number}",
+      "studies": "{count, plural, one {étude} other {études}}",
+      "select": "Choisir une expérience",
+      "prev": "Précédent",
+      "next": "Suivant",
+      "announce": "Étude {current} sur {total} : {title}",
+      "stage": "Étude {number} : {title}",
+      "about": "À propos de cette expérience",
+      "live": "En direct",
+      "moreControls": "Plus de réglages",
+      "lessControls": "Moins de réglages",
+      "settings": "Réglages",
+      "close": "Fermer",
+      "skip": "Passer le Lab"
     },
     "experiments": {
       "kineticTypography": {
@@ -299,6 +585,88 @@
           "Hasard à graine"
         ],
         "progress": "Progression du tracé"
+      },
+      "radialGeometry": {
+        "title": "La géométrie du mouvement",
+        "category": "Géométrie radiale / Mouvement paramétrique",
+        "concept": "Le carrousel circulaire de l’accueil, démonté. Chaque élément se place sur un cercle selon un angle tiré de son indice : la mise en page et le mouvement obéissent à la même équation. Modifiez les valeurs et GSAP interpole entre les états angulaires.",
+        "instructions": "Utilisez les curseurs, le menu d’easing et les boutons. Toutes les commandes fonctionnent au clavier.",
+        "notes": [
+          "Les positions viennent de fonctions pures dans lib/geometry/radial.ts, le module utilisé par le carrousel de l’accueil. L’expérience importe les calculs, pas le carrousel.",
+          "L’écart angulaire vaut 2π/n. Quand n change, l’écart est interpolé : les éléments s’ouvrent ou se replient au lieu de sauter.",
+          "GSAP anime un seul objet proxy (θ₀, R, écart). Chaque mise à jour écrit directement les attributs SVG, sans nouveau rendu React à chaque image.",
+          "Dans l’accueil, le même modèle fait tourner les scènes autour d’un centre situé sous l’écran, chaque rotation étant mesurée par rapport à son conteneur."
+        ],
+        "techniques": [
+          "lib/geometry/radial.ts",
+          "Trigonometry",
+          "GSAP interpolation",
+          "SVG"
+        ],
+        "controls": {
+          "radius": "Rayon",
+          "count": "Éléments",
+          "rotation": "Rotation θ₀",
+          "duration": "Durée",
+          "easing": "Easing",
+          "guides": "Repères géométriques",
+          "play": "Lecture",
+          "pause": "Pause",
+          "reset": "Réinitialiser",
+          "model": "Modèle",
+          "live": "Élément 0, en direct",
+          "legend": "Commandes de géométrie",
+          "figure": "Cercle de {n} éléments, rayon {r}, rotation de {deg} degrés"
+        }
+      },
+      "svgMorphing": {
+        "title": "L’anatomie de la transformation",
+        "subtitle": "De l’illustration vectorielle au mouvement algorithmique.",
+        "category": "Morphing SVG / Creative coding",
+        "concept": "L’œuvre TRANSFORM de l’accueil, démontée. Un crâne, un alien et un robot dessinés à la main partagent un même système de coordonnées ; GSAP interpole entre eux, et la forme en mouvement devient la fenêtre par laquelle apparaît le lettrage rouge.",
+        "instructions": "Choisissez une vue, une forme de départ et une forme d’arrivée, puis faites glisser la progression ou appuyez sur Lecture. Toutes les commandes fonctionnent au clavier.",
+        "notes": [
+          "Préparation dans Illustrator : à venir. Ángel documentera le processus exact de préparation et d’export.",
+          "Coordonnées partagées : toutes les formes et le lettrage vivent dans un même viewBox (0 0 158.94 77.59), leurs positions sont donc calées les unes sur les autres. La vue Calques les montre superposées.",
+          "Aligner n’est pas faire correspondre. Un espace partagé garde les formes en place, mais MorphSVG décide quel point va où : il convertit les tracés en courbes de Bézier cubiques, ajoute des points quand leur nombre diffère, apparie les sous-tracés (map) et choisit un point de départ par sous-tracé (shapeIndex).",
+          "Découpe animée : le tracé qui se transforme vit dans un clipPath. Le lettrage rouge est dessiné au-dessus du lettrage sombre et n’apparaît qu’à travers la forme courante.",
+          "Cycle de vie : une seule animation en pause est parcourue ou jouée. Elle est reconstruite quand les formes changent, mise en pause hors écran, et les données d’origine du tracé sont restaurées à la réinitialisation et au démontage.",
+          "Instances : chaque œuvre reçoit son propre id de clipPath, l’accueil et cette expérience peuvent donc coexister sur la page."
+        ],
+        "techniques": [
+          "MorphSVGPlugin",
+          "SVG clipPath",
+          "Shared viewBox",
+          "GSAP"
+        ],
+        "controls": {
+          "mode": "Vue",
+          "modes": {
+            "composite": "Composition",
+            "vector": "Vecteur",
+            "layers": "Calques"
+          },
+          "figure": {
+            "composite": "Lettrage TRANSFORM révélé par la forme qui se transforme",
+            "vector": "La forme seule, sur la grille de coordonnées partagée",
+            "layers": "Crâne, alien et robot superposés dans leur espace de coordonnées partagé"
+          },
+          "source": "Départ",
+          "target": "Arrivée",
+          "shapes": {
+            "skull": "Crâne",
+            "alien": "Alien",
+            "robot": "Robot"
+          },
+          "progress": "Interpolation",
+          "duration": "Durée",
+          "easing": "Easing",
+          "guides": "Repères géométriques",
+          "play": "Lecture",
+          "pause": "Pause",
+          "reset": "Réinitialiser",
+          "legend": "Commandes du morphing"
+        }
       }
     }
   },

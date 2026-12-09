@@ -17,7 +17,8 @@ export type ExperimentCategory =
   | "agent-interfaces"
   | "design-tokens"
   | "component-interaction"
-  | "procedural-graphics";
+  | "procedural-graphics"
+  | "radial-geometry";
 
 export interface LabExperiment {
   slug: string;
@@ -25,7 +26,7 @@ export interface LabExperiment {
   category: ExperimentCategory;
   status: "published" | "draft";
   /** Reserved stage proportion, so the demo never shifts layout while loading. */
-  stage: "wide" | "square";
+  stage: "wide" | "square" | "panel";
   /** Optional public source or write-up. Rendered only when present. */
   sourceHref?: string;
 }
@@ -46,6 +47,32 @@ export const labExperiments: LabExperiment[] = [
     status: "draft",
     stage: "wide",
   },
+  {
+    // Built on lib/geometry/radial.ts, the same math as the hero carousel.
+    // Draft until visually and functionally validated.
+    slug: "radial-geometry",
+    messageKey: "radialGeometry",
+    category: "radial-geometry",
+    status: "draft",
+    stage: "panel",
+  },
+  {
+    // The hero's TRANSFORM artwork, taken apart. Draft until its visuals,
+    // behaviour and documentation are reviewed. The Illustrator preparation
+    // notes are pending: they will come from Ángel.
+    slug: "svg-morphing",
+    messageKey: "svgMorphing",
+    category: "svg-morphing",
+    status: "draft",
+    stage: "panel",
+  },
 ];
 
 export const publishedExperiments = () => labExperiments.filter((e) => e.status === "published");
+
+/**
+ * Experiments to render. Drafts appear only for local review, when the server
+ * runs with LAB_SHOW_DRAFTS=true. They are never shown by default.
+ */
+export const visibleExperiments = () =>
+  process.env.LAB_SHOW_DRAFTS === "true" ? labExperiments : publishedExperiments();

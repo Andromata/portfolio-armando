@@ -40,6 +40,17 @@ const leagueSpartan = League_Spartan({
   fallback: ["Impact", "sans-serif"],
 });
 
+// League Spartan variable (wght 100–900). Candidate face for the hero MOTION
+// scene, evaluated against the original Adobe Fonts variable Space Grotesk.
+// Only downloaded when an element actually uses it.
+const leagueSpartanVariable = League_Spartan({
+  subsets: ["latin"],
+  variable: "--font-league-spartan-vf",
+  display: "swap",
+  preload: false,
+  fallback: ["Impact", "sans-serif"],
+});
+
 export async function generateMetadata({
   params,
 }: {
@@ -110,7 +121,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`bg-black text-white bodyClass ${spaceGrotesk.className} ${spaceGrotesk.variable} ${leagueSpartan.variable}`}
+        className={`bg-black text-white bodyClass ${spaceGrotesk.className} ${spaceGrotesk.variable} ${leagueSpartan.variable} ${leagueSpartanVariable.variable}`}
         suppressHydrationWarning={true}
       >
         <a href="#main" className="skip-link">

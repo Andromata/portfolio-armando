@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  forwardRef,
-  useRef,
-  useEffect,
-  useImperativeHandle,
-  useState,
-} from "react";
+import { forwardRef, useRef, useEffect, useImperativeHandle, useMemo } from "react";
 import gsap from "gsap";
 
 export interface WorkflowPathProps {
@@ -89,71 +83,33 @@ const ProceduralPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
     const circlesGroupRef = useRef<SVGGElement>(null);
     const progressRef = useRef(0);
     const circlesRef = useRef<SVGCircleElement[]>([]);
-    const controlPointsRef = useRef<number[]>([]);
-    const [pathD, setPathD] = useState<string>("");
 
     useImperativeHandle(ref, () => ({
       setProgress: (progress: number) => {
         progressRef.current = Math.max(0, Math.min(1, progress));
-        updateCirclesVisibility();
+        updateCirclesVisibility(circlesRef.current, progressRef.current);
       },
       getProgress: () => progressRef.current,
     }));
 
-    const updateCirclesVisibility = () => {
-      const circles = circlesRef.current;
-      const progress = progressRef.current;
-      const visibleCount = Math.floor(circles.length * progress);
+    // The path is a pure function of its inputs: derive it, don't store it.
+    const pathD = useMemo(
+      () => buildPath({ seed, totalWidth, totalHeight, numSegments, amplitude, startY, endY }),
+      [seed, totalWidth, totalHeight, numSegments, amplitude, startY, endY]
+    );
 
-      circles.forEach((circle, idx) => {
-        circle.style.opacity = idx < visibleCount ? "1" : "0";
-      });
-    };
+    // Compare colors by value: callers often pass a new array literal each render.
+    const colorsKey = gradientColors.join("|");
 
-    // Generar path procedural con curvas suaves
-    const generatePath = () => {
-      let rng = seed;
-      const rand = () => seededRandom(rng++);
-
-      const segmentWidth = totalWidth / numSegments;
-      const maxDeviation = (totalHeight * amplitude) / 2;
-
-      let d = `M 0 ${startY * totalHeight}`;
-
-      for (let i = 1; i <= numSegments; i++) {
-        const progress = i / numSegments;
-        const targetY =
-          startY * totalHeight + progress * (endY - startY) * totalHeight;
-        const x = i * segmentWidth;
-
-        // Punto destino con variación orgánica
-        const y =
-          targetY +
-          (rand() - 0.5) * maxDeviation * (1 - Math.abs(progress - 0.5) * 0.5);
-
-        // Control points para curva suave
-        const cp1x = x - segmentWidth * (0.3 + rand() * 0.3);
-        const cp1y = y + (rand() - 0.5) * maxDeviation * 0.5;
-
-        const cp2x = x - segmentWidth * (0.1 + rand() * 0.2);
-        const cp2y = y + (rand() - 0.5) * maxDeviation * 0.3;
-
-        d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${x} ${y}`;
-      }
-
-      setPathD(d);
-    };
-
-    // Generar círculos a lo largo del path
-    const generateCircles = () => {
-      if (!pathRef.current || !circlesGroupRef.current) return;
-
+    // Generate the dots along the path (DOM work, so it lives in an effect).
+    useEffect(() => {
       const path = pathRef.current;
       const group = circlesGroupRef.current;
+      if (!pathD || !path || !group) return;
 
-      // Limpiar
+      const colors = colorsKey.split("|");
       while (group.firstChild) group.removeChild(group.firstChild);
-      circlesRef.current = [];
+      const circles: SVGCircleElement[] = [];
 
       const pathLength = path.getTotalLength();
       const numberOfDots = Math.ceil(density * pathLength);
@@ -163,14 +119,14 @@ const ProceduralPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
       const endR = radiusEnd ?? radiusMax;
 
       // Puntos de control para radio (con semilla: mismo seed, misma forma)
+      let controlPoints: number[] = [];
       if (dynamicRadius && radiusControlPoints > 0) {
         let rng = seed + 9973;
-        const points: number[] = [startR];
+        controlPoints = [startR];
         for (let i = 1; i < radiusControlPoints - 1; i++) {
-          points.push(radiusMin + seededRandom(rng++) * (radiusMax - radiusMin));
+          controlPoints.push(radiusMin + seededRandom(rng++) * (radiusMax - radiusMin));
         }
-        points.push(endR);
-        controlPointsRef.current = points;
+        controlPoints.push(endR);
       }
 
       for (let i = 0; i < numberOfDots; i++) {
@@ -178,42 +134,31 @@ const ProceduralPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
         const point = path.getPointAtLength(t * pathLength);
 
         let radius: number;
-        if (dynamicRadius && controlPointsRef.current.length > 1) {
-          radius = interpolateWithEasing(controlPointsRef.current, t);
+        if (dynamicRadius && controlPoints.length > 1) {
+          radius = interpolateWithEasing(controlPoints, t);
         } else if (dynamicRadius) {
           radius = startR + (endR - startR) * t;
         } else {
           radius = baseRadius;
         }
 
-        const color = interpolateColors(gradientColors, t);
-
-        const circle = document.createElementNS(
-          "http://www.w3.org/2000/svg",
-          "circle"
-        );
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         circle.setAttribute("cx", point.x.toString());
         circle.setAttribute("cy", point.y.toString());
         circle.setAttribute("r", Math.max(0, radius).toString());
-        circle.setAttribute("fill", color);
+        circle.setAttribute("fill", interpolateColors(colors, t));
         circle.style.opacity = "0";
 
         group.appendChild(circle);
-        circlesRef.current.push(circle);
+        circles.push(circle);
       }
 
-      updateCirclesVisibility();
-    };
-
-    useEffect(() => {
-      generatePath();
-    }, [totalWidth, totalHeight, numSegments, amplitude, startY, endY, seed]);
-
-    useEffect(() => {
-      if (pathD) generateCircles();
+      circlesRef.current = circles;
+      updateCirclesVisibility(circles, progressRef.current);
     }, [
       pathD,
-      gradientColors,
+      colorsKey,
+      seed,
       strokeWidth,
       dynamicRadius,
       radiusMin,
@@ -249,7 +194,55 @@ const ProceduralPath = forwardRef<WorkflowPathRef, WorkflowPathProps>(
   }
 );
 
-// Funciones auxiliares (iguales que antes)
+function updateCirclesVisibility(circles: SVGCircleElement[], progress: number) {
+  const visibleCount = Math.floor(circles.length * progress);
+  circles.forEach((circle, idx) => {
+    circle.style.opacity = idx < visibleCount ? "1" : "0";
+  });
+}
+
+interface PathParams {
+  seed: number;
+  totalWidth: number;
+  totalHeight: number;
+  numSegments: number;
+  amplitude: number;
+  startY: number;
+  endY: number;
+}
+
+/** Procedural path with smooth curves. Same params, same path. */
+function buildPath({ seed, totalWidth, totalHeight, numSegments, amplitude, startY, endY }: PathParams): string {
+  let rng = seed;
+  const rand = () => seededRandom(rng++);
+
+  const segmentWidth = totalWidth / numSegments;
+  const maxDeviation = (totalHeight * amplitude) / 2;
+
+  let d = `M 0 ${startY * totalHeight}`;
+
+  for (let i = 1; i <= numSegments; i++) {
+    const progress = i / numSegments;
+    const targetY = startY * totalHeight + progress * (endY - startY) * totalHeight;
+    const x = i * segmentWidth;
+
+    // Punto destino con variación orgánica
+    const y = targetY + (rand() - 0.5) * maxDeviation * (1 - Math.abs(progress - 0.5) * 0.5);
+
+    // Control points para curva suave
+    const cp1x = x - segmentWidth * (0.3 + rand() * 0.3);
+    const cp1y = y + (rand() - 0.5) * maxDeviation * 0.5;
+
+    const cp2x = x - segmentWidth * (0.1 + rand() * 0.2);
+    const cp2y = y + (rand() - 0.5) * maxDeviation * 0.3;
+
+    d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${x} ${y}`;
+  }
+
+  return d;
+}
+
+// Funciones auxiliares
 function interpolateColors(colors: string[], t: number): string {
   if (colors.length === 1) return colors[0];
   if (colors.length === 2)

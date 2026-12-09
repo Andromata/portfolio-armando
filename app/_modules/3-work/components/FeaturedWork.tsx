@@ -37,7 +37,7 @@ export default function FeaturedWork({ entry, index }: { entry: WorkEntry; index
   const headingId = `work-${entry.slug}-title`;
 
   return (
-    <article aria-labelledby={headingId} className={`${s.band} px-5 md:px-10 lg:px-16 py-16 md:py-24`}>
+    <article aria-labelledby={headingId} data-nav-surface={entry.surface} className={`${s.band} px-5 md:px-10 lg:px-16 py-16 md:py-24`}>
       <div className="mx-auto max-w-[1440px] grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10">
         {/* Meta column */}
         <div

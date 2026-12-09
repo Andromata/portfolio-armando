@@ -61,7 +61,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
   if (!entry) notFound();
 
   return (
-    <main id="main" className="min-h-screen w-full overflow-x-hidden">
+    <main id="main" data-nav-surface="light" className="min-h-screen w-full overflow-x-clip">
       <CaseStudy entry={entry} />
     </main>
   );

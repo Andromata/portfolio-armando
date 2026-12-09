@@ -1,119 +1,143 @@
 "use client";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import { useRef, type Ref } from "react";
 import gsap from "gsap";
-import { useTranslations } from "next-intl";
-import { useResponsiveAnimationPosition } from "../hooks/useResponsiveText";
-import { prefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useGSAP } from "@gsap/react";
 
-const Intro = () => {
-  const t = useTranslations("intro");
-  const { animationOne, animationTwo } = useResponsiveAnimationPosition();
+/**
+ * CRAFT is an intentional English artistic word in every locale. The whole
+ * section is decorative (aria-hidden): Selected Work carries the real heading.
+ */
+const WORD = "CRAFT";
 
-  useGSAP(() => {
-    if (!animationOne || !animationTwo) return;
+/** Work grid gutter (matches `px-5 md:px-10 lg:px-16` inside `max-w-[1440px]`). */
+function workGridLeft(viewportWidth: number) {
+  const gutter = viewportWidth >= 1024 ? 64 : viewportWidth >= 768 ? 40 : 20;
+  return Math.max(0, (viewportWidth - 1440) / 2) + gutter;
+}
 
-    // Reduced motion: no pin or scroll-linked movement; lines rest in place.
-    if (prefersReducedMotion()) {
-      gsap.set(".serviceHeader", { x: "0%", y: "0%" });
-      return;
-    }
-
-    // Limpiar ScrollTriggers anteriores si existen
-    ScrollTrigger.getAll().forEach((trigger) => {
-      if (trigger.vars.trigger === "#services-section") {
-        trigger.kill();
-      }
-    });
-
-    ScrollTrigger.create({
-      trigger: "#services-section",
-      start: animationOne?.start,
-      end: animationOne?.end,
-      scrub: 1,
-      onUpdate: (self) => {
-        const headers = document.querySelectorAll(".serviceHeader");
-        gsap.set(headers[0], { x: `${100 - self.progress * 100}%` });
-        gsap.set(headers[1], { x: `${-100 + self.progress * 100}%` });
-        gsap.set(headers[2], { x: `${100 - self.progress * 100}%` });
-      },
-    });
-
-    ScrollTrigger.create({
-      trigger: "#services-section",
-      start: animationTwo?.start,
-      end: `+=${window.innerHeight * 0.7}`,
-      pin: true,
-      scrub: 1,
-      pinSpacing: true,
-      onUpdate: (self) => {
-        const headers = document.querySelectorAll(".serviceHeader");
-
-        if (self.progress < 0.5) {
-          const yProgress = self.progress / 0.5;
-          gsap.set(headers[0], { y: `${yProgress * 100}%`, opacity: 1 });
-          gsap.set(headers[1], { y: "0%", opacity: 1 });
-          gsap.set(headers[2], {
-            y: `${yProgress * -100}%`,
-            opacity: 1,
-            color: "#fff",
-          });
-        } else {
-          gsap.set(headers[0], { y: "100%", opacity: 0 });
-          gsap.set(headers[1], { y: "0%", opacity: 0 });
-
-          const scaleProgress = (self.progress - 0.5) / 0.5;
-          const minScale = window.innerWidth < 900 ? 0.4 : 0.2;
-          const scale = 1 - scaleProgress * (1 - minScale);
-          const yOrigin = -100;
-          const moveDown = `${yOrigin + scaleProgress * 100}%`;
-
-          // ← Aquí calculamos el color progresivo
-          const r = Math.round(255 + scaleProgress * (168 - 255)); // 255 → 168 (A8)
-          const g = Math.round(255 + scaleProgress * (218 - 255)); // 255 → 218 (DA)
-          const b = Math.round(255 + scaleProgress * (220 - 255)); // 255 → 220 (DC)
-          const progressiveColor = `rgb(${r}, ${g}, ${b})`;
-
-          gsap.set(headers[2], {
-            scale,
-            y: moveDown,
-            color: progressiveColor, // ¡Ahora cambia suavemente!
-          });
-        }
-      },
-    });
-  }, [animationOne, animationTwo]);
-
-  const Text = ({ className }: { className?: string }) => {
-    return (
-      <div
-        className={`
-      ${className || ""}
-      relative
-      w-full
-      will-change-transform
-      text-center 
-      serviceHeader
-       `}
+function Line({ wordRef, lineRef, className }: { wordRef?: Ref<HTMLSpanElement>; lineRef: Ref<HTMLDivElement>; className: string }) {
+  return (
+    <div ref={lineRef} className={`relative w-full text-center will-change-transform ${className}`}>
+      <span
+        ref={wordRef}
+        className="inline-block font-league font-black leading-[0.8] tracking-[-0.04em] text-[clamp(3.5rem,24vw,22rem)]"
       >
-        <span className="text-league-h1 leading-[0.8]" data-original={t("text")}>
-          {t("text")}
-        </span>
-      </div>
-    );
-  };
+        {WORD}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Scroll narrative between the hero and Selected Work.
+ *
+ * Three CRAFT lines enter from alternating sides, converge onto the red middle
+ * line, and that line scales down into the left edge of the Work grid, where it
+ * reads as the introduction to the section below.
+ *
+ * One timeline, scrubbed by one ScrollTrigger across a tall section with a
+ * CSS-sticky stage (no pin, no pin-spacer). All tweens are fromTo, so scrubbing
+ * either way is deterministic. Breakpoints and reduced motion run through
+ * gsap.matchMedia, which reverts and rebuilds cleanly; function-based values
+ * are re-measured on every refresh (resize, font load).
+ */
+export default function Intro() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const line1 = useRef<HTMLDivElement>(null);
+  const line2 = useRef<HTMLDivElement>(null);
+  const line3 = useRef<HTMLDivElement>(null);
+  const word2 = useRef<HTMLSpanElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        { motion: "(prefers-reduced-motion: no-preference)", small: "(max-width: 899px)" },
+        (context) => {
+          const { motion, small } = context.conditions as { motion: boolean; small: boolean };
+          const section = sectionRef.current;
+          const stage = stageRef.current;
+          const word = word2.current;
+          if (!motion || !section || !stage || !word) return;
+
+          const minScale = small ? 0.4 : 0.2;
+
+          // Distance from the middle word's centre to its resting place:
+          // bottom-left of the stage, aligned to the Work grid's left edge.
+          const target = () => {
+            const s = minScale;
+            const w = word.offsetWidth;
+            const h = word.offsetHeight;
+            const line = word.parentElement as HTMLElement;
+            const cx0 = line.offsetLeft + word.offsetLeft + w / 2;
+            const cy0 = line.offsetTop + word.offsetTop + h / 2;
+            const cx = workGridLeft(stage.clientWidth) + (w * s) / 2;
+            const cy = stage.clientHeight - (small ? 40 : 56) - (h * s) / 2;
+            return { x: cx - cx0, y: cy - cy0 };
+          };
+
+          // Timeline units: section is 170 units tall (vh); the stage sticks for the last 70.
+          const tl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: section,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          // 1. Enter from alternating sides while the section rises into view.
+          tl.fromTo(line1.current, { xPercent: 100 }, { xPercent: 0, duration: 70 }, 30)
+            .fromTo(line2.current, { xPercent: -100 }, { xPercent: 0, duration: 70 }, 30)
+            .fromTo(line3.current, { xPercent: 100 }, { xPercent: 0, duration: 70 }, 30);
+
+          // 2. Converge onto the middle line.
+          tl.fromTo(line1.current, { yPercent: 0, autoAlpha: 1 }, { yPercent: 100, duration: 25 }, 100)
+            .fromTo(line3.current, { yPercent: 0, autoAlpha: 1 }, { yPercent: -100, duration: 25 }, 100)
+            .to([line1.current, line3.current], { autoAlpha: 0, duration: 6 }, 119);
+
+          // 3. Resolve: the red word scales down into the Work grid.
+          tl.fromTo(
+            word,
+            { x: 0, y: 0, scale: 1 },
+            {
+              x: () => target().x,
+              y: () => target().y,
+              scale: minScale,
+              duration: 38,
+              ease: "power1.inOut",
+            },
+            127
+          );
+          tl.set({}, {}, 170);
+        }
+      );
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   return (
     <section
-      id="services-section"
+      ref={sectionRef}
+      id="craft"
       aria-hidden="true"
-      className="relative mt-10 sm:mt-0 w-full h-full flex flex-col justify-end bg-secondary"
+      className="relative w-full bg-secondary h-[170vh] motion-reduce:h-auto"
     >
-      <Text className="translate-x-[100%] text-white" />
-      <Text className="translate-x-[-100%] z-2 text-primary" />
-      <Text className="translate-x-[100%] text-white" />
+      <div
+        ref={stageRef}
+        className="sticky top-0 h-[100dvh] overflow-hidden flex flex-col justify-center motion-reduce:static motion-reduce:h-auto motion-reduce:py-24"
+      >
+        <Line lineRef={line1} className="text-neutral motion-reduce:hidden" />
+        <Line lineRef={line2} wordRef={word2} className="z-[2] text-primary" />
+        <Line lineRef={line3} className="text-neutral motion-reduce:hidden" />
+      </div>
     </section>
   );
-};
-
-export default Intro;
+}

@@ -14,7 +14,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <HomeShell />
-      <main id="main" className="min-h-screen w-full overflow-x-hidden bg-background">
+      <main id="main" className="min-h-screen w-full overflow-x-clip bg-background">
         <div className="bg-secondary">
           <Hero />
           <Intro />
