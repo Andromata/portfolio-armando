@@ -1,28 +1,9 @@
 {
-  "default": {
-    "about": {
-      "description": "Angel, un créatif qui fusionne design et développement pour créer des expériences numériques authentiques qui unissent des visuels audacieux avec une technologie de pointe."
-    },
-    "nav": {
-      "branding": {
-        "description": "Construire une identité qui résonne avec votre audience",
-        "title": "Marque"
-      },
-      "design": {
-        "description": "Récits graphiques pour communiquer des idées puissantes",
-        "title": "Conception"
-      },
-      "development": {
-        "description": "Expériences numériques uniques pour connecter",
-        "title": "Développement"
-      }
-    }
-  },
   "hero": {
     "two": {
       "title": "Créer Des Apps Web Qui",
       "highlight": "VIBRENT",
-      "description": "Ingénieur Frontend Senior — dirigeant des équipes et créant des apps web évolutives."
+      "description": "Design Engineer — entre design visuel, ingénierie frontend et produit."
     },
     "one": {
       "description": "Créer des expériences web interactives avec des interfaces animées."
@@ -34,36 +15,26 @@
     "contactButton": "Contactez-moi"
   },
   "menu": {
-    "printButton": "Télécharger CV",
-    "downloadButton": "Télécharger CV",
-    "contactButton": "Contactez-moi",
-    "role": "Expert Reactjs & Nextjs",
-    "location": "(Actuellement à) Serbie, Belgrade",
-    "aboutText": "Je suis un ingénieur logiciel passionné par la création d'applications web. Je travaille actuellement comme ingénieur logiciel dans une startup en Serbie.",
-    "tabs": {
-      "navigation": "Navigation",
-      "information": "Informations",
-      "aboutMe": "À PROPOS DE MOI"
-    },
-    "stats": {
-      "yearsDeveloper": "Années en tant que développeur",
-      "yearsDesigner": "Années en tant que designer",
-      "clients": "Mes Clients",
-      "companies": "Entreprises pour lesquelles j'ai travaillé"
-    },
-    "sections": {
-      "home": "Accueil",
-      "profile": "Profil",
-      "about": "À propos",
-      "experience": "Expérience",
-      "cv": "CV",
-      "language": "Langue"
-    }
+    "contactButton": "Écrivez-moi sur WhatsApp",
+    "role": "Design Engineer",
+    "location": "Buenos Aires, Argentine"
   },
   "cv": {
-    "summary": "Senior Frontend Developer & Tech Lead avec plus de 5 ans d'expérience dans la création d'applications web évolutives avec React et Next.js. Bilan prouvé de leadership d'équipes frontend, de définition d'architectures et de gestion de migrations à grande échelle. Forte attention portée aux performances, au code propre et à la productivité des développeurs.",
+    "summary": "Design Engineer issu du design graphique, avec plus de 5 ans d'expérience dans la création de produits avec React et Next.js. Expérience en tant que Senior Frontend Engineer et Tech Lead : architecture frontend, design systems, direction d'équipe et migrations d'envergure. Travaille actuellement sur des workflows assistés par l'IA qui relient les décisions de design au code en production.",
     "title-experience": "PARCOURS PROFESSIONNEL",
     "experience": {
+      "multitravel": {
+        "date": "Juil. 2026 – aujourd'hui",
+        "description": "Senior Frontend Engineer chez Multitravel",
+        "role": "Senior Frontend Engineer",
+        "company": "Multitravel",
+        "bullets": {
+          "bullet-1": "Design Engineering : workflows reliant design UI/UX et ingénierie ; skills d'agents IA qui traduisent les décisions de design en tokens Tailwind et composants basés sur shadcn/ui.",
+          "bullet-2": "Architecture et ingénierie agentique : architecture Next.js, conventions et skills Claude Code partagés par développeurs et agents ; automatisation GitFlow.",
+          "bullet-3": "Performance et SEO : stratégies de rendu, SEO technique et suivi des Core Web Vitals en conditions réelles.",
+          "bullet-4": "Analytics : architecture de tracking avec GTM, GTM côté serveur, GA4, Google Ads et Meta ; mesure des événements et conversions."
+        }
+      },
       "dux": {
         "date": "Fév 2024 – Présent",
         "description": "Tech Lead / Senior Frontend Developer chez Dux Software",
@@ -113,60 +84,293 @@
       "bullet-5": "Troisième année de Génie Chimique — Université Technologique Nationale"
     }
   },
-  "webDesign": {
-    "category": "Web Design",
-    "intro": "Je suis attiré par la recherche de sens dans le visuel, par le façonnage d'idées qui parlent sans mots, et par la création de moments numériques qui semblent humains, pas seulement fonctionnels",
-    "description": "Je suis un <strong>Développeur Frontend</strong> avec plus de 5 ans d'expérience travaillant avec <strong>React</strong> et <strong>Next.js</strong>. J'ai collaboré avec des équipes de <strong>Mercado Libre</strong> et <strong>DuxSoftware</strong>, transformant des concepts en interfaces rapides et engageantes. En mélangeant mon background en <strong>design graphique</strong> avec des outils de mouvement comme <strong>Framer Motion</strong>, <strong>GSAP</strong> et <strong>Lottie</strong>, je vise à créer des expériences qui <strong>se sentent aussi bonnes qu'elles en ont l'air</strong>."
-  },
-  "contact": {
-    "now": "Maintenant,",
-    "letsGetItDone": "faisons-le !",
-    "pingMeOnWhatsApp": "Écrivez-moi sur WhatsApp",
-    "sayHi": "Dites bonjour !"
-  },
-  "stack": {
-    "categories": {
-      "frontend": "Frontend",
-      "uxui": "UX/UI",
-      "backend": "Backend & Intégration",
-      "engineering": "Pratiques d'Ingénierie",
-      "ai": "Expérience avec l'IA",
-      "leadership": "Leadership & Collaboration",
-      "languages": "Langues"
-    }
-  },
   "intro": {
     "text": "JE SUIS"
   },
-  "goals": {
-    "title": "Quelques-unes de mes réalisations",
-    "intro": "Un parcours à travers le design et le développement, alliant créativité et expertise technique pour offrir des expériences numériques percutantes.",
-    "credentials": {
-      "graphicDesign": {
-        "title": "Design graphique et branding",
-        "number": "+8 ans",
-        "description": "Création de logos, identités visuelles et branding avec Photoshop et Illustrator."
+  "metadata": {
+    "title": "Ángel Zárate — Design Engineer",
+    "description": "Design Engineer à Buenos Aires, au croisement du design visuel, de l'architecture frontend et du produit. Parcours en design graphique, ingénierie frontend senior et leadership technique.",
+    "ogTagline": "Design, ingénierie frontend et produit comme une seule pratique.",
+    "cvTitle": "CV",
+    "cvDescription": "Expérience, compétences et formation d'Ángel Zárate, Design Engineer."
+  },
+  "nav": {
+    "work": "Projets",
+    "lab": "Lab",
+    "about": "À propos",
+    "contact": "Contact",
+    "cv": "CV",
+    "home": "{name}, accueil",
+    "primary": "Navigation principale",
+    "menuLabel": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skipToContent": "Aller au contenu",
+    "language": "Langue : {locale}. Changer de langue"
+  },
+  "work": {
+    "eyebrow": "Projets sélectionnés",
+    "title": "Projets sélectionnés",
+    "intro": "Des produits où les décisions de design et d'ingénierie se prennent ensemble.",
+    "labels": {
+      "role": "Rôle",
+      "period": "Période",
+      "industry": "Secteur",
+      "type": "Type",
+      "status": "Statut",
+      "chapter": "Chapitre",
+      "overview": "Vue d'ensemble",
+      "stack": "Stack",
+      "previous": "Auparavant",
+      "readCaseStudy": "Lire l'étude de cas",
+      "caseStudy": "Étude de cas",
+      "backToWork": "Retour aux projets sélectionnés",
+      "nextCase": "Étude de cas suivante"
+    },
+    "projects": {
+      "multitravel": {
+        "title": "Multitravel",
+        "headline": "Moderniser la technologie du voyage par le design, l'ingénierie et l'IA.",
+        "summary": "Relier design systems, architecture frontend évolutive, workflows agentiques et infrastructure analytique pour faire évoluer une plateforme de voyage numérique.",
+        "role": "Senior Frontend Engineer",
+        "period": "2026 — aujourd'hui",
+        "industry": "Travel Tech et e-commerce",
+        "type": "Travail professionnel",
+        "discipline": "Design Engineering",
+        "tags": [
+          "Design Engineering",
+          "Workflows agentiques",
+          "Architecture frontend",
+          "Performance"
+        ],
+        "overview": "Faire évoluer une plateforme de technologie du voyage par le design engineering, l'architecture frontend, le développement assisté par l'IA et l'optimisation produit guidée par les données. Construire des fondations évolutives qui relient design, ingénierie et objectifs business.",
+        "chapters": {
+          "one": {
+            "title": "De l'intention de design au code en production",
+            "tags": "Design systems · Tokens · Composants",
+            "lead": "Comment les décisions UI/UX passent du design aux tokens Tailwind et à des composants internes réutilisables.",
+            "points": [
+              "Conception et mise en place de workflows reliant les designers UI/UX à l'ingénierie frontend.",
+              "Création de skills d'agents IA réutilisables qui traduisent les décisions de design en design tokens Tailwind CSS et en composants internes basés sur shadcn/ui.",
+              "Mise en place d'une approche par composants : un changement de design met à jour les fondations visuelles partagées plutôt que des implémentations isolées.",
+              "Création et amélioration d'interfaces responsive de réservation de voyages et de patterns d'interaction."
+            ]
+          },
+          "two": {
+            "title": "Une ingénierie pour les humains et les agents",
+            "tags": "Architecture · Claude Code · Automatisation",
+            "lead": "Un même environnement d'ingénierie où développeurs et agents de code IA suivent les mêmes conventions.",
+            "points": [
+              "Amélioration de l'architecture interne de l'application Next.js et définition de patterns réutilisables et de conventions de développement.",
+              "Intégration de Claude Code au développement quotidien, avec des skills propres au projet qui encodent l'architecture, les conventions et les règles du design system.",
+              "Développement assisté par l'IA appliqué à l'implémentation, au refactoring et à l'automatisation.",
+              "Automatisation des processus GitFlow et de workflows partagés pour réduire les étapes manuelles répétitives dans l'équipe."
+            ]
+          },
+          "three": {
+            "title": "Construire un produit mesurable",
+            "tags": "Performance · SEO · Analytics",
+            "lead": "Performance, SEO technique et mesure comme entrées des décisions produit.",
+            "points": [
+              "Amélioration de la performance frontend et du SEO technique grâce aux stratégies de rendu et à l'optimisation de l'application.",
+              "Stratégies de suivi de la performance réelle des utilisateurs et des Core Web Vitals.",
+              "Mise en place de l'architecture de tracking frontend et backend avec Google Tag Manager, GTM côté serveur, GA4, Google Ads et Meta.",
+              "Définition de l'architecture d'événements, du suivi des conversions et des stratégies de mesure pour évaluer les nouvelles fonctionnalités et interactions."
+            ]
+          }
+        }
       },
-      "webDevelopment": {
-        "title": "Développement Web",
-        "number": "+5 ans",
-        "description": "Création d'expériences numériques interactives et efficaces."
+      "iagenda": {
+        "title": "iAgenda",
+        "headline": "Concevoir un système d'exploitation intelligent pour les entreprises de services.",
+        "summary": "Une plateforme SaaS multi-tenant qui réunit agenda, gestion d'entreprise et IA conversationnelle dans une seule expérience produit.",
+        "role": "Fondateur, Product Designer et Frontend Engineer",
+        "period": "2026 — aujourd'hui",
+        "industry": "SaaS · Gestion d'entreprise · IA",
+        "type": "Produit indépendant",
+        "status": "En développement actif",
+        "discipline": "Product Design",
+        "tags": [
+          "Product Design",
+          "Design Engineering",
+          "SaaS",
+          "Agents IA"
+        ],
+        "overview": "Concevoir et construire une plateforme SaaS multi-tenant qui simplifie la prise de rendez-vous, les opérations et la gestion des clients grâce au design produit, à une architecture évolutive et à des expériences basées sur l'IA.",
+        "note": "iAgenda est en développement actif. Cette étude de cas décrit un travail de design et d'ingénierie en cours, pas des fonctionnalités publiées.",
+        "chapters": {
+          "one": {
+            "title": "De la complexité à la clarté",
+            "tags": "Stratégie produit · UX · Modélisation du domaine",
+            "lead": "Transformer des besoins métier interconnectés en une expérience produit cohérente.",
+            "points": [
+              "Définition du produit de zéro : analyse des besoins, modélisation du domaine, périmètre du MVP, priorisation et roadmap.",
+              "Travail avec des chefs d'entreprise pour comprendre leurs contraintes opérationnelles et leurs besoins réels.",
+              "Conception en cours d'expériences d'agenda et de calendrier, de tableaux de bord et de parcours de réservation, de paiement et de gestion des clients.",
+              "Domaines couverts : organisations et établissements, employés et postes de travail, clients, services et variantes, disponibilités, acomptes et paiements partiels, remises et forfaits, rôles et permissions."
+            ]
+          },
+          "two": {
+            "title": "Concevoir un produit évolutif",
+            "tags": "Design system · Architecture · Modules",
+            "lead": "Des fondations de design partagées et un frontend orienté domaines qui peut grandir avec le produit.",
+            "points": [
+              "Bibliothèque de composants sur mesure basée sur shadcn/ui, avec des design tokens centralisés dans Tailwind CSS.",
+              "Patterns d'interaction réutilisables et un même langage visuel dans tous les modules.",
+              "Architecture frontend multi-tenant orientée domaines, avec des modules réutilisables.",
+              "État serveur avec TanStack Query, formulaires validés avec React Hook Form et Zod, intégration aux services backend et à l'authentification."
+            ]
+          },
+          "three": {
+            "title": "Au-delà des interfaces traditionnelles",
+            "tags": "IA conversationnelle · Agents · Opérations",
+            "lead": "Explorer comment l'IA conversationnelle et les agents peuvent s'intégrer au quotidien d'une entreprise.",
+            "points": [
+              "Développement d'un concept de réceptionniste IA pour la gestion des rendez-vous et les conversations avec les clients.",
+              "Intégration de l'IA conversationnelle dans les workflows métier.",
+              "Exploration d'interfaces basées sur des agents et de tableaux de bord pour piloter des opérations assistées par l'IA."
+            ]
+          }
+        }
       },
-      "teamLeadership": {
-        "title": "Leadership d'Équipe",
-        "number": "8 personnes",
-        "description": "Coordination et gestion d'équipes frontend, organisation de projets et dynamiques d'équipe."
+      "dux": {
+        "title": "Dux Software",
+        "role": "Tech Lead / Senior Frontend Developer",
+        "period": "2024",
+        "summary": "Direction de la migration d'un CRM d'entreprise vers Next.js avec SSR et Atomic Design, recrutement et direction d'une équipe frontend de huit personnes."
       },
-      "designProjects": {
-        "title": "Projets de Design",
-        "number": "+10 projets",
-        "description": "Branding, UI et développement web pour des clients diversifiés."
-      },
-      "techExperience": {
-        "title": "Expérience dans l'Industrie Tech",
-        "number": "5+ entreprises",
-        "description": "Des rôles frontend au leadership technique dans des entreprises comme Mercadolibre, Coca-Cola, Pluriza, Dux et plus."
+      "mercadolibre": {
+        "title": "Mercado Libre",
+        "role": "Frontend Developer",
+        "period": "2021 — 2024",
+        "summary": "Refactoring du module Beneficios de Mercado Pago et développement de WebViews React intégrées à l'application native."
       }
     }
+  },
+  "lab": {
+    "eyebrow": "Lab",
+    "title": "Laboratoire de Design Engineering",
+    "intro": "Un terrain de jeu choisi pour des études d'interaction, de mouvement et de typographie. De petites expériences, faites pour être touchées.",
+    "labels": {
+      "instructions": "Comment interagir",
+      "notes": "Notes techniques",
+      "techniques": "Techniques",
+      "source": "Voir le code",
+      "demo": "Démo interactive : {title}",
+      "reducedMotion": "Le mouvement est réduit selon les réglages de votre système."
+    },
+    "experiments": {
+      "kineticTypography": {
+        "title": "Typographie cinétique",
+        "concept": "Un titre qui se réécrit lui-même. Chaque symbole est une entrée : le désigner fait sortir le mot lettre par lettre et en fait entrer un nouveau, la typographie répond à la vitesse de l'attention.",
+        "instructions": "Survolez, touchez ou sélectionnez un symbole au clavier. Utilisez Tab pour passer de l'un à l'autre.",
+        "notes": [
+          "Les mots sont découpés en caractères avec GSAP SplitText et déplacés par des transformations décalées depuis le centre. Seul transform est animé.",
+          "Pointeur, toucher et focus clavier partagent le même code, chaque entrée obtient donc la même réponse.",
+          "Avec le mouvement réduit, le mot change instantanément et le changement est annoncé aux lecteurs d'écran."
+        ],
+        "techniques": [
+          "GSAP",
+          "SplitText",
+          "Transformations décalées",
+          "Masques de découpe"
+        ],
+        "defaultWord": "Métier",
+        "words": {
+          "type": "Caractère",
+          "motion": "Mouvement",
+          "grid": "Grille",
+          "systems": "Systèmes",
+          "interaction": "Interaction",
+          "code": "Code"
+        }
+      },
+      "pathMotion": {
+        "title": "Tracé et mouvement",
+        "concept": "Une ligne procédurale tirée d'un hasard à graine. La même graine dessine toujours le même tracé : une forme générative peut donc rester sous direction artistique.",
+        "instructions": "Faites glisser le curseur ou utilisez les flèches pour dessiner le tracé.",
+        "notes": [
+          "Le tracé est généré par une fonction pseudo-aléatoire à graine et rendu comme un stroke SVG.",
+          "La progression passe par une API impérative setProgress, pilotée ici par un input range natif."
+        ],
+        "techniques": [
+          "SVG",
+          "getPointAtLength",
+          "Hasard à graine"
+        ],
+        "progress": "Progression du tracé"
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title": "À propos et expérience",
+    "portraitAlt": "Portrait d'Ángel Zárate",
+    "statement": "Ángel Zárate, un Design Engineer qui circule entre design visuel, ingénierie frontend et produit.",
+    "intro": "J'ai commencé par le design graphique et le branding, et je pense encore en typographie, grilles et composition quand j'écris du code.",
+    "description": "Depuis plus de cinq ans, je construis des produits avec <strong>React</strong> et <strong>Next.js</strong>, de <strong>Mercado Libre</strong> à <strong>Dux Software</strong>, où j'ai dirigé une équipe frontend. Aujourd'hui, je travaille sur les <strong>design systems</strong>, l'<strong>architecture frontend</strong> et les <strong>workflows assistés par l'IA</strong>, pour que les décisions de design arrivent intactes en production.",
+    "experienceTitle": "Expérience",
+    "factsTitle": "En chiffres",
+    "experience": {
+      "multitravel": {
+        "company": "Multitravel",
+        "role": "Senior Frontend Engineer",
+        "period": "2026 — aujourd'hui",
+        "summary": "Design engineering, architecture frontend, workflows agentiques et analytics pour une plateforme de voyage."
+      },
+      "iagenda": {
+        "company": "iAgenda",
+        "role": "Fondateur, Product Designer et Frontend Engineer",
+        "period": "2026 — aujourd'hui",
+        "summary": "SaaS multi-tenant indépendant pour les entreprises de services, en développement actif."
+      },
+      "dux": {
+        "company": "Dux Software",
+        "role": "Tech Lead / Senior Frontend Developer",
+        "period": "2024",
+        "summary": "Migration d'un CRM vers Next.js, architecture frontend, GitFlow et une équipe de huit développeurs."
+      },
+      "ml": {
+        "company": "Mercado Libre",
+        "role": "Frontend Developer",
+        "period": "2021 — 2024",
+        "summary": "WebViews React et le module Beneficios de Mercado Pago."
+      },
+      "design": {
+        "company": "Design graphique et branding",
+        "role": "Designer",
+        "period": "8+ ans",
+        "summary": "Logos, identités visuelles et branding avec Photoshop et Illustrator."
+      }
+    },
+    "facts": {
+      "design": {
+        "value": "8+",
+        "label": "ans de design graphique et branding"
+      },
+      "development": {
+        "value": "5+",
+        "label": "ans à construire des produits web"
+      },
+      "team": {
+        "value": "8",
+        "label": "développeurs frontend dirigés"
+      },
+      "companies": {
+        "value": "5+",
+        "label": "entreprises tech"
+      }
+    }
+  },
+  "contactSection": {
+    "title": "Contact",
+    "now": "Maintenant,",
+    "letsGetItDone": "faisons-le !",
+    "lead": "Écrivez-moi sur WhatsApp",
+    "whatsapp": "Dites bonjour sur WhatsApp",
+    "email": "E-mail",
+    "linkedin": "LinkedIn",
+    "location": "Depuis Buenos Aires, Argentine",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
   }
 }

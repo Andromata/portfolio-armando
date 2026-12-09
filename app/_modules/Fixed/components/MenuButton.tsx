@@ -5,12 +5,15 @@ import { IoClose } from "react-icons/io5";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useTranslations } from "next-intl";
+import { prefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const MenuButton = () => {
   const { toggleMenu, isMenuOpen } = useMenu();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuIconRef = useRef<HTMLDivElement>(null);
   const closeIconRef = useRef<HTMLDivElement>(null);
+  const tNav = useTranslations("nav");
 
   const handleClick = () => {
     if (buttonRef.current) {
@@ -23,6 +26,12 @@ const MenuButton = () => {
 
   useGSAP(
     () => {
+      // Reduced motion: icons swap instantly via the inline opacity below.
+      if (prefersReducedMotion()) {
+        gsap.set(menuIconRef.current, { scale: 1, rotation: 0, opacity: isMenuOpen ? 0 : 1 });
+        gsap.set(closeIconRef.current, { scale: 1, rotation: 0, opacity: isMenuOpen ? 1 : 0 });
+        return;
+      }
       if (isMenuOpen) {
         // Animar salida del icono de menú y entrada del icono de cerrar
         gsap.to(menuIconRef.current, {
@@ -81,6 +90,11 @@ const MenuButton = () => {
   return (
     <button
       ref={buttonRef}
+      id="menu-toggle"
+      type="button"
+      aria-label={isMenuOpen ? tNav("closeMenu") : tNav("openMenu")}
+      aria-expanded={isMenuOpen}
+      aria-controls="site-menu"
       className="p-3 bg-secondary rounded-full hover:bg-secondary/90 transition-colors relative z-[250]"
       onClick={handleClick}
     >
@@ -103,7 +117,7 @@ const MenuButton = () => {
       </div>
 
       {/* Espaciador invisible para mantener el tamaño del botón */}
-      <div className="h-6 w-6 opacity-0">
+      <div className="h-6 w-6 opacity-0" aria-hidden="true">
         <HiMenuAlt3 className="h-6 w-6" />
       </div>
     </button>

@@ -24,4 +24,6 @@ const CardWithShape = forwardRef<HTMLDivElement, CardWithShapeProps>(
   }
 );
 
+CardWithShape.displayName = "CardWithShape";
+
 export default CardWithShape;

@@ -9,6 +9,8 @@
 
   &::before {
     content: attr(data-text);
+    /* Decorative duplicate: hidden from assistive technology where supported. */
+    content: attr(data-text) / "";
     position: absolute;
     top: 0;
     left: 0;

@@ -6,14 +6,14 @@ import { useTranslations } from "next-intl"
 export default function CVPage() {
   const t = useTranslations('cv')
   return (
-    <div className="min-h-[100dvh] bg-white text-zinc-900">
-      <div className="w-full h-[1px] bg-white pt-[7.5svh] border-b"/>
+    <main id="main" className="min-h-[100dvh] bg-white text-zinc-900">
+      <div className="w-full h-[1px] bg-white pt-[7.5svh] border-b print:hidden"/>
       <article className="container mx-auto px-6 py-8 print:px-0">
         <header className="mb-6">
           <h1 className="text-2xl font-bold">{profile.name}</h1>
-          <p className="text-zinc-600">{profile.role}</p>
+          <p className="text-zinc-600">{profile.role} · {profile.location}</p>
           <div className="mt-2 text-sm text-zinc-700">
-            <p>{profile.phone} · {profile.email} · LinkedIn: {profile.linkedin}</p>
+            <p>{profile.phone} · {profile.email} · {profile.linkedin}</p>
             <p className="mt-2 max-w-3xl">{t('summary')}</p>
           </div>
         </header>
@@ -21,7 +21,7 @@ export default function CVPage() {
         <section className="mb-6">
           <h2 className="font-semibold text-lg border-b pb-1">{t('title-experience')}</h2>
           <ul className="mt-3 space-y-4">
-            {Object.entries(t.raw('experience')).map(([key, value]: [string, any]) => (
+            {(Object.entries(t.raw('experience')) as [string, { role: string; company: string; date: string; bullets: Record<string, string> }][]).map(([key, value]) => (
               <li key={key}>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                   <div className="font-medium">{value.role} — {value.company}</div>
@@ -72,6 +72,6 @@ export default function CVPage() {
           a { text-decoration: none; color: inherit; }
         }
       `}</style>
-    </div>
+    </main>
   )
 }

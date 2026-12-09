@@ -22,7 +22,7 @@ gsap.registerPlugin(
 );
 
 export default function GsapInitializer() {
-  const lenis = useLenis(ScrollTrigger.update); // Hook para acceder a la instancia de Lenis
+  useLenis(ScrollTrigger.update); // Sincroniza ScrollTrigger con Lenis
 
   return null; // Este componente solo gestiona la lógica, no renderiza UI
 }

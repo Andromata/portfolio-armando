@@ -1,13 +1,13 @@
 "use client";
 // React
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 // Librerías externas
 import { useTranslations } from "next-intl";
 import { FaGithub, FaWhatsapp, FaBehance, FaLinkedinIn } from "react-icons/fa";
 
-// Navegación
-import { Link } from "@/i18n/navigation";
+// Contacto
+import { site } from "@/lib/site";
 
 // Hooks
 import { useResponsiveRadius } from "../hooks/useResponsiveRadius";
@@ -24,8 +24,7 @@ const Hero = () => {
   // Hook personalizado para obtener el radio responsivo
   const radius = useResponsiveRadius();
 
-  const handleActiveChange = (index: number) => {
-  };
+  const handleActiveChange = () => {};
 
   return (
     <section
@@ -45,26 +44,31 @@ const Hero = () => {
         <HeroThree />
       </HeroCarousel>
       <div className="actions absolute bottom-[9%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-5 text-secondary">
-        <div className="flex flex-row gap-5 text-xl">
-          <Link href="https://github.com/Andromata" target="_blank">
-            <FaGithub />
-          </Link>
-          <Link href="https://www.behance.net/AngelloZar" target="_blank">
-            <FaBehance />
-          </Link>
-          <Link href="https://www.linkedin.com/in/aazarate/" target="_blank">
-            <FaLinkedinIn />
-          </Link>
-        </div>
-        <button className="min-w-fit bg-secondary px-8 py-3 rounded-full hover:bg-secondary/90 transition-colors">
-          <Link
-            href="https://wa.me/393447158981"
-            target="_blank"
-            className="whatsapp rounded-lg flex items-center gap-2 transition-colors whitespace-nowrap text-neutral hover:text-highlights font-space text-sm"
-          >
-            {t("contactButton")} <FaWhatsapp />
-          </Link>
-        </button>
+        <ul className="flex flex-row gap-5 text-xl">
+          <li>
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="block p-1 -m-1">
+              <FaGithub aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={site.links.behance} target="_blank" rel="noopener noreferrer" aria-label="Behance" className="block p-1 -m-1">
+              <FaBehance aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="block p-1 -m-1">
+              <FaLinkedinIn aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+        <a
+          href={site.links.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="whatsapp min-w-fit bg-secondary px-8 py-3 rounded-full hover:bg-secondary/90 flex items-center gap-2 transition-colors whitespace-nowrap text-neutral hover:text-highlights font-space text-sm"
+        >
+          {t("contactButton")} <FaWhatsapp aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RefObject, useRef } from "react";
+import { prefersReducedMotion } from "./usePrefersReducedMotion";
 
 export const useParallax = ({
   triggerContainer,
@@ -39,6 +40,7 @@ export const useParallax = ({
 
   useGSAP(() => {
     if (!triggerContainer?.current) return;
+    if (prefersReducedMotion()) return;
 
     // Limpiar solo el ScrollTrigger específico de esta instancia
     if (scrollTriggerRef.current) {

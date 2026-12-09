@@ -9,6 +9,16 @@ import { notFound } from "next/navigation";
 import { Navbar, Menu } from "../_modules/Fixed/components";
 import { MenuProvider } from "../_modules/Fixed/context";
 import { WindowSizeProvider } from "@/app/hooks";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  isIndexable,
+  languageAlternates,
+  localeUrl,
+  ogLocales,
+  site,
+  siteUrl,
+  type Locale,
+} from "@/lib/site";
 
 // Space Grotesk - Font principal (reducir pesos)
 const spaceGrotesk = Space_Grotesk({
@@ -30,14 +40,55 @@ const leagueSpartan = League_Spartan({
   fallback: ["Impact", "sans-serif"],
 });
 
-export const metadata: Metadata = {
-  title: "Armando Tazkuvel - Portfolio",
-  description:
-    "Frontend Developer & Creative Leader. Specialized in React, Next.js, GSAP animations and modern web experiences.",
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: requested } = await params;
+  const locale: Locale = hasLocale(routing.locales, requested)
+    ? requested
+    : routing.defaultLocale;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  const title = t("title");
+  const description = t("description");
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: title, template: `%s — ${site.name}` },
+    description,
+    applicationName: site.name,
+    authors: [{ name: site.name, url: siteUrl }],
+    creator: site.name,
+    alternates: {
+      canonical: localeUrl(locale, "/"),
+      languages: languageAlternates("/"),
+    },
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      title,
+      description,
+      url: localeUrl(locale, "/"),
+      locale: ogLocales[locale],
+      alternateLocale: routing.locales
+        .filter((l) => l !== locale)
+        .map((l) => ogLocales[l]),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    // Readable noindex on every non-production deployment, independent of robots.txt.
+    robots: isIndexable
+      ? { index: true, follow: true }
+      : { index: false, follow: false, nocache: true },
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    },
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -51,8 +102,10 @@ export default async function RootLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  setRequestLocale(locale);
 
   const messages = (await import(`@/messages/${locale}.json`)).default;
+  const tNav = await getTranslations({ locale, namespace: "nav" });
 
   return (
     <html lang={locale}>
@@ -60,6 +113,9 @@ export default async function RootLayout({
         className={`bg-black text-white bodyClass ${spaceGrotesk.className} ${spaceGrotesk.variable} ${leagueSpartan.variable}`}
         suppressHydrationWarning={true}
       >
+        <a href="#main" className="skip-link">
+          {tNav("skipToContent")}
+        </a>
         <SmoothScroll>
           <NextIntlClientProvider locale={locale} messages={messages}>
             <WindowSizeProvider>

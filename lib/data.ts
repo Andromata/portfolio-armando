@@ -1,17 +1,12 @@
+import { site } from "./site"
+
 export const profile = {
-  name: "Armando Ángel Zárate",
-  role: "Senior Frontend Developer & Tech Lead",
-  phone: "(It) +39 344 715 8981",
-  email: "zar.armandoangel@gmail.com",
-  linkedin: "@aazarate",
-  summary:
-    "Frontend Developer con 5+ años de experiencia especializado en React y Next.js. Enfocado en construir interfaces escalables, de alto rendimiento y accesibles. Experiencia en arquitectura frontend, SSR y estado; también manejo backend con Node.js, Express y PostgreSQL. Apasionado por el clean code, la colaboración y la mejora continua.",
-  highlights: [
-    "React 19",
-    "Next.js 14",
-    "Framer Motion",
-    "Rendimiento • Lazy & Split",
-  ],
+  name: site.name,
+  role: site.role,
+  location: site.location,
+  phone: site.phoneDisplay,
+  email: site.email,
+  linkedin: "linkedin.com/in/aazarate",
 }
 
 export const experiences: Experience[] = [

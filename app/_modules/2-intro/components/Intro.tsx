@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import { useTranslations } from "next-intl";
 import { useResponsiveAnimationPosition } from "../hooks/useResponsiveText";
+import { prefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const Intro = () => {
   const t = useTranslations("intro");
@@ -11,6 +12,12 @@ const Intro = () => {
 
   useGSAP(() => {
     if (!animationOne || !animationTwo) return;
+
+    // Reduced motion: no pin or scroll-linked movement; lines rest in place.
+    if (prefersReducedMotion()) {
+      gsap.set(".serviceHeader", { x: "0%", y: "0%" });
+      return;
+    }
 
     // Limpiar ScrollTriggers anteriores si existen
     ScrollTrigger.getAll().forEach((trigger) => {
@@ -99,6 +106,7 @@ const Intro = () => {
   return (
     <section
       id="services-section"
+      aria-hidden="true"
       className="relative mt-10 sm:mt-0 w-full h-full flex flex-col justify-end bg-secondary"
     >
       <Text className="translate-x-[100%] text-white" />

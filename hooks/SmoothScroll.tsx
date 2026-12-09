@@ -1,24 +1,35 @@
 "use client";
 
+import { useMemo } from "react";
 import { ReactLenis } from "lenis/react";
 import GsapInitializer from "./GsapInitializer";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 export default function SmoothScroll({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const reducedMotion = usePrefersReducedMotion();
+
+  // With reduced motion Lenis stays mounted (no remount of the tree) but
+  // smoothing is turned off, so scrolling is native.
+  const options = useMemo(
+    () =>
+      reducedMotion
+        ? { smoothWheel: false, syncTouch: false }
+        : {
+            lerp: 0.1, // Factor de interpolación (más bajo = más suave)
+            duration: 1.2,
+            syncTouch: true,
+            syncTouchLerp: 0.15,
+            touchMultiplier: 1,
+          },
+    [reducedMotion]
+  );
+
   return (
-    <ReactLenis
-      root
-      options={{
-        lerp: 0.1, // Factor de interpolación (más bajo = más suave)
-        duration: 1.2, // Duración de la animación de scroll al hacer clic en enlaces internos
-        syncTouch: true, // Smooth scroll en dispositivos táctiles
-        syncTouchLerp: 0.15, // Factor de interpolación para dispositivos táctiles (aumentado para más velocidad)
-        touchMultiplier: 1, // Multiplicador de sensibilidad del scroll en touch (más alto = más sensible)
-      }}
-    >
+    <ReactLenis root options={options}>
       <GsapInitializer />
       {children}
     </ReactLenis>
